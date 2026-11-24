@@ -1,0 +1,157 @@
+{
+  "residents": [
+    {
+      "id": "vera",
+      "name": "Vera",
+      "gender": "female",
+      "skin": 2,
+      "hair": 1,
+      "clothing": 3,
+      "hand": "caveat"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomás",
+      "gender": "male",
+      "skin": 0,
+      "hair": 3,
+      "clothing": 0,
+      "hand": "bad_script"
+    },
+    {
+      "id": "amina",
+      "name": "Amina",
+      "gender": "female",
+      "skin": 4,
+      "hair": 0,
+      "clothing": 2,
+      "hand": "shantell"
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "gender": "male",
+      "skin": 1,
+      "hair": 2,
+      "clothing": 1,
+      "hand": "pangolin"
+    },
+    {
+      "id": "ida",
+      "name": "Ida",
+      "gender": "female",
+      "skin": 3,
+      "hair": 4,
+      "clothing": 4,
+      "hand": "bad_script"
+    },
+    {
+      "id": "karim",
+      "name": "Karim",
+      "gender": "male",
+      "skin": 5,
+      "hair": 0,
+      "clothing": 5,
+      "hand": "pangolin"
+    },
+    {
+      "id": "noor",
+      "name": "Noor",
+      "gender": "female",
+      "skin": 2,
+      "hair": 2,
+      "clothing": 2,
+      "hand": "caveat"
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "gender": "female",
+      "skin": 2,
+      "hair": 0,
+      "clothing": 3,
+      "hand": "shantell"
+    },
+    {
+      "id": "mei",
+      "name": "Mei",
+      "gender": "female",
+      "skin": 1,
+      "hair": 0,
+      "clothing": 1,
+      "hand": "caveat"
+    },
+    {
+      "id": "yuki",
+      "name": "Yuki",
+      "gender": "female",
+      "skin": 0,
+      "hair": 0,
+      "clothing": 1,
+      "hand": "pangolin"
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "gender": "male",
+      "skin": 1,
+      "hair": 3,
+      "clothing": 2,
+      "hand": "shantell"
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "gender": "female",
+      "skin": 2,
+      "hair": 1,
+      "clothing": 4,
+      "hand": "bad_script"
+    },
+    {
+      "id": "fatima",
+      "name": "Fatima",
+      "gender": "female",
+      "skin": 2,
+      "hair": 0,
+      "clothing": 5,
+      "hand": "caveat"
+    },
+    {
+      "id": "olga",
+      "name": "Olga",
+      "gender": "female",
+      "skin": 0,
+      "hair": 2,
+      "clothing": 5,
+      "hand": "caveat"
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi",
+      "gender": "male",
+      "skin": 5,
+      "hair": 0,
+      "clothing": 3,
+      "hand": "pangolin"
+    },
+    {
+      "id": "lucia",
+      "name": "Lucía",
+      "gender": "female",
+      "skin": 1,
+      "hair": 1,
+      "clothing": 0,
+      "hand": "bad_script"
+    },
+    {
+      "id": "nikola",
+      "name": "Nikola",
+      "gender": "male",
+      "skin": 0,
+      "hair": 4,
+      "clothing": 1,
+      "hand": "shantell"
+    }
+  ]
+}

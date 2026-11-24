@@ -1,0 +1,834 @@
+{
+  "categories": [
+    {
+      "id": "structure",
+      "name": "Structure"
+    },
+    {
+      "id": "access",
+      "name": "Access"
+    },
+    {
+      "id": "furniture",
+      "name": "Furniture"
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities"
+    },
+    {
+      "id": "nature",
+      "name": "Nature"
+    },
+    {
+      "id": "recreation",
+      "name": "Recreation"
+    },
+    {
+      "id": "tools",
+      "name": "Tools"
+    }
+  ],
+  "parts": [
+    {
+      "id": "floor_wood",
+      "name": "Wooden floor",
+      "description": "A floor of 2 cells; people walk on it. Rests on walls or beams.",
+      "category_id": "structure",
+      "layer": "edge_h",
+      "footprint": [
+        2,
+        0
+      ],
+      "mass": 2,
+      "tags": [
+        "floor",
+        "walkable",
+        "weather_seal"
+      ],
+      "support_rule": "span",
+      "material_id": "wood",
+      "visual_id": "floor_wood",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "wall_wood",
+      "name": "Wooden wall",
+      "description": "A wall one storey (6 cells) high; keeps the weather out.",
+      "category_id": "structure",
+      "layer": "edge_v",
+      "footprint": [
+        0,
+        6
+      ],
+      "mass": 3,
+      "tags": [
+        "wall",
+        "structural",
+        "weather_seal"
+      ],
+      "support_rule": "wall",
+      "material_id": "wood",
+      "visual_id": "wall_wood",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "wall_short",
+      "name": "Short wall",
+      "description": "A wall of 2 cells, e.g., above a door.",
+      "category_id": "structure",
+      "layer": "edge_v",
+      "footprint": [
+        0,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "wall",
+        "structural",
+        "weather_seal"
+      ],
+      "support_rule": "wall",
+      "material_id": "wood",
+      "visual_id": "wall_short",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "roof_flat",
+      "name": "Flat roof",
+      "description": "A roof of 2 cells; keeps the weather out. Rests on walls or beams.",
+      "category_id": "structure",
+      "layer": "edge_h",
+      "footprint": [
+        2,
+        0
+      ],
+      "mass": 2,
+      "tags": [
+        "roof",
+        "weather_seal"
+      ],
+      "support_rule": "span",
+      "material_id": "wood",
+      "visual_id": "roof_flat",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "door_wood",
+      "name": "Wooden door",
+      "description": "A door of 4 cells; closed against the weather, open for people.",
+      "category_id": "access",
+      "layer": "edge_v",
+      "footprint": [
+        0,
+        4
+      ],
+      "mass": 2,
+      "tags": [
+        "door",
+        "weather_seal",
+        "traversable"
+      ],
+      "support_rule": "wall",
+      "material_id": "wood",
+      "visual_id": "door_wood",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "back_wall",
+      "name": "Back wall",
+      "description": "The wall at the back of a room (2 × 6 cells), for the look.",
+      "category_id": "structure",
+      "layer": "background",
+      "footprint": [
+        2,
+        6
+      ],
+      "mass": 1,
+      "tags": [
+        "enclosure_visual"
+      ],
+      "support_rule": "none",
+      "material_id": "wood",
+      "visual_id": "back_wall",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "window_basic",
+      "name": "Window",
+      "description": "A window (2 × 2 cells) over the back wall; brings daylight.",
+      "category_id": "structure",
+      "layer": "window",
+      "footprint": [
+        2,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "daylight"
+      ],
+      "support_rule": "none",
+      "material_id": "wood",
+      "visual_id": "window_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "stairs_basic",
+      "name": "Stairs",
+      "description": "Stairs up one storey (6 × 6 cells). They need a floor at the top.",
+      "category_id": "access",
+      "layer": "volume",
+      "footprint": [
+        6,
+        6
+      ],
+      "mass": 3,
+      "tags": [
+        "traversal"
+      ],
+      "support_rule": "stairs",
+      "material_id": "wood",
+      "visual_id": "stairs_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1,
+      "interaction_offsets": [],
+      "landings": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "bed_single",
+      "name": "Bed",
+      "description": "A bed for one person.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        3,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "sleep_capacity:1"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bed_single",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 3
+    },
+    {
+      "id": "table_basic",
+      "name": "Table",
+      "description": "A table.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        2,
+        1
+      ],
+      "mass": 1,
+      "tags": [
+        "table"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "table_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "chair_basic",
+      "name": "Chair",
+      "description": "A seat for one.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        1,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "seat_capacity:1"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "chair_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 3
+    },
+    {
+      "id": "sink_basic",
+      "name": "Kitchen sink",
+      "description": "A sink for washing up.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        2,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "hygiene"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "sink_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "washbasin",
+      "name": "Washbasin",
+      "description": "A basin for washing hands and face.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        2,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "hygiene"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "washbasin",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "toilet_basic",
+      "name": "Toilet",
+      "description": "A toilet.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        1,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "toilet"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "toilet_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "stove_basic",
+      "name": "Stove",
+      "description": "A stove for cooking.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        2,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "cooking"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "stove_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "lamp_basic",
+      "name": "Lamp",
+      "description": "A small lamp, for the floor or a table.",
+      "category_id": "utilities",
+      "layer": "decor",
+      "footprint": [
+        1,
+        1
+      ],
+      "mass": 1,
+      "tags": [
+        "lighting",
+        "on_table"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "lamp_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "lamp_street",
+      "name": "Street lamp",
+      "description": "A lamp on a tall post, to light a garden or a path outside.",
+      "category_id": "utilities",
+      "layer": "decor",
+      "footprint": [
+        1,
+        4
+      ],
+      "mass": 1,
+      "tags": [
+        "lighting"
+      ],
+      "support_rule": "base",
+      "material_id": "steel",
+      "visual_id": "lamp_street",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "bench_basic",
+      "name": "Bench",
+      "description": "A bench for two.",
+      "category_id": "recreation",
+      "layer": "volume",
+      "footprint": [
+        3,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "seat_capacity:2",
+        "bench"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bench_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 3
+    },
+    {
+      "id": "flower_bed",
+      "name": "Flower bed",
+      "description": "Flowers on 2 cells.",
+      "category_id": "nature",
+      "layer": "decor",
+      "footprint": [
+        2,
+        1
+      ],
+      "mass": 1,
+      "tags": [
+        "planted_area"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "flower_bed",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "tree_small",
+      "name": "Small tree",
+      "description": "A young tree giving shade.",
+      "category_id": "nature",
+      "layer": "decor",
+      "footprint": [
+        3,
+        5
+      ],
+      "mass": 1,
+      "tags": [
+        "tree",
+        "shade"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "tree_small",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "grass_patch",
+      "name": "Grass",
+      "description": "Grass on 2 cells of ground.",
+      "category_id": "nature",
+      "layer": "surface",
+      "footprint": [
+        2,
+        1
+      ],
+      "mass": 1,
+      "tags": [
+        "green_area"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "grass_patch",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "ladder_basic",
+      "name": "Ladder",
+      "description": "A ladder up one storey.",
+      "category_id": "access",
+      "layer": "volume",
+      "footprint": [
+        1,
+        6
+      ],
+      "mass": 1,
+      "tags": [
+        "vertical_access",
+        "traversal"
+      ],
+      "support_rule": "ladder",
+      "material_id": "wood",
+      "visual_id": "ladder_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1,
+      "interaction_offsets": [],
+      "landings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "beam_wood",
+      "name": "Wooden beam",
+      "description": "A beam of 4 cells; carries floors and roofs, fixed to a wall or on support.",
+      "category_id": "structure",
+      "layer": "volume",
+      "footprint": [
+        4,
+        1
+      ],
+      "mass": 3,
+      "tags": [
+        "support",
+        "structural"
+      ],
+      "support_rule": "beam",
+      "material_id": "wood",
+      "visual_id": "beam_wood",
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "allowed_transforms": [],
+      "colour_variants": 1,
+      "interaction_offsets": []
+    },
+    {
+      "id": "wall_stone",
+      "name": "Stone wall",
+      "description": "A sturdy stone wall one storey high.",
+      "category_id": "structure",
+      "layer": "edge_v",
+      "footprint": [
+        0,
+        6
+      ],
+      "mass": 4,
+      "tags": [
+        "wall",
+        "structural",
+        "weather_seal"
+      ],
+      "support_rule": "wall",
+      "material_id": "stone",
+      "visual_id": "wall_stone",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 3
+    },
+    {
+      "id": "window_large",
+      "name": "Large window",
+      "description": "A wide window (4 × 2 cells).",
+      "category_id": "structure",
+      "layer": "window",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "daylight"
+      ],
+      "support_rule": "none",
+      "material_id": "glass",
+      "visual_id": "window_large",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "tree_large",
+      "name": "Large tree",
+      "description": "A grown tree with a wide crown.",
+      "category_id": "nature",
+      "layer": "decor",
+      "footprint": [
+        5,
+        8
+      ],
+      "mass": 2,
+      "tags": [
+        "tree",
+        "shade"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "tree_large",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "sofa_basic",
+      "name": "Sofa",
+      "description": "A comfortable seat for three.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "seat_capacity:3"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "sofa_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 3
+    },
+    {
+      "id": "beam_steel",
+      "name": "Steel beam",
+      "description": "A long beam of 6 cells.",
+      "category_id": "structure",
+      "layer": "volume",
+      "footprint": [
+        6,
+        1
+      ],
+      "mass": 4,
+      "tags": [
+        "support",
+        "structural"
+      ],
+      "support_rule": "beam",
+      "material_id": "steel",
+      "visual_id": "beam_steel",
+      "blocked_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "allowed_transforms": [],
+      "colour_variants": 1,
+      "interaction_offsets": []
+    },
+    {
+      "id": "workbench",
+      "name": "Workbench",
+      "description": "A sturdy table for work.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        3,
+        1
+      ],
+      "mass": 2,
+      "tags": [
+        "table"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "workbench",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "bed_double",
+      "name": "Double bed",
+      "description": "A bed for two people.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "sleep_capacity:2"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bed_double",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "kitchenette",
+      "name": "Little kitchen",
+      "description": "A stove and a sink in one.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "cooking",
+        "hygiene"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "kitchenette",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "bathtub",
+      "name": "Bathtub",
+      "description": "A bathtub to wash in.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "hygiene"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bathtub",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "bunk_bed",
+      "name": "Bunk bed",
+      "description": "Two beds, one above the other.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        3,
+        4
+      ],
+      "mass": 2,
+      "tags": [
+        "sleep_capacity:2"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bunk_bed",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    }
+  ]
+}
