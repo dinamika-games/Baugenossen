@@ -12,6 +12,12 @@ const GROUND_DEPTH := 3.0
 const WORLD_MARGIN := 4000.0
 ## The draw order of the layers (back to front).
 const LAYER_ORDER := ["background", "window", "volume", "decor", "surface", "edge_v", "edge_h"]
+## The plain soil below the tiles of the ground (the colour into which the
+## tiles fade at the bottom; see dev/sprites/cut_ground.py).
+const SOIL := Color8(135, 85, 49)
+## How often a tile of the ground shows a find (a fossil, something lost),
+## never two next to each other.
+const FIND_CHANCE := 0.5
 
 var grid: WorldGrid
 ## The hook in cells (grid coordinates, y up).
@@ -45,6 +51,10 @@ var bubble: Dictionary = {}
 ## The looks of the crane which the residents gave: look -> true (see
 ## [Recognition]).
 var looks: Dictionary = {}
+
+## The tiles of the ground from the left end of the world (see
+## [method _ground_plan]).
+var _ground_tiles: Array[Texture2D] = []
 
 
 func site_size() -> Vector2:
@@ -136,26 +146,68 @@ func _draw_hills(size: Vector2) -> void:
 
 
 ## The ground under the site: the painted cut of the turf and the soil,
-## repeated sideways, and plain soil below it.
+## repeated sideways, now and then with a find in the soil, and plain soil
+## below it.
 func _draw_ground(size: Vector2) -> void:
-    draw_rect(
-        Rect2(Vector2(-WORLD_MARGIN, size.y), Vector2(size.x + 2 * WORLD_MARGIN, 4000)),
-        Color("8b6a45")
-    )
-    var ground := Sprites.sprite("ground_tile")
-    if ground == null:
+    draw_rect(Rect2(Vector2(-WORLD_MARGIN, size.y), Vector2(size.x + 2 * WORLD_MARGIN, 4000)), SOIL)
+    # NOTE (mristin):
+    # The tufts of the turf stick out a little above the ground line.
+    var tile := Vector2(CELL * 4.0, CELL * 2.0)
+    var first := floorf(-WORLD_MARGIN / tile.x) * tile.x
+    var count := ceili((size.x + WORLD_MARGIN - first) / tile.x)
+    var tiles := _ground_plan(count)
+    if tiles.is_empty():
         draw_rect(
             Rect2(Vector2(-WORLD_MARGIN, size.y), Vector2(size.x + 2 * WORLD_MARGIN, 6)),
             Color("5f9a3f")
         )
         return
-    # NOTE (mristin):
-    # The tufts of the turf stick out a little above the ground line.
-    var tile := Vector2(CELL * 4.0, CELL * 2.0)
-    var x := floorf(-WORLD_MARGIN / tile.x) * tile.x
-    while x < size.x + WORLD_MARGIN:
-        draw_texture_rect(ground, Rect2(Vector2(x, size.y - CELL * 0.3), tile), false)
-        x += tile.x
+    for i in range(count):
+        var at := Vector2(first + i * tile.x, size.y - CELL * 0.3)
+        draw_texture_rect(tiles[i], Rect2(at, tile), false)
+
+
+## The tiles of the ground, from the left end of the world: plain soil, and
+## at random (always the same) a find, none twice before all were shown and
+## never two finds or the same plain tile next to each other. Empty without
+## the sprites.
+func _ground_plan(count: int) -> Array[Texture2D]:
+    if _ground_tiles.size() >= count:
+        return _ground_tiles
+    var plains := Sprites.variants("ground_tile")
+    var finds := Sprites.variants("ground_find")
+    if plains.is_empty():
+        return _ground_tiles
+    var random := RandomNumberGenerator.new()
+    random.seed = 1848
+    var deck: Array[Texture2D] = []
+    var previous: Texture2D = null
+    _ground_tiles.clear()
+    for i in range(count):
+        var texture: Texture2D = null
+        if not finds.is_empty() and previous not in finds and random.randf() < FIND_CHANCE:
+            if deck.is_empty():
+                deck = _shuffled(finds, random)
+            texture = deck.pop_back()
+        else:
+            texture = plains[random.randi_range(0, plains.size() - 1)]
+            if texture == previous and plains.size() > 1:
+                texture = plains[(plains.find(texture) + 1) % plains.size()]
+        _ground_tiles.append(texture)
+        previous = texture
+    return _ground_tiles
+
+
+static func _shuffled(
+    textures: Array[Texture2D], random: RandomNumberGenerator
+) -> Array[Texture2D]:
+    var result := textures.duplicate()
+    for i in range(result.size() - 1, 0, -1):
+        var j := random.randi_range(0, i)
+        var swap: Texture2D = result[i]
+        result[i] = result[j]
+        result[j] = swap
+    return result
 
 
 func _draw_grid_lines(size: Vector2) -> void:

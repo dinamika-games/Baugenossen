@@ -55,6 +55,17 @@ static func sprite(id: String) -> Texture2D:
     return load_texture(SPRITES + id + ".png")
 
 
+## All painted variants of another sprite: <id>.png, then <id>_1.png,
+## <id>_2.png... while they exist (empty for none).
+static func variants(id: String) -> Array[Texture2D]:
+    var result: Array[Texture2D] = []
+    var texture := sprite(id)
+    while texture != null:
+        result.append(texture)
+        texture = load_texture("%s%s_%d.png" % [SPRITES, id, result.size()])
+    return result
+
+
 ## A nine-patch style box of a sprite, with the given margins (in the sprite's
 ## pixels) kept while it stretches; null without the sprite.
 static func box(id: String, margin: float, content_margin := Vector2(28, 10)) -> StyleBoxTexture:

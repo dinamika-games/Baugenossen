@@ -2,8 +2,9 @@ extends "res://tests/godot/godot_test.gd"
 ## Check the painted sprites (DESIGN.md, 7, and CONTRIBUTING.md, "Sprites"):
 ## every part of data/parts.json has its sprite in assets/parts/, every
 ## resident of data/residents.json in assets/sprites/, the colour variants are
-## counted and picked round, a missing sprite is null (the placeholder art
-## draws instead), the textures are cached, and a sprite box keeps its margins.
+## counted and picked round, the tiles of the ground are found, a missing
+## sprite is null (the placeholder art draws instead), the textures are
+## cached, and a sprite box keeps its margins.
 
 
 func _run() -> void:
@@ -67,6 +68,15 @@ func _test_variants() -> void:
         Sprites.part("bed_single", 0),
         "an unpainted variant is the first"
     )
+    var plains := Sprites.variants("ground_tile")
+    check_equal(plains.size(), 6, "the ground is painted in 6 plain tiles")
+    check_equal(Sprites.variants("ground_find").size(), 20, "and 20 with a find")
+    check_equal(
+        plains[0].resource_path, "res://assets/sprites/ground_tile.png", "the first is the sprite"
+    )
+    check_equal(
+        plains[5].resource_path, "res://assets/sprites/ground_tile_5.png", "then the numbered ones"
+    )
 
 
 func _test_missing() -> void:
@@ -74,6 +84,7 @@ func _test_missing() -> void:
     check(Sprites.part("unicorn_stable") == null, "and no sprite")
     check(Sprites.part("unicorn_stable", 2) == null, "in no variant")
     check(Sprites.sprite("unicorn") == null, "a missing sprite is null")
+    check(Sprites.variants("unicorn").is_empty(), "and has no variants")
     check(Sprites.load_texture("res://assets/sprites/nothing.png") == null, "a missing file, too")
     check(Sprites.box("unicorn", 10.0) == null, "and a box without a sprite")
 

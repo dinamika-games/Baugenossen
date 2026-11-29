@@ -735,19 +735,6 @@
       "scale": 1.0,
       "sprites": [
         {
-          "id": "ground_tile",
-          "at": [
-            360,
-            213
-          ],
-          "size": [
-            256,
-            128
-          ],
-          "fit": "stretch",
-          "dir": "sprites"
-        },
-        {
           "id": "entry_flag",
           "at": [
             823,
