@@ -5,91 +5,104 @@
       "name": "Vera",
       "skin": 2,
       "hair": 1,
-      "clothing": 3
+      "clothing": 3,
+      "hand": "caveat"
     },
     {
       "id": "tomas",
       "name": "Tomás",
       "skin": 0,
       "hair": 3,
-      "clothing": 0
+      "clothing": 0,
+      "hand": "bad_script"
     },
     {
       "id": "amina",
       "name": "Amina",
       "skin": 4,
       "hair": 0,
-      "clothing": 2
+      "clothing": 2,
+      "hand": "shantell"
     },
     {
       "id": "leo",
       "name": "Leo",
       "skin": 1,
       "hair": 2,
-      "clothing": 1
+      "clothing": 1,
+      "hand": "pangolin"
     },
     {
       "id": "ida",
       "name": "Ida",
       "skin": 3,
       "hair": 4,
-      "clothing": 4
+      "clothing": 4,
+      "hand": "bad_script"
     },
     {
       "id": "karim",
       "name": "Karim",
       "skin": 5,
       "hair": 0,
-      "clothing": 5
+      "clothing": 5,
+      "hand": "pangolin"
     },
     {
       "id": "noor",
       "name": "Noor",
       "skin": 2,
       "hair": 2,
-      "clothing": 2
+      "clothing": 2,
+      "hand": "caveat"
     },
     {
       "id": "priya",
       "name": "Priya",
       "skin": 2,
       "hair": 0,
-      "clothing": 3
+      "clothing": 3,
+      "hand": "shantell"
     },
     {
       "id": "mei",
       "name": "Mei",
       "skin": 1,
       "hair": 0,
-      "clothing": 1
+      "clothing": 1,
+      "hand": "caveat"
     },
     {
       "id": "yuki",
       "name": "Yuki",
       "skin": 0,
       "hair": 0,
-      "clothing": 1
+      "clothing": 1,
+      "hand": "pangolin"
     },
     {
       "id": "sam",
       "name": "Sam",
       "skin": 1,
       "hair": 3,
-      "clothing": 2
+      "clothing": 2,
+      "hand": "shantell"
     },
     {
       "id": "maya",
       "name": "Maya",
       "skin": 2,
       "hair": 1,
-      "clothing": 4
+      "clothing": 4,
+      "hand": "bad_script"
     },
     {
       "id": "fatima",
       "name": "Fatima",
       "skin": 2,
       "hair": 0,
-      "clothing": 5
+      "clothing": 5,
+      "hand": "caveat"
     }
   ]
 }

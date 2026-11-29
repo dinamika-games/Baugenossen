@@ -13,7 +13,7 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "Dein Wanderbuch"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "Zurück"
@@ -40,18 +40,15 @@ msgstr "Du trägst den höchsten Titel der Genossenschaft."
 
 #: scenes/book/book.gd
 #, fuzzy
-msgid "{missing} more {missing|stamp|stamps}, and your title is {title}."
-msgstr "Noch {missing} {missing|Stempel|Stempel}, dann ist dein Titel {title}."
+msgid "Your book keeps a stamp for every project you built and every wish that came true."
+msgstr ""
+"Dein Buch bewahrt einen Stempel für jedes Projekt, das du gebaut hast, und für jeden Wunsch, der "
+"in Erfüllung ging."
 
 #: scenes/book/book.gd
 #, fuzzy
-msgid "Every solved project stamps your book, and so does every wish."
-msgstr "Jedes gelöste Projekt stempelt dein Buch, und jeder erfüllte Wunsch auch."
-
-#: scenes/book/book.gd
-#, fuzzy
-msgid "No stamps yet: solve a project, and its residents stamp it."
-msgstr "Noch keine Stempel: Löse ein Projekt, und seine Bewohner stempeln dein Buch."
+msgid "There are no stamps in your book yet."
+msgstr "In deinem Buch sind noch keine Stempel."
 
 #: scenes/book/book.gd
 #, fuzzy
@@ -62,11 +59,6 @@ msgstr "{project}: {fulfilled} von {wishes} {wishes|Wunsch|Wünschen}"
 #, fuzzy
 msgid "{name}: {amount} {amount|thank you|thank-yous}"
 msgstr "{name}: {amount}-mal Danke"
-
-#: scenes/book/book.gd
-#, fuzzy
-msgid "A gift is on the way: {missing} more {missing|thank you|thank-yous}."
-msgstr "Ein Geschenk ist unterwegs: noch {missing}-mal Danke."
 
 #: scenes/build_site/build_hud.gd
 #, fuzzy
@@ -185,8 +177,8 @@ msgstr "{names}: „{thanks}“"
 
 #: scenes/build_site/build_site.gd
 #, fuzzy
-msgid "Enough stamps in your book: your new title is {title}."
-msgstr "Genug Stempel in deinem Buch: Dein neuer Titel ist {title}."
+msgid "The cooperative calls you {title} now."
+msgstr "Die Genossenschaft nennt dich jetzt {title}."
 
 #: scenes/build_site/build_site.gd
 #, fuzzy
@@ -198,10 +190,10 @@ msgstr "{count} {count|neuer Stempel|neue Stempel} in deinem Wanderbuch."
 msgid "The cooperative's projects"
 msgstr "Die Projekte der Genossenschaft"
 
-#: scenes/city_map/city_map.gd
+#: scenes/city_map/city_map.gd scenes/office/office.gd
 #, fuzzy
-msgid "Your book"
-msgstr "Dein Buch"
+msgid "Your office"
+msgstr "Dein Büro"
 
 #: scenes/city_map/city_map.gd
 #, fuzzy
@@ -243,6 +235,37 @@ msgstr "Neues Spiel"
 msgid "Quit"
 msgstr "Beenden"
 
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your book"
+msgstr "Dein Buch"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The thank-you notes on your board"
+msgstr "Die Dankeskarten an deiner Pinnwand"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your board is still empty: there are no cards yet."
+msgstr "Deine Pinnwand ist noch leer: Es hängen noch keine Karten daran."
+
+#. the signature of a resident under their thank-you note or on their gift
+#: scenes/office/office.gd
+#, fuzzy
+msgid "— {name}"
+msgstr "— {name}"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The gifts on your shelf"
+msgstr "Die Geschenke in deinem Regal"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your shelf is still empty."
+msgstr "Dein Regal ist noch leer."
+
 #: scenes/session/game.gd
 #, fuzzy
 msgid "Quit the game?"
@@ -273,13 +296,13 @@ msgid ""
 "\n"
 "Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
 "\n"
-"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. See THIRD_PARTY_NOTICES.md for all the licenses."
+"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses."
 msgstr ""
 "Baugenossen wird von Dinamika Games und allen Mitwirkenden gemacht, unter der MIT-Lizenz.\n"
 "\n"
 "Gemacht mit der Godot Engine. Die Körpererkennung verwendet RTMO und RTMPose von OpenMMLab (Apache License 2.0) über ONNX Runtime (MIT); die Kamera läuft nur auf diesem Computer, nichts wird aufgezeichnet oder verschickt.\n"
 "\n"
-"Die Bilder wurden für dieses Spiel mit ChatGPT (OpenAI) nach unseren Vorgaben gemalt. Alle Lizenzen stehen in THIRD_PARTY_NOTICES.md."
+"Die Bilder wurden für dieses Spiel mit ChatGPT (OpenAI) nach unseren Vorgaben gemalt. Die Bewohner schreiben mit den Schriften Caveat, Bad Script, Shantell Sans und Pangolin (SIL Open Font License). Alle Lizenzen stehen in THIRD_PARTY_NOTICES.md."
 
 #. message AUTO_CALIBRATING
 #: scenes/languages/texts.gd
@@ -1510,487 +1533,3 @@ msgstr "Die Wiese"
 #, fuzzy
 msgid "The flat plot"
 msgstr "Das flache Grundstück"
-
-#, fuzzy
-#~ msgid ""
-#~ "Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n"
-#~ "\n"
-#~ "Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
-#~ "\n"
-#~ "The pictures are placeholder drawings made in code. See THIRD_PARTY_NOTICES.md for all the licenses."
-#~ msgstr ""
-#~ "Baugenossen wird von Dinamika Games und allen Mitwirkenden gemacht, unter der MIT-Lizenz.\n"
-#~ "\n"
-#~ "Gemacht mit der Godot Engine. Die Körpererkennung verwendet RTMO und RTMPose von OpenMMLab (Apache License 2.0) über ONNX Runtime (MIT); die Kamera läuft nur auf diesem Computer, nichts wird aufgezeichnet oder verschickt.\n"
-#~ "\n"
-#~ "Die Bilder sind vorläufige Zeichnungen aus Code. Alle Lizenzen stehen in THIRD_PARTY_NOTICES.md."
-
-#, fuzzy
-#~ msgid "Moving in!"
-#~ msgstr "Einzug!"
-
-#, fuzzy
-#~ msgid "Well built!"
-#~ msgstr "Gut gebaut!"
-
-#, fuzzy
-#~ msgid "Choose another project"
-#~ msgstr "Ein anderes Projekt wählen"
-
-#, fuzzy
-#~ msgid "Back to this site"
-#~ msgstr "Zurück zu dieser Baustelle"
-
-#, fuzzy
-#~ msgid "Repair"
-#~ msgstr "Reparieren"
-
-#, fuzzy
-#~ msgid "Visit and edit"
-#~ msgstr "Besuchen und ändern"
-
-#, fuzzy
-#~ msgid "See the results"
-#~ msgstr "Zum Ergebnis"
-
-#, fuzzy
-#~ msgid "needs repair"
-#~ msgstr "braucht Reparatur"
-
-#, fuzzy
-#~ msgid "Everything is ready: go down to ring the bell and hand it over."
-#~ msgstr "Alles ist bereit: Geh runter, läute die Glocke und übergib es."
-
-#, fuzzy
-#~ msgid "Move into the camera picture, so that it sees your shoulders, elbows and wrists."
-#~ msgstr "Rück ins Kamerabild, sodass sie deine Schultern, Ellbogen und Handgelenke sieht."
-
-#, fuzzy
-#~ msgid "Grab a part: go down over it in the yard (the lower you go, the lower the hook)"
-#~ msgstr "Ein Teil greifen: Im Lager darüber runtergehen (je tiefer du gehst, desto tiefer der Haken)"
-
-#, fuzzy
-#~ msgid "Move the hook: lean left and right"
-#~ msgstr "Den Haken bewegen: nach links und rechts lehnen"
-
-#, fuzzy
-#~ msgid "Put it down: carry it over the site, go down until it sits"
-#~ msgstr "Absetzen: Über die Baustelle tragen, runtergehen, bis er aufsitzt"
-
-#, fuzzy
-#~ msgid "How to build:"
-#~ msgstr "So wird gebaut:"
-
-#, fuzzy
-#~ msgid "Go down to throw {part} into the skip."
-#~ msgstr "Geh runter, um {part} in die Mulde zu werfen."
-
-#, fuzzy
-#~ msgid "Lean over a block in the yard on the left, then go down to grab it."
-#~ msgstr "Lehn dich über einen Block im Lager links, dann geh runter, um ihn zu greifen."
-
-#, fuzzy
-#~ msgid "Grab a block: go down over it in the yard (the lower you go, the lower the hook)"
-#~ msgstr ""
-#~ "Einen Block greifen: Im Lager über ihm runtergehen (je tiefer du gehst, desto tiefer der Haken)"
-
-#, fuzzy
-#~ msgid "Hand over"
-#~ msgstr "Übergeben"
-
-#, fuzzy
-#~ msgid "Everything the residents need is there: do a push-up to hand it over."
-#~ msgstr "Alles, was die Bewohner brauchen, ist da: Mach einen Liegestütz, um es zu übergeben."
-
-#, fuzzy
-#~ msgid "Lift {part} up again: do a push-up."
-#~ msgstr "{part} wieder hochheben: Mach einen Liegestütz."
-
-#, fuzzy
-#~ msgid "Move the empty hook over a part to lift it up again."
-#~ msgstr "Fahr mit dem leeren Haken über ein Teil, um es wieder hochzuheben."
-
-#, fuzzy
-#~ msgid "Choose a block in the row below: a short dip takes the next one."
-#~ msgstr "Wähle einen Block in der Reihe unten: Kurz runter nimmt den nächsten."
-
-#, fuzzy
-#~ msgid "{part} lands here: do a push-up to place it."
-#~ msgstr "{part} landet hier: Mach einen Liegestütz, um es zu setzen."
-
-#, fuzzy
-#~ msgid "{part} lands here: a push-up puts it down, a short dip takes it away."
-#~ msgstr "{part} landet hier: Ein Liegestütz setzt es ab, kurz runter nimmt es weg."
-
-#, fuzzy
-#~ msgid "Lifted: {part}"
-#~ msgstr "Hochgehoben: {part}"
-
-#, fuzzy
-#~ msgid "To go on, hold your neutral posture, then do a push-up, or press P."
-#~ msgstr "Zum Weitermachen: Halt deine Grundhaltung, dann mach einen Liegestütz, oder drück P."
-
-#, fuzzy
-#~ msgid "Place the block: do a push-up"
-#~ msgstr "Den Block setzen: einen Liegestütz machen"
-
-#, fuzzy
-#~ msgid "Choose a block: a short dip (down a little, and back up) takes the next one"
-#~ msgstr "Einen Block wählen: kurz runter (ein wenig runter und wieder hoch) nimmt den nächsten"
-
-#, fuzzy
-#~ msgid "Colour"
-#~ msgstr "Farbe"
-
-#, fuzzy
-#~ msgid "Mirror"
-#~ msgstr "Spiegeln"
-
-#, fuzzy
-#~ msgid "Move"
-#~ msgstr "Verschieben"
-
-#, fuzzy
-#~ msgid "Remove"
-#~ msgstr "Entfernen"
-
-#, fuzzy
-#~ msgid "Undo"
-#~ msgstr "Rückgängig"
-
-#, fuzzy
-#~ msgid "Redo"
-#~ msgstr "Wiederholen"
-
-#, fuzzy
-#~ msgid "Remove {part}: dip down, or press Space."
-#~ msgstr "{part} entfernen: geh runter (Liegestütz) oder drück die Leertaste."
-
-#, fuzzy
-#~ msgid "Move the hook over a part to remove it."
-#~ msgstr "Fahr mit dem Haken über ein Teil, um es zu entfernen."
-
-#, fuzzy
-#~ msgid "Removing"
-#~ msgstr "Entfernen"
-
-#, fuzzy
-#~ msgid "Moving: {part}"
-#~ msgstr "Verschieben: {part}"
-
-#, fuzzy
-#~ msgid "{part} is locked: it needs {needs}."
-#~ msgstr "{part} ist noch gesperrt: Es braucht {needs}."
-
-#, fuzzy
-#~ msgid "Level"
-#~ msgstr "Stufe"
-
-#, fuzzy
-#~ msgid "{name} {minimum} (you have {current})"
-#~ msgstr "{name} {minimum} (du hast {current})"
-
-#, fuzzy
-#~ msgid "Other colours come with the perk The Colourist."
-#~ msgstr "Andere Farben gibt es mit der Gabe „Farbkünstler“."
-
-#, fuzzy
-#~ msgid "Choose a part in the catalogue below: lift and lower a hand."
-#~ msgstr "Wähle unten im Katalog ein Teil: Heb eine Hand und senk sie wieder."
-
-#, fuzzy
-#~ msgid "{part} lands here: dip down to place it; a short dip goes one level lower."
-#~ msgstr "{part} landet hier: Geh runter, um es zu setzen; kurz runter geht eine Ebene tiefer."
-
-#, fuzzy
-#~ msgid "Create your builder"
-#~ msgstr "Erstelle {builder|deinen Baumeister|deine Baumeisterin}"
-
-#, fuzzy
-#~ msgid "Name"
-#~ msgstr "Name"
-
-#, fuzzy
-#~ msgid "Suggest a name"
-#~ msgstr "Name vorschlagen"
-
-#, fuzzy
-#~ msgid "Attributes"
-#~ msgstr "Eigenschaften"
-
-#, fuzzy
-#~ msgid "Points left to spend: {count}"
-#~ msgstr "Punkte zu verteilen: {count}"
-
-#, fuzzy
-#~ msgid "Extra parts you can use: {parts}"
-#~ msgstr "Zusätzliche Teile für dich: {parts}"
-
-#, fuzzy
-#~ msgid "none yet; put 7 points into an attribute to unlock some"
-#~ msgstr "noch keine; gib einer Eigenschaft 7 Punkte, um welche freizuschalten"
-
-#, fuzzy
-#~ msgid "Perks"
-#~ msgstr "Gaben"
-
-#, fuzzy
-#~ msgid "yours"
-#~ msgstr "deine"
-
-#, fuzzy
-#~ msgid "Take"
-#~ msgstr "Nehmen"
-
-#, fuzzy
-#~ msgid "Advanced parts"
-#~ msgstr "Besondere Teile"
-
-#, fuzzy
-#~ msgid "unlocked"
-#~ msgstr "freigeschaltet"
-
-#, fuzzy
-#~ msgid "Character sheet"
-#~ msgstr "Steckbrief"
-
-#, fuzzy
-#~ msgid "Reward: {reward}"
-#~ msgstr "Belohnung: {reward}"
-
-#, fuzzy
-#~ msgid "The residents thank you again; the rewards of this project were already given."
-#~ msgstr ""
-#~ "Die Bewohner danken dir noch einmal; die Belohnung für dieses Projekt hast du schon bekommen."
-
-#, fuzzy
-#~ msgid "You reached level {level} ({rank})!"
-#~ msgstr "Du hast Stufe {level} erreicht ({rank})!"
-
-#, fuzzy
-#~ msgid ""
-#~ "{gender}\n"
-#~ "Level {level} ({rank}) · XP {xp} of {next} · karma {karma} ({reputation}) · the crane lifts {capacity}"
-#~ msgstr ""
-#~ "{gender}\n"
-#~ "Stufe {level} ({rank}) · EP {xp} von {next} · Karma {karma} ({reputation}) · der Kran hebt {capacity}"
-
-#, fuzzy
-#~ msgid "To go on, hold your neutral posture, then dip down, or press P."
-#~ msgstr "Zum Weitermachen: Halt deine Grundhaltung, dann geh runter, oder drück P."
-
-#, fuzzy
-#~ msgid ""
-#~ "{name}, level {level} ({rank}) · XP {xp} of {next} for the next level · karma {karma} "
-#~ "({reputation})"
-#~ msgstr ""
-#~ "{name}, Stufe {level} ({rank}) · EP {xp} von {next} für die nächste Stufe · Karma {karma} "
-#~ "({reputation})"
-
-#, fuzzy
-#~ msgid "Every attribute must be between 1 and 10."
-#~ msgstr "Jede Eigenschaft muss zwischen 1 und 10 liegen."
-
-#, fuzzy
-#~ msgid "Spend all your attribute points."
-#~ msgstr "Verteile alle Punkte."
-
-#, fuzzy
-#~ msgid "Give your builder a name."
-#~ msgstr "Gib {builder|deinem Baumeister|deiner Baumeisterin} einen Namen."
-
-#, fuzzy
-#~ msgid "{part} is locked; see the character sheet."
-#~ msgstr "{part} ist noch gesperrt; schau in den Steckbrief."
-
-#, fuzzy
-#~ msgid "Constructrice"
-#~ msgstr "Baumeisterin"
-
-#, fuzzy
-#~ msgid "Constructor"
-#~ msgstr "Baumeister"
-
-#, fuzzy
-#~ msgid "available"
-#~ msgstr "verfügbar"
-
-#, fuzzy
-#~ msgid "needs a perk token"
-#~ msgstr "braucht eine Gabenmarke"
-
-#, fuzzy
-#~ msgid "requirements not met yet"
-#~ msgstr "Voraussetzungen noch nicht erfüllt"
-
-#, fuzzy
-#~ msgid "unknown"
-#~ msgstr "unbekannt"
-
-#, fuzzy
-#~ msgid "Builder"
-#~ msgstr "Bauprofi"
-
-#, fuzzy
-#~ msgid "City Builder"
-#~ msgstr "Stadtbauer"
-
-#, fuzzy
-#~ msgid "Craftsperson"
-#~ msgstr "Handwerksprofi"
-
-#, fuzzy
-#~ msgid "Grandmaster"
-#~ msgstr "Großmeister"
-
-#, fuzzy
-#~ msgid "Living Legend"
-#~ msgstr "Lebende Legende"
-
-#, fuzzy
-#~ msgid "Master Builder"
-#~ msgstr "Baumeister"
-
-#, fuzzy
-#~ msgid "Community Builder"
-#~ msgstr "Gemeinschaftsbauer"
-
-#, fuzzy
-#~ msgid "Helping Hand"
-#~ msgstr "Helfende Hand"
-
-#, fuzzy
-#~ msgid "Newcomer"
-#~ msgstr "Neuling"
-
-#, fuzzy
-#~ msgid "Pillar of the Community"
-#~ msgstr "Stütze der Gemeinschaft"
-
-#, fuzzy
-#~ msgid "Trusted Neighbour"
-#~ msgstr "Vertraute Nachbarschaft"
-
-#, fuzzy
-#~ msgid "{xp} XP and {karma} karma"
-#~ msgstr "{xp} EP und {karma} Karma"
-
-#, fuzzy
-#~ msgid ""
-#~ "Unspent: {attribute_points} {attribute_points|attribute point|attribute points}, {perk_tokens} "
-#~ "{perk_tokens|perk token|perk tokens}"
-#~ msgstr ""
-#~ "Noch frei: {attribute_points} {attribute_points|Eigenschaftspunkt|Eigenschaftspunkte}, "
-#~ "{perk_tokens} {perk_tokens|Gabenmarke|Gabenmarken}"
-
-#, fuzzy
-#~ msgid "Place the part: dip down (a short dip: one level lower)"
-#~ msgstr "Das Teil setzen: runtergehen (kurz runter: eine Ebene tiefer)"
-
-#, fuzzy
-#~ msgid "Remove a part (X, then dip down)"
-#~ msgstr "Ein Teil entfernen (X, dann runtergehen)"
-
-#, fuzzy
-#~ msgid "Choose a part: lift and lower a hand, point, lower it"
-#~ msgstr "Ein Teil wählen: eine Hand heben, zeigen, senken"
-
-#, fuzzy
-#~ msgid "Undo (Ctrl+Z)"
-#~ msgstr "Rückgängig (Strg+Z)"
-
-#, fuzzy
-#~ msgid "Strength"
-#~ msgstr "Kraft"
-
-#, fuzzy
-#~ msgid "How much your crane lifts. At 7: stone walls and steel beams."
-#~ msgstr "Wie viel dein Kran hebt. Ab 7: Steinwände und Stahlträger."
-
-#, fuzzy
-#~ msgid "Hands"
-#~ msgstr "Hände"
-
-#, fuzzy
-#~ msgid "How skilful your hands are. At 7: the large tree."
-#~ msgstr "Wie geschickt deine Hände sind. Ab 7: der große Baum."
-
-#, fuzzy
-#~ msgid "Ideas"
-#~ msgstr "Ideen"
-
-#, fuzzy
-#~ msgid "How many good ideas you have. At 7: the large window."
-#~ msgstr "Wie viele gute Ideen du hast. Ab 7: das große Fenster."
-
-#, fuzzy
-#~ msgid "Heart"
-#~ msgstr "Herz"
-
-#, fuzzy
-#~ msgid "How much you care for people. At 7: the sofa."
-#~ msgstr "Wie sehr dir die Menschen am Herzen liegen. Ab 7: das Sofa."
-
-#, fuzzy
-#~ msgid "Golden Hands"
-#~ msgstr "Goldene Hände"
-
-#, fuzzy
-#~ msgid "Guide lines and the coordinates of the part on the hook."
-#~ msgstr "Hilfslinien und die Koordinaten des Teils am Haken."
-
-#, fuzzy
-#~ msgid "The Colourist"
-#~ msgstr "Farbkünstler"
-
-#, fuzzy
-#~ msgid "Choose the colours of the parts (C)."
-#~ msgstr "Wähle die Farben der Teile (C)."
-
-#, fuzzy
-#~ msgid "Remove {part}: press Space or click."
-#~ msgstr "{part} entfernen: Leertaste oder Klick."
-
-#, fuzzy
-#~ msgid "Move the hook onto a part to remove it."
-#~ msgstr "Fahre mit dem Haken auf ein Teil, um es zu entfernen."
-
-#, fuzzy
-#~ msgid "Choose a part in the catalogue below: lift and lower your left hand."
-#~ msgstr "Wähle unten im Katalog ein Teil: Heb die linke Hand und senk sie wieder."
-
-#, fuzzy
-#~ msgid "{part} fits here: lift and lower your right hand to place it."
-#~ msgstr "{part} passt hierher: Heb die rechte Hand und senk sie wieder, um es zu setzen."
-
-#, fuzzy
-#~ msgid "To go on, hold your neutral posture, then lift and lower your right hand, or press P."
-#~ msgstr "Zum Weitermachen: Halt deine Grundhaltung, dann heb und senk die rechte Hand, oder drück P."
-
-#, fuzzy
-#~ msgid "Move the hook: lean left and right, rise and lower"
-#~ msgstr "Den Haken bewegen: nach links und rechts lehnen, heben und senken"
-
-#, fuzzy
-#~ msgid "Place the part: lift and lower your right hand"
-#~ msgstr "Das Teil setzen: die rechte Hand heben und senken"
-
-#, fuzzy
-#~ msgid "Remove a part (X, then place)"
-#~ msgstr "Ein Teil entfernen (X, dann setzen)"
-
-#, fuzzy
-#~ msgid "Choose a part: lift and lower your left hand, point, lower it"
-#~ msgstr "Ein Teil wählen: die linke Hand heben, zeigen, senken"
-
-#, fuzzy
-#~ msgid "What is needed:"
-#~ msgstr "Was gebraucht wird:"
-
-#, fuzzy
-#~ msgid "Wishes (optional):"
-#~ msgstr "Wünsche (freiwillig):"
-
-#, fuzzy
-#~ msgid "Reward: {reward} · about {placements} placements"
-#~ msgstr "Belohnung: {reward} · etwa {placements} Bauschritte"

@@ -70,6 +70,15 @@ Godot 4.6 implements no camera on Windows; the extension provides it there.
 The pose models were trained on the Body7 collection of datasets, some of which carry their own terms of use; check them before a commercial release.
 We distribute the models unmodified.
 
+### The handwriting fonts (the residents' hands)
+
+The residents' thank-you notes are written in these fonts, in `assets/fonts/`, unchanged (renamed: `Caveat-Variable.ttf`, `ShantellSans-Variable.ttf`). Each is licensed under the SIL Open Font License 1.1 and taken from the Google Fonts repository (https://github.com/google/fonts).
+
+* **Caveat**: Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat). License: [licenses/fonts/caveat-OFL.txt](licenses/fonts/caveat-OFL.txt)
+* **Bad Script**: Copyright 2011 The Bad Script Project Authors (https://github.com/alexeiva/badscript). License: [licenses/fonts/badscript-OFL.txt](licenses/fonts/badscript-OFL.txt)
+* **Shantell Sans**: Copyright 2022 The Shantell Sans Project Authors (https://github.com/arrowtype/shantell-sans). License: [licenses/fonts/shantellsans-OFL.txt](licenses/fonts/shantellsans-OFL.txt)
+* **Pangolin**: Copyright 2016 The Pangolin Project Authors (https://github.com/googlefonts/pangolin). License: [licenses/fonts/pangolin-OFL.txt](licenses/fonts/pangolin-OFL.txt)
+
 ### The sound effects
 
 * Files: `assets/sounds/*.ogg`, cut by `dev/sounds/cut_sounds.py` from the recordings listed in `dev/sounds/sources.json`.

@@ -31,6 +31,7 @@ func _all_screens() -> void:
     check(game.session.save(), "the game is saved into the fixture")
     await _show(game, "city_map")
     await _show(game, "book")
+    await _show(game, "office")
     for id in game.content.mission_order:
         game.mission_id = id
         await _show(game, "build_site")
@@ -40,6 +41,7 @@ func _all_screens() -> void:
     _complete_everything(game)
     await _show(game, "city_map")
     await _show(game, "book")
+    await _show(game, "office")
     for id in game.content.mission_order:
         game.mission_id = id
         await _show(game, "build_site")

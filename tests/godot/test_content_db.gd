@@ -215,6 +215,13 @@ func _test_sites_and_residents() -> void:
     data["residents"][0].erase("name")
     _expect_failure({"residents.json": data}, ["resident lacks the field name"], "a nameless one")
     data = _data("residents.json")
+    data["residents"][0]["hand"] = "typewriter"
+    _expect_failure(
+        {"residents.json": data},
+        ["resident vera writes in the unknown hand typewriter"],
+        "an unknown hand"
+    )
+    data = _data("residents.json")
     var vera := -1
     for i in range(data["residents"].size()):
         if data["residents"][i]["id"] == "vera":

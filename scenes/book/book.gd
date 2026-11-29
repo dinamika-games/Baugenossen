@@ -2,8 +2,8 @@ extends Control
 ## Show the journeyman's book (DESIGN.md, 4): the motto, the player's title
 ## and stamps (one for every solved project and one for every fulfilled
 ## wish), and the gratitude of every resident they met, with the gifts the
-## resident gave and whether another one is on the way. Nothing is bought
-## here: it only shows what the residents gave (see [Recognition]).
+## resident gave. Nothing is bought here, and nothing is promised: it only
+## shows what the residents gave (see [Recognition]).
 
 @onready var _game: Node = get_node("/root/Game")
 @onready var _settings: Node = get_node("/root/Settings")
@@ -75,21 +75,22 @@ func _stamps_panel(content: ContentDb, progress: Progress) -> Control:
             Grammar.format(tr("{count} {count|stamp|stamps} in your book."), {"count": count}), 18
         )
     )
-    var next := Recognition.next_title(progress, content)
-    var ahead := tr("You hold the highest title of the cooperative.")
-    if not next.is_empty():
-        ahead = Grammar.format(
-            tr("{missing} more {missing|stamp|stamps}, and your title is {title}."),
-            {"missing": int(next["missing"]), "title": tr(next["name"])}
-        )
-    box.add_child(Ui.label(ahead, 16, true))
+    # NOTE (mristin):
+    # The book tells what is in it, never what it would take to get more: no
+    # countdown to the next title or gift (DESIGN.md, 4.1).
+    if Recognition.next_title(progress, content).is_empty():
+        box.add_child(Ui.label(tr("You hold the highest title of the cooperative."), 16, true))
     box.add_child(
-        Ui.label(tr("Every solved project stamps your book, and so does every wish."), 16, true)
+        Ui.label(
+            tr(
+                "Your book keeps a stamp for every project you built and every wish that came true."
+            ),
+            16,
+            true
+        )
     )
     if progress.completed_missions.is_empty():
-        box.add_child(
-            Ui.label(tr("No stamps yet: solve a project, and its residents stamp it."), 16, true)
-        )
+        box.add_child(Ui.label(tr("There are no stamps in your book yet."), 16, true))
     for mission_id in content.mission_order:
         if progress.has_completed(mission_id):
             box.add_child(_stamp_line(content, progress, mission_id))
@@ -135,16 +136,12 @@ func _residents_grid(content: ContentDb, progress: Progress) -> Control:
     var thanks := Recognition.gratitude(progress, content)
     var given := Recognition.received_gifts(progress, content)
     for resident_id in Recognition.met_residents(progress, content):
-        grid.add_child(_resident_card(content, progress, resident_id, thanks, given))
+        grid.add_child(_resident_card(content, resident_id, thanks, given))
     return grid
 
 
 func _resident_card(
-    content: ContentDb,
-    progress: Progress,
-    resident_id: String,
-    thanks: Dictionary,
-    given: Array[Dictionary]
+    content: ContentDb, resident_id: String, thanks: Dictionary, given: Array[Dictionary]
 ) -> Control:
     var box := Ui.vbox(2)
     box.custom_minimum_size.x = 360
@@ -161,25 +158,13 @@ func _resident_card(
     for gift in given:
         if str(gift["resident_id"]) == resident_id:
             box.add_child(Ui.label("♥ " + tr(gift["name"]), 16, true))
-    var next := Recognition.next_gift(resident_id, progress, content)
-    if not next.is_empty():
-        var waiting := Ui.label(
-            Grammar.format(
-                tr("A gift is on the way: {missing} more {missing|thank you|thank-yous}."),
-                {"missing": int(next["missing"])}
-            ),
-            16,
-            true
-        )
-        waiting.modulate = Color(1, 1, 1, 0.7)
-        box.add_child(waiting)
     var panel := Ui.panel(box)
     panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     return panel
 
 
 func _on_back() -> void:
-    _game.go("city_map")
+    _game.go("office")
 
 
 func _unhandled_input(event: InputEvent) -> void:

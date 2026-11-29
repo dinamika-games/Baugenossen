@@ -184,8 +184,11 @@ func _load_sites(data: Dictionary) -> void:
 
 func _load_residents(data: Dictionary) -> void:
     for record in data.get("residents", []):
-        if _require(record, ["id", "name"], "resident"):
+        if _require(record, ["id", "name", "hand"], "resident"):
             residents[str(record["id"])] = record
+            # Their thank-you notes are written in their hand (see Handwriting).
+            if str(record["hand"]) not in Handwriting.HANDS:
+                _error("resident %s writes in the unknown hand %s" % [record["id"], record["hand"]])
 
 
 func _load_missions(data: Dictionary) -> void:

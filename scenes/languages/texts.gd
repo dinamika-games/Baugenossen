@@ -12,7 +12,7 @@ const MESSAGES := {
     "ERROR_NO_LANDING": "Nothing to land on below the hook: move it over the ground or a floor.",
     "PAUSE_BODY_RESUME_HINT": "To go on, hold your posture, then do a push-up, or press P.",
     "CREDITS_TEXT":
-    "Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n\nMade with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n\nThe pictures were painted for this game with ChatGPT (OpenAI) from our prompts. See THIRD_PARTY_NOTICES.md for all the licenses.",
+    "Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n\nMade with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n\nThe pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses.",
     "AUTO_CALIBRATING":
     "Go into your push-up position (or on your knees, hands on the floor) and hold still for a moment: the crane learns your posture.",
     "AUTO_RECALIBRATING":

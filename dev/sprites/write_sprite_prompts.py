@@ -573,6 +573,41 @@ def d_card(w, h):
     ]
 
 
+def d_office(w, h):
+    """The builder's office: a plank wall, a window onto the site, a desk; quiet in the middle."""
+    planks = [
+        rect(0, y, w, 120, "#c79a5b" if (y // 120) % 2 else "#bd8f52", None)
+        for y in range(0, h, 120)
+    ]
+    return planks + [
+        rect(w * 0.42, h * 0.08, w * 0.16, h * 0.3, "#b3e0ff", OUTLINE, 8),
+        line(w * 0.5, h * 0.08, w * 0.5, h * 0.38, OUTLINE, 6),
+        rect(w * 0.47, h * 0.12, 14, h * 0.24, "#e0a030", OUTLINE, 3),
+        rect(0, h * 0.86, w, h * 0.14, "#6b4a2c", OUTLINE, 4),
+        rect(w * 0.06, h * 0.8, 90, 70, "#e0a030", OUTLINE, 4, rx=30),
+        rect(w * 0.86, h * 0.76, 120, 90, "#9a3b2e", OUTLINE, 4, rx=6),
+    ]
+
+
+def d_corkboard(w, h):
+    dots = [
+        circle(x, y, 3, "#a77c4c", None)
+        for x in range(40, w - 30, 37)
+        for y in range(40, h - 30, 29)
+    ]
+    return [
+        rect(4, 4, w - 8, h - 8, "#6b4a2c", OUTLINE, 4, rx=8),
+        rect(28, 28, w - 56, h - 56, "#c9a06f", OUTLINE, 3),
+    ] + dots
+
+
+def d_note(w, h):
+    return [
+        rect(10, 16, w - 20, h - 26, "#fffbef", OUTLINE, 3, rx=3),
+        circle(w / 2, 22, 12, "#d9483b", OUTLINE, 3),
+    ]
+
+
 # --- the prompts -----------------------------------------------------------------------------
 
 # (id, final width px, final height px, drawing, description)
@@ -1028,6 +1063,55 @@ PROMPTS = [
                 320,
                 d_card,
                 "An empty paper card for a project on the city map: cream paper, softly rounded corners, a dark outline, an orange paper clip or pin at the top right. 9-slice: plain middle.",
+            ),
+        ],
+    },
+    {
+        "dir": "16_office_backdrop",
+        "title": "The builder's office: backdrop",
+        "intro": "The builder's office in a site hut, where the player looks up what the residents gave "
+        "them: the thank-you notes pinned to a cork board and the gifts on a shelf. The game lays the board, "
+        "the gifts and the buttons over this picture, so it stays calm and low in contrast. Seen straight "
+        "from the front.",
+        "sprites": [
+            (
+                "office_backdrop",
+                1920,
+                1080,
+                d_office,
+                "The inside of a cosy wooden site hut, seen straight at its back wall, full-bleed (no "
+                "transparency): warm wooden planks; at the top middle a small window with the yellow tower "
+                "crane outside; a hard hat on a hook at the bottom left; a rolled-up blueprint and a thermos "
+                "on a desk along the bottom; a red toolbox at the bottom right. The left half and the right "
+                "half of the wall above the desk stay plain (the game puts the board and the shelf there). "
+                "No text, no posters with writing.",
+            ),
+        ],
+    },
+    {
+        "dir": "17_office_board_note",
+        "title": "The builder's office: cork board and note paper",
+        "intro": "The cork board of the builder's office and the paper of the thank-you notes which the "
+        "residents pin to it. Both are stretched as **9-slice** images: keep the decorations in the corners "
+        "and the edges plain enough to stretch. Seen straight from the front.",
+        "sprites": [
+            (
+                "office_corkboard",
+                768,
+                512,
+                d_corkboard,
+                "An empty cork pin board in a dark wooden frame: light brown cork with its grain, the frame "
+                "with a screw in each corner. Nothing pinned on it (the game pins the notes). 9-slice: plain "
+                "cork in the middle, a plain frame along the edges.",
+            ),
+            (
+                "office_note",
+                384,
+                256,
+                d_note,
+                "An empty note card pinned to a board: cream paper, a slightly curled corner at the bottom "
+                "right, a red round pushpin at the top middle, a soft dark outline. Empty (the game writes the "
+                "note by hand). 9-slice: the pin stays in the top middle, the edges are plain.",
             ),
         ],
     },

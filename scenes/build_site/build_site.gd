@@ -878,7 +878,7 @@ func _recognition_lines(summary: Dictionary) -> Array[String]:
     if not summary["title"].is_empty():
         lines.append(
             Grammar.format(
-                tr("Enough stamps in your book: your new title is {title}."),
+                tr("The cooperative calls you {title} now."),
                 {"title": tr(summary["title"]["name"])}
             )
         )

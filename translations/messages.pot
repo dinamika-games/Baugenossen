@@ -10,7 +10,7 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr ""
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
 msgid "Back"
 msgstr ""
 
@@ -31,15 +31,11 @@ msgid "You hold the highest title of the cooperative."
 msgstr ""
 
 #: scenes/book/book.gd
-msgid "{missing} more {missing|stamp|stamps}, and your title is {title}."
+msgid "Your book keeps a stamp for every project you built and every wish that came true."
 msgstr ""
 
 #: scenes/book/book.gd
-msgid "Every solved project stamps your book, and so does every wish."
-msgstr ""
-
-#: scenes/book/book.gd
-msgid "No stamps yet: solve a project, and its residents stamp it."
+msgid "There are no stamps in your book yet."
 msgstr ""
 
 #: scenes/book/book.gd
@@ -48,10 +44,6 @@ msgstr ""
 
 #: scenes/book/book.gd
 msgid "{name}: {amount} {amount|thank you|thank-yous}"
-msgstr ""
-
-#: scenes/book/book.gd
-msgid "A gift is on the way: {missing} more {missing|thank you|thank-yous}."
 msgstr ""
 
 #: scenes/build_site/build_hud.gd
@@ -147,7 +139,7 @@ msgid "{names}: “{thanks}”"
 msgstr ""
 
 #: scenes/build_site/build_site.gd
-msgid "Enough stamps in your book: your new title is {title}."
+msgid "The cooperative calls you {title} now."
 msgstr ""
 
 #: scenes/build_site/build_site.gd
@@ -158,8 +150,8 @@ msgstr ""
 msgid "The cooperative's projects"
 msgstr ""
 
-#: scenes/city_map/city_map.gd
-msgid "Your book"
+#: scenes/city_map/city_map.gd scenes/office/office.gd
+msgid "Your office"
 msgstr ""
 
 #: scenes/city_map/city_map.gd
@@ -194,6 +186,31 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
+#: scenes/office/office.gd
+msgid "Your book"
+msgstr ""
+
+#: scenes/office/office.gd
+msgid "The thank-you notes on your board"
+msgstr ""
+
+#: scenes/office/office.gd
+msgid "Your board is still empty: there are no cards yet."
+msgstr ""
+
+#. the signature of a resident under their thank-you note or on their gift
+#: scenes/office/office.gd
+msgid "— {name}"
+msgstr ""
+
+#: scenes/office/office.gd
+msgid "The gifts on your shelf"
+msgstr ""
+
+#: scenes/office/office.gd
+msgid "Your shelf is still empty."
+msgstr ""
+
 #: scenes/session/game.gd
 msgid "Quit the game?"
 msgstr ""
@@ -219,7 +236,7 @@ msgid ""
 "\n"
 "Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
 "\n"
-"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. See THIRD_PARTY_NOTICES.md for all the licenses."
+"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses."
 msgstr ""
 
 #. message AUTO_CALIBRATING

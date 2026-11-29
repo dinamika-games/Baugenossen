@@ -1028,6 +1028,57 @@
           "dir": "sprites"
         }
       ]
+    },
+    {
+      "file": "Construction Hut Office Essentials.png",
+      "scale": 1.0,
+      "sprites": [
+        {
+          "id": "office_backdrop",
+          "at": [
+            836,
+            470
+          ],
+          "size": [
+            1920,
+            1080
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        }
+      ]
+    },
+    {
+      "file": "Corkboard and Pinned Note Illustration.png",
+      "scale": 1.0,
+      "sprites": [
+        {
+          "id": "office_corkboard",
+          "at": [
+            500,
+            360
+          ],
+          "size": [
+            768,
+            512
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "office_note",
+          "at": [
+            1268,
+            220
+          ],
+          "size": [
+            384,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        }
+      ]
     }
   ]
 }

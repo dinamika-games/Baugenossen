@@ -18,6 +18,7 @@ const SCREENS := {
     "build_site": "res://scenes/build_site/build_site.tscn",
     "credits": "res://scenes/main_menu/credits.tscn",
     "book": "res://scenes/book/book.tscn",
+    "office": "res://scenes/office/office.tscn",
 }
 
 var content: ContentDb

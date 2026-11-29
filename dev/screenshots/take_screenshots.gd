@@ -38,6 +38,7 @@ func _run() -> void:
     game.session.progress.completed_missions.append("place_to_sit")
     await _shoot(game, "city_map", output.path_join("02_city_map.png"))
     await _shoot(game, "book", output.path_join("02_book.png"))
+    await _shoot(game, "office", output.path_join("02_office.png"))
     game.mission_id = "first_home"
     await _shoot(game, "build_site", output.path_join("03_build_two_storeys.png"))
     game.session.store_site("first_home", single)
@@ -58,6 +59,7 @@ func _run() -> void:
         for objective in game.content.mission(id)["optional_objectives"]:
             game.session.progress.fulfilled_wishes["%s:%s" % [id, objective["id"]]] = true
     await _shoot(game, "book", output.path_join("08_book_full.png"))
+    await _shoot(game, "office", output.path_join("08_office_full.png"))
     game.mission_id = "first_home"
     game.session.replay("first_home")
     await _shoot(game, "build_site", output.path_join("09_build_gifts.png"))
