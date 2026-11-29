@@ -3,9 +3,12 @@ extends "res://tests/godot/godot_test.gd"
 ## dwell, once until the hand leaves; a toggle button toggles; a disabled one
 ## and one scrolled out of view are not clicked; at the bottom of a list, the
 ## list scrolls; and it does nothing while switched off (the build site).
+## Over a button of the main menu, a construction goes up as the dwell fills
+## (the shader itself needs a display: dev/screenshots shows it).
 
 const STEP := 1.0 / 60.0
 const HandCursorScript := preload("res://scenes/hand_cursor/hand_cursor.gd")
+const GameFixture := preload("res://tests/godot/game_fixture.gd")
 
 var cursor: Node
 var clicks := 0
@@ -78,6 +81,53 @@ func _run() -> void:
     cursor.enabled = true
     cursor.test_points = [] as Array[Vector2]
     screen.queue_free()
+    await _test_build_on_main_menu()
+
+
+## Hold a hand over a button of the main menu: the construction goes up around
+## it as far as the dwell came, and comes down when the hand leaves.
+func _test_build_on_main_menu() -> void:
+    GameFixture.new(self, "hand_cursor")
+    var menu: Node = load("res://scenes/main_menu/main_menu.tscn").instantiate()
+    root.add_child(menu)
+    await _frames(3)
+    var credits: Button = null
+    for node in menu.find_children("*", "Button", true, false):
+        var button := node as Button
+        check(
+            (
+                button.material is ShaderMaterial
+                and (button.material as ShaderMaterial).shader == Ui.BUTTON_FACE
+            ),
+            "the button %s is dressed" % button.text
+        )
+        if button.text == "Credits":
+            credits = button
+    check(credits != null, "the main menu has the credits")
+    var build: ColorRect = cursor._build
+    check(not build.visible, "nothing is built without a hand")
+    _point(credits.get_global_rect().get_center())
+    await _seconds(1.0)
+    check(build.visible, "a hand on the button builds")
+    var material := build.material as ShaderMaterial
+    check(material.shader == HandCursorScript.DWELL_BUILD, "with the construction shader")
+    var progress: float = material.get_shader_parameter("progress")
+    check(absf(progress - 0.5) < 0.05, "half built after half the dwell (%.2f)" % progress)
+    var around := credits.get_global_rect().grow(HandCursorScript.BUILD_MARGIN)
+    check(build.get_global_rect().is_equal_approx(around), "around the button, with room")
+    check(
+        (material.get_shader_parameter("size") as Vector2).is_equal_approx(around.size),
+        "the shader knows its size"
+    )
+    await _seconds(0.5)
+    var later: float = material.get_shader_parameter("progress")
+    check(later > progress, "the construction grows (%.2f)" % later)
+    _point(Vector2(5, 5))
+    await _frames(2)
+    check(not build.visible, "it comes down when the hand leaves")
+    cursor.test_points = [] as Array[Vector2]
+    menu.queue_free()
+    await _frames(1)
 
 
 func _point(at: Vector2) -> void:

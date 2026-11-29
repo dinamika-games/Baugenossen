@@ -42,6 +42,7 @@ static func create(label: String, action: Callable, is_primary := false) -> Boar
         button.add_theme_stylebox_override("pressed", _board(face.darkened(0.12)))
         button.add_theme_stylebox_override("disabled", _board(face.lerp(Color("d8d0c0"), 0.6)))
     button.add_theme_stylebox_override("focus", _focus())
+    Ui.dress(button)
     button.pressed.connect(action)
     button.pressed.connect(Ui._click.bind(button))
     button.mouse_entered.connect(button._grow.bind(true))

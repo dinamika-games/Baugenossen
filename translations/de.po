@@ -175,6 +175,11 @@ msgstr "Beenden"
 
 #: scenes/session/game.gd
 #, fuzzy
+msgid "Quit the game?"
+msgstr "Spiel beenden?"
+
+#: scenes/session/game.gd
+#, fuzzy
 msgid "Press Esc again to quit."
 msgstr "Drück noch einmal Esc, um zu beenden."
 

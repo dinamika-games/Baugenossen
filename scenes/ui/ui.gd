@@ -16,6 +16,8 @@ const ACCENT := Color("c7682b")
 const OK_COLOUR := Color("2f7a3a")
 const BAD_COLOUR := Color("b03a2e")
 
+const BUTTON_FACE := preload("res://scenes/ui/button_face.gdshader")
+
 
 static func make_theme(high_contrast := false) -> Theme:
     var theme := Theme.new()
@@ -75,7 +77,25 @@ static func button(text: String, action: Callable, minimum_width := 220) -> Butt
     result.custom_minimum_size = Vector2(minimum_width, BUTTON_HEIGHT)
     result.pressed.connect(action)
     result.pressed.connect(_click.bind(result))
+    dress(result, 6.0)
     return result
+
+
+## Shade the button with light, a bevel and grain (button_face.gdshader), and,
+## with a [param strip_inset] above 0, a caution strip that far inside its
+## bottom edge.
+static func dress(button: Button, strip_inset := 0.0) -> void:
+    var material := ShaderMaterial.new()
+    material.shader = BUTTON_FACE
+    material.set_shader_parameter("strip_inset", strip_inset)
+    button.material = material
+    button.resized.connect(_fit_face.bind(button))
+    _fit_face(button)
+
+
+static func _fit_face(button: Button) -> void:
+    var material := button.material as ShaderMaterial
+    material.set_shader_parameter("size", button.size)
 
 
 static func _click(_button: Button) -> void:

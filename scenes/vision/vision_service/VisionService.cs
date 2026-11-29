@@ -343,23 +343,25 @@ public partial class VisionService : Node
     /// picture, normalized (x, y, width, height); empty if none were found in the last 0.3 s,
     /// or the detector does not run.
     /// </summary>
-    public Rect2[] GetHeads()
+    public Godot.Collections.Array<Rect2> GetHeads()
     {
+        // NOTE (mristin):
+        // Not Rect2[]: Godot does not marshal arrays of Rect2, and leaves such a
+        // method out of the script, so that GDScript could not call it.
+        var heads = new Godot.Collections.Array<Rect2>();
         var snapshot = Volatile.Read(ref _latestHands);
         if (snapshot == null || !(_headTracking || _handTracking) || Now - snapshot.Timestamp > 0.3)
         {
-            return Array.Empty<Rect2>();
+            return heads;
         }
 
-        var heads = new Rect2[snapshot.Heads.Count];
-        for (int i = 0; i < heads.Length; i++)
+        foreach (var box in snapshot.Heads)
         {
-            var box = snapshot.Heads[i];
-            heads[i] = new Rect2(
+            heads.Add(new Rect2(
                 box.X1 / snapshot.Width,
                 box.Y1 / snapshot.Height,
                 box.Width / snapshot.Width,
-                box.Height / snapshot.Height);
+                box.Height / snapshot.Height));
         }
 
         return heads;

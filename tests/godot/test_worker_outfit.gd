@@ -44,6 +44,7 @@ func _run() -> void:
     _test_without_shoulders()
     _test_helmet_on_detected_head()
     _test_head_is_smoothed_and_held()
+    _test_vest_is_smoothed()
     _test_upright()
 
 
@@ -188,6 +189,34 @@ func _test_head_is_smoothed_and_held() -> void:
     check(
         (lost["helmet"] * ears).distance_to(Vector2(100, 40) + ears * 0.75) < 1.0,
         "a head lost for long falls back to the ears"
+    )
+
+
+func _test_vest_is_smoothed() -> void:
+    var outfit := WorkerOutfit.load_default()
+    var body := _body(outfit, "front_low")
+    var shoulder: Vector2 = outfit.views["front_low"]["points"]["left_shoulder"]
+    var lowest := INF
+    var highest := -INF
+    for frame in range(90):
+        # NOTE (mristin):
+        # The shoulders jitter by 6 pixels up and down from frame to frame
+        # while the player holds still.
+        var points: Array = body[0].duplicate()
+        var shift := Vector2(0, 6 if frame % 2 == 0 else -6)
+        points[5] += shift
+        points[6] += shift
+        var placed := outfit.place(points, body[1], [], frame / 30.0)
+        if frame >= 60:
+            var y: float = (placed["vest"] * shoulder).y
+            lowest = minf(lowest, y)
+            highest = maxf(highest, y)
+    check(highest - lowest < 3.0, "the vest is calm (%.1f of 12 pixels)" % (highest - lowest))
+    var expected: Vector2 = body[0][5]
+    var placed := outfit.place(body[0], body[1], [], 5.0)
+    check(
+        (placed["vest"] * shoulder).distance_to(expected) < 1.0,
+        "after a loss, the vest sits on the shoulders at once"
     )
 
 

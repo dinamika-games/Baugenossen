@@ -28,7 +28,7 @@ var pose_provider: PoseProvider = null
 var pose_calibration: Dictionary = {}
 
 var _quit_left := 0.0
-var _quit_hint: Label
+var _quit_dialog: Control
 
 
 func _ready() -> void:
@@ -44,30 +44,52 @@ func _ready() -> void:
     else:
         pose_provider = VisionPoseProvider.new(get_node_or_null("/root/Vision"))
     ensure_pose.call_deferred()
+    _build_quit_dialog()
+
+
+## The dialogue of the first Esc: the screen dims, and a board in the middle
+## asks to press Esc again to quit. It does not take the mouse or the hands.
+func _build_quit_dialog() -> void:
     var layer := CanvasLayer.new()
     layer.layer = 99
     add_child(layer)
-    _quit_hint = Label.new()
-    _quit_hint.text = tr("Press Esc again to quit.")
-    _quit_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    _quit_hint.add_theme_font_size_override("font_size", 28)
-    _quit_hint.add_theme_color_override("font_color", Color.WHITE)
-    _quit_hint.add_theme_color_override("font_outline_color", Color.BLACK)
-    _quit_hint.add_theme_constant_override("outline_size", 8)
-    _quit_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-    _quit_hint.offset_top = -220
-    _quit_hint.visible = false
-    layer.add_child(_quit_hint)
+    _quit_dialog = Control.new()
+    _quit_dialog.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _quit_dialog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _quit_dialog.theme = Ui.make_theme(bool(get_node("/root/Settings").get_value("high_contrast")))
+    _quit_dialog.visible = false
+    layer.add_child(_quit_dialog)
+    var dim := ColorRect.new()
+    dim.color = Color(0, 0, 0, 0.45)
+    dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _quit_dialog.add_child(dim)
+    var box := Ui.vbox(Ui.BUTTON_GAP / 2)
+    box.alignment = BoxContainer.ALIGNMENT_CENTER
+    var title := Ui.label(tr("Quit the game?"), 30)
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    box.add_child(title)
+    var hint := Ui.label(tr("Press Esc again to quit."), Ui.FONT_SIZE + 4)
+    hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    box.add_child(hint)
+    var panel := Ui.panel(box)
+    panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    panel.custom_minimum_size = Vector2(560, 180)
+    panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+    panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+    panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+    _quit_dialog.add_child(panel)
 
 
 func _process(delta: float) -> void:
     if _quit_left > 0.0:
         _quit_left -= delta
-        _quit_hint.visible = _quit_left > 0.0
+        _quit_dialog.visible = _quit_left > 0.0
 
 
 ## Quit on the second press of Esc, so that a stray key does not end the game:
-## the first press shows the hint (and does what Esc does on the screen).
+## the first press shows the dialogue (and does what Esc does on the screen),
+## which goes away after [constant QUIT_WINDOW] seconds.
 func _input(event: InputEvent) -> void:
     if not (event is InputEventKey and event.pressed and not event.echo):
         return
@@ -77,9 +99,8 @@ func _input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
         quit()
         return
-    _quit_hint.text = tr("Press Esc again to quit.")
     _quit_left = QUIT_WINDOW
-    _quit_hint.visible = true
+    _quit_dialog.visible = true
 
 
 func _notification(what: int) -> void:

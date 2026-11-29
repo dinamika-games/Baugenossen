@@ -139,6 +139,10 @@ msgid "Quit"
 msgstr ""
 
 #: scenes/session/game.gd
+msgid "Quit the game?"
+msgstr ""
+
+#: scenes/session/game.gd
 msgid "Press Esc again to quit."
 msgstr ""
 

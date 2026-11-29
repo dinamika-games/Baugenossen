@@ -12,7 +12,8 @@ extends RefCounted
 ## the key points of its view in its pixels (assets/sprites/worker/anchors.json,
 ## written by dev/sprites/cut_worker.py); [method place] picks the view from
 ## the key points and maps the sprite's key points onto the player's with a
-## similarity: the shoulders carry the vest. The helmet follows the player's
+## similarity: the shoulders carry the vest, smoothed (the key points jitter,
+## and the vest shook with them). The helmet follows the player's
 ## head as the head detector finds it (a box, steadier than the key points of
 ## the face), smoothed; without a head, the ears or the eyes carry it.
 ##
@@ -81,6 +82,13 @@ const HEAD_HOLD := 0.5
 const HEAD_CUTOFF := 1.0
 const HEAD_BETA := 0.007
 
+## The smoothing of the shoulders which carry the vest (1€ filter, on pixels of
+## the picture), as for the head; after a loss of this many seconds, the
+## smoothing starts anew.
+const SHOULDER_CUTOFF := 1.0
+const SHOULDER_BETA := 0.007
+const SHOULDER_HOLD := 0.5
+
 ## The views: name -> {"points": {name -> Vector2}, "hidden": Array}.
 var views := {}
 ## The size of the (square) sprites, in pixels.
@@ -95,6 +103,9 @@ var _head_size := OneEuroFilter.new(HEAD_CUTOFF, HEAD_BETA)
 ## The smoothed head: its middle and its size (the square root of its area).
 var _head := Vector3.ZERO
 var _head_at := -INF
+## The smoothing of the left and the right shoulder, x and y each.
+var _shoulder_filters: Array[OneEuroFilter] = []
+var _shoulders_at := -INF
 
 
 ## The outfit with the painted anchors, or null without them.
@@ -149,6 +160,7 @@ func place(points: Array, scores: Array, heads: Array = [], now := 0.0) -> Dicti
             seen[NAMES[index]] = points[index]
     if not (seen.has("left_shoulder") and seen.has("right_shoulder")):
         return {}
+    var smoothed := _smooth_shoulders(seen, now)
     var view := _settle(_pick_view(seen))
     var helmet_view := view
     var vest_view := view
@@ -164,8 +176,8 @@ func place(points: Array, scores: Array, heads: Array = [], now := 0.0) -> Dicti
         helmet = _fit(HELMET_PAIRS, fitted["points"], fitted["hidden"], seen)
     var vest: Variant = null
     if vest_view != "":
-        var body := _template(vest_view, flip, seen)
-        vest = _fit(VEST_PAIRS, body["points"], body["hidden"], seen)
+        var body := _template(vest_view, flip, smoothed)
+        vest = _fit(VEST_PAIRS, body["points"], body["hidden"], smoothed)
     return {
         "view": view,
         "flip": flip,
@@ -174,6 +186,27 @@ func place(points: Array, scores: Array, heads: Array = [], now := 0.0) -> Dicti
         "helmet": helmet,
         "vest": vest,
     }
+
+
+## The key points which are seen, with the shoulders smoothed (only the vest
+## takes them: the choice of the view needs no lag).
+func _smooth_shoulders(seen: Dictionary, now: float) -> Dictionary:
+    if _shoulder_filters.is_empty():
+        for i in 4:
+            _shoulder_filters.append(OneEuroFilter.new(SHOULDER_CUTOFF, SHOULDER_BETA))
+    if now - _shoulders_at > SHOULDER_HOLD:
+        for filter in _shoulder_filters:
+            filter.reset()
+    _shoulders_at = now
+    var smoothed := seen.duplicate()
+    var i := 0
+    for name in ["left_shoulder", "right_shoulder"]:
+        var point: Vector2 = seen[name]
+        smoothed[name] = Vector2(
+            _shoulder_filters[i].filter(point.x, now), _shoulder_filters[i + 1].filter(point.y, now)
+        )
+        i += 2
+    return smoothed
 
 
 ## The key points of the view's sprites (mirrored if [param flip]), named after

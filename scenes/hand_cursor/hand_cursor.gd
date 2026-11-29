@@ -7,7 +7,9 @@ extends CanvasLayer
 ## [method picture_to_screen]).
 ##
 ## A hand clicks a button by holding its cursor over it for
-## [constant DWELL_SECONDS]: a ring fills around the button meanwhile. The
+## [constant DWELL_SECONDS]: meanwhile, a construction goes up at the button
+## (caution tape laid around it, bricks laid inside it; see
+## dwell_build.gdshader). The
 ## cursor is calm and sticky, since hands are hard to hold still and the
 ## detections jitter: on a button, it is drawn towards the middle and leaves
 ## only when the hand moves clearly beyond the edge, and it glides instead of
@@ -54,6 +56,11 @@ const SAME_HAND := 0.25
 
 const RADIUS := 26.0
 
+## The room around the button for the tape of the dwell, in pixels.
+const BUILD_MARGIN := 18.0
+
+const DWELL_BUILD := preload("res://scenes/hand_cursor/dwell_build.gdshader")
+
 ## Whether the hands point on this screen; the build site turns it off while
 ## the player builds.
 var enabled := true
@@ -71,6 +78,7 @@ var lowest := LOWEST_WITHOUT_SHOULDERS
 var _picture := Vector2(4, 3)
 var _hands: Array[Hand] = []
 var _canvas: Control
+var _build: ColorRect
 var _dwell_button: BaseButton = null
 var _dwell := 0.0
 var _clicked := false
@@ -79,6 +87,12 @@ var _clicked := false
 func _ready() -> void:
     layer = 100
     process_mode = Node.PROCESS_MODE_ALWAYS
+    _build = ColorRect.new()
+    _build.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _build.material = ShaderMaterial.new()
+    (_build.material as ShaderMaterial).shader = DWELL_BUILD
+    _build.visible = false
+    add_child(_build)
     _canvas = Control.new()
     _canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -108,6 +122,7 @@ func _process(delta: float) -> void:
         cursors.clear()
     _update_dwell(delta)
     _scroll(delta)
+    _show_build()
     _canvas.queue_redraw()
 
 
@@ -297,30 +312,25 @@ func _follow_hands(service: Node) -> void:
 
 
 func _draw_cursors() -> void:
-    if is_instance_valid(_dwell_button) and _dwell > 0.0:
-        _draw_ring(_dwell_button.get_global_rect().grow(5.0), _dwell)
     for point in cursors:
         _draw_hand(point)
 
 
-## A ring around the button, clockwise from the top left, filled to the share.
-func _draw_ring(outer: Rect2, share: float) -> void:
-    var corners := [
-        outer.position,
-        Vector2(outer.end.x, outer.position.y),
-        outer.end,
-        Vector2(outer.position.x, outer.end.y),
-        outer.position,
-    ]
-    var reached := 2.0 * (outer.size.x + outer.size.y) * share
-    for i in range(4):
-        if reached <= 0.0:
-            break
-        var from: Vector2 = corners[i]
-        var to: Vector2 = corners[i + 1]
-        var side := from.distance_to(to)
-        _canvas.draw_line(from, from.lerp(to, minf(1.0, reached / side)), Ui.ACCENT, 6.0)
-        reached -= side
+## Build at the button under the hand, as far as the dwell came.
+func _show_build() -> void:
+    _build.visible = is_instance_valid(_dwell_button) and not _clicked
+    if not _build.visible:
+        return
+    var rect := _dwell_button.get_global_rect().grow(BUILD_MARGIN)
+    _build.position = rect.position
+    _build.size = rect.size
+    var material := _build.material as ShaderMaterial
+    material.set_shader_parameter("progress", _dwell)
+    material.set_shader_parameter("size", rect.size)
+    material.set_shader_parameter("margin", BUILD_MARGIN)
+    var settings := get_node_or_null("/root/Settings")
+    var still := settings != null and bool(settings.get_value("reduced_motion"))
+    material.set_shader_parameter("motion", 0.0 if still else 1.0)
 
 
 ## An open hand: a palm and five fingers, outlined, big enough to see from afar.
