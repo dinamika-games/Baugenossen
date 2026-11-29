@@ -42,6 +42,7 @@ static func start(
         var walker := {
             "look": look,
             "path": path,
+            "lengths": _lengths(path),
             "progress": -float(index) * 0.8,
             "position": Vector2(grid.entry.x + 0.5, grid.entry.y),
             "step": 0.0,
@@ -71,24 +72,39 @@ func _pick_goal(grid: WorldGrid, analysis: SiteAnalysis, taken: Dictionary, inde
     return Vector2i(-1, -1)
 
 
-## Move everyone on; return whether all arrived.
+## Move everyone on; return whether all arrived. They walk at the same speed
+## everywhere, also up the stairs and the ladders, which link cells farther
+## apart than one.
 func update(delta: float, reduced_motion: bool) -> bool:
     var arrived := true
     for walker in walkers:
         var path: Array[Vector2i] = walker["path"]
-        var last := float(path.size() - 1)
+        var lengths: Array[float] = walker["lengths"]
+        var total: float = lengths[lengths.size() - 1]
         walker["progress"] = (
-            last if reduced_motion else minf(last, float(walker["progress"]) + delta * SPEED)
+            total if reduced_motion else minf(total, float(walker["progress"]) + delta * SPEED)
         )
         var progress := maxf(0.0, float(walker["progress"]))
-        var i := mini(int(progress), path.size() - 1)
+        var i := 0
+        while i + 1 < path.size() - 1 and lengths[i + 1] <= progress:
+            i += 1
         var j := mini(i + 1, path.size() - 1)
         var a := Vector2(path[i].x + 0.5, path[i].y)
         var b := Vector2(path[j].x + 0.5, path[j].y)
-        walker["position"] = a.lerp(b, progress - float(i))
+        var piece := lengths[j] - lengths[i]
+        var share := clampf((progress - lengths[i]) / piece, 0.0, 1.0) if piece > 0.0 else 0.0
+        walker["position"] = a.lerp(b, share)
         if not is_equal_approx(a.x, b.x):
             walker["look"]["facing"] = signf(b.x - a.x)
-        walker["step"] = progress if progress < last else 0.0
-        if float(walker["progress"]) < last:
+        walker["step"] = progress if progress < total else 0.0
+        if float(walker["progress"]) < total:
             arrived = false
     return arrived
+
+
+## How far along the path each of its cells is, in cells (0 for the first).
+static func _lengths(path: Array[Vector2i]) -> Array[float]:
+    var lengths: Array[float] = [0.0]
+    for i in range(1, path.size()):
+        lengths.append(lengths[i - 1] + Vector2(path[i - 1]).distance_to(Vector2(path[i])))
+    return lengths

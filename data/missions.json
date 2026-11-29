@@ -251,6 +251,15 @@
         },
         {
           "resident_id": "vera"
+        },
+        {
+          "resident_id": "priya"
+        },
+        {
+          "resident_id": "yuki"
+        },
+        {
+          "resident_id": "fatima"
         }
       ],
       "zones": {
@@ -384,6 +393,15 @@
         },
         {
           "resident_id": "noor"
+        },
+        {
+          "resident_id": "sam"
+        },
+        {
+          "resident_id": "maya"
+        },
+        {
+          "resident_id": "mei"
         }
       ],
       "zones": {},

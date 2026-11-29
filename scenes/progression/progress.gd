@@ -31,6 +31,25 @@ static func from_dict(data: Variant, content: ContentDb, problems: Array[String]
             progress.completed_missions.append(str(id))
         else:
             problems.append("unknown mission %s" % id)
-    for id in data.get("fulfilled_wishes", []):
-        progress.fulfilled_wishes[str(id)] = true
+    var wishes: Variant = data.get("fulfilled_wishes", [])
+    if not wishes is Array:
+        problems.append("the fulfilled wishes are not a list")
+        return progress
+    for key in wishes:
+        if key is String and _is_wish(key, content):
+            progress.fulfilled_wishes[key] = true
+        else:
+            problems.append("unknown wish %s" % key)
     return progress
+
+
+## Whether the key names a wish of a mission: "<mission ID>:<objective ID>"
+## of one of its optional objectives.
+static func _is_wish(key: String, content: ContentDb) -> bool:
+    var parts := key.split(":")
+    if parts.size() != 2 or not content.missions.has(parts[0]):
+        return false
+    for objective in content.mission(parts[0]).get("optional_objectives", []):
+        if str(objective.get("id", "")) == parts[1]:
+            return true
+    return false

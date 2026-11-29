@@ -90,7 +90,14 @@ func dispatch(action: String, argument: Variant = null) -> bool:
             _state_before_pause = state if state != GESTURE_PENDING else BUILD
             set_state(PAUSED)
         "resume":
-            set_state(_state_before_pause if _state_before_pause != PAUSED else BUILD)
+            # NOTE (mristin):
+            # A pause returns to where it paused; the review returns to
+            # building. Either way, an older pause is forgotten.
+            if state == PAUSED and _state_before_pause != PAUSED:
+                set_state(_state_before_pause)
+            else:
+                set_state(BUILD)
+            _state_before_pause = BUILD
         "open_catalogue":
             set_state(CATALOGUE if state == BUILD else BUILD)
         "select_part":

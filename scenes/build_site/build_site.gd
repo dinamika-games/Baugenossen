@@ -214,6 +214,11 @@ func _process(delta: float) -> void:
             view.residents.append(walker)
         if arrived and view.bubble.is_empty() and not _walk.walkers.is_empty():
             view.bubble = {"text": tr(mission["thanks"]), "position": _walk.walkers[0]["position"]}
+        # NOTE (mristin):
+        # The hook stands still now; the camera follows the residents, with
+        # room on the left for the thanks in the bubble above the first one.
+        if not _walk.walkers.is_empty():
+            _follow(_walk.walkers[0]["position"], 240.0)
         view.queue_redraw()
     if dispatcher.state == InputDispatcher.COMPLETE:
         var left: float = COMPLETE_SECONDS - (_game.pose_provider.now() - _completed_at)
@@ -629,9 +634,15 @@ func _show_message() -> void:
 
 
 func _follow_hook() -> void:
-    var screen := get_viewport().get_canvas_transform() * view.to_screen(hook)
+    _follow(hook, 160.0)
+
+
+## Scroll the camera sideways so that the point (in cells) stays at least
+## [param left] pixels from the left of the screen and clear of the checklist.
+func _follow(point: Vector2, left: float) -> void:
+    var screen := get_viewport().get_canvas_transform() * view.to_screen(point)
     var size := get_viewport_rect().size
-    var margin := Rect2(Vector2(160, 0), Vector2(size.x - 160 - 360 - 160, size.y))
+    var margin := Rect2(Vector2(left, 0), Vector2(size.x - left - 360 - 160, size.y))
     if not margin.has_point(screen):
         var shift := screen - screen.clamp(margin.position, margin.end)
         camera.position += shift / camera.zoom.x

@@ -198,13 +198,13 @@ msgid ""
 "\n"
 "Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
 "\n"
-"The pictures are placeholder drawings made in code. See THIRD_PARTY_NOTICES.md for all the licenses."
+"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. See THIRD_PARTY_NOTICES.md for all the licenses."
 msgstr ""
 "Baugenossen wird von Dinamika Games und allen Mitwirkenden gemacht, unter der MIT-Lizenz.\n"
 "\n"
 "Gemacht mit der Godot Engine. Die Körpererkennung verwendet RTMO und RTMPose von OpenMMLab (Apache License 2.0) über ONNX Runtime (MIT); die Kamera läuft nur auf diesem Computer, nichts wird aufgezeichnet oder verschickt.\n"
 "\n"
-"Die Bilder sind vorläufige Zeichnungen aus Code. Alle Lizenzen stehen in THIRD_PARTY_NOTICES.md."
+"Die Bilder wurden für dieses Spiel mit ChatGPT (OpenAI) nach unseren Vorgaben gemalt. Alle Lizenzen stehen in THIRD_PARTY_NOTICES.md."
 
 #. message AUTO_CALIBRATING
 #: scenes/languages/texts.gd
@@ -1234,6 +1234,42 @@ msgid "Noor"
 msgstr "Noor"
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+#, fuzzy
+msgid "Priya"
+msgstr "Priya"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+#, fuzzy
+msgid "Mei"
+msgstr "Mei"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+#, fuzzy
+msgid "Yuki"
+msgstr "Yuki"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+#, fuzzy
+msgid "Sam"
+msgstr "Sam"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+#, fuzzy
+msgid "Maya"
+msgstr "Maya"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+#, fuzzy
+msgid "Fatima"
+msgstr "Fatima"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/sites.json
 #, fuzzy
 msgid "The meadow"
@@ -1244,6 +1280,20 @@ msgstr "Die Wiese"
 #, fuzzy
 msgid "The flat plot"
 msgstr "Das flache Grundstück"
+
+#, fuzzy
+#~ msgid ""
+#~ "Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n"
+#~ "\n"
+#~ "Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
+#~ "\n"
+#~ "The pictures are placeholder drawings made in code. See THIRD_PARTY_NOTICES.md for all the licenses."
+#~ msgstr ""
+#~ "Baugenossen wird von Dinamika Games und allen Mitwirkenden gemacht, unter der MIT-Lizenz.\n"
+#~ "\n"
+#~ "Gemacht mit der Godot Engine. Die Körpererkennung verwendet RTMO und RTMPose von OpenMMLab (Apache License 2.0) über ONNX Runtime (MIT); die Kamera läuft nur auf diesem Computer, nichts wird aufgezeichnet oder verschickt.\n"
+#~ "\n"
+#~ "Die Bilder sind vorläufige Zeichnungen aus Code. Alle Lizenzen stehen in THIRD_PARTY_NOTICES.md."
 
 #, fuzzy
 #~ msgid "Moving in!"

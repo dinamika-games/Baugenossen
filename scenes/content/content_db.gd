@@ -38,8 +38,17 @@ static func get_default() -> ContentDb:
     return _default
 
 
+## Load the content of the directory, replacing what was loaded before;
+## return whether it is valid (see [member errors]).
 func load_from(directory: String) -> bool:
     errors.clear()
+    parts.clear()
+    part_order.clear()
+    categories.clear()
+    sites.clear()
+    residents.clear()
+    missions.clear()
+    mission_order.clear()
     _load_parts(_read_json(directory + "/parts.json"))
     _load_sites(_read_json(directory + "/sites.json"))
     _load_residents(_read_json(directory + "/residents.json"))

@@ -284,9 +284,12 @@ func load_dict(data: Dictionary) -> Array[String]:
         if instance == null:
             problems.append("malformed instance %s" % [record])
             continue
-        if instance.protected or instances.has(instance.id):
+        if instance.protected:
             # NOTE (mristin):
             # The protected parts come from the site definition, not the save.
+            continue
+        if instances.has(instance.id):
+            problems.append("duplicate instance ID %d" % instance.id)
             continue
         var definition := content.part(instance.definition_id)
         if definition == null:

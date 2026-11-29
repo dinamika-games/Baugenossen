@@ -2,9 +2,14 @@ extends "res://tests/godot/godot_test.gd"
 ## Start every screen headless and check that it builds without errors and
 ## fits on one screen of 1280 x 720 (nothing scrolls: no scroll bar, and no
 ## control reaches beyond the screen), with and without a game in progress,
-## in English and in German, also with a long Unicode name (DESIGN.md, 7 and 8).
+## in English and in German, also with a long Unicode name (DESIGN.md, 7 and 8),
+## and that every screen keeps the contracts of the screens (see
+## contracts/contract_book.gd).
 
+const ContractBook := preload("res://tests/godot/contracts/contract_book.gd")
 const GameFixture := preload("res://tests/godot/game_fixture.gd")
+
+var book := ContractBook.new()
 
 
 func _run() -> void:
@@ -12,6 +17,9 @@ func _run() -> void:
         TranslationServer.set_locale(locale)
         await _all_screens()
     TranslationServer.set_locale("en")
+    check(book.checks() > 0, "the contracts were checked (%d times)" % book.checks())
+    for violation in book.violations():
+        check(false, "the contract is broken: %s" % violation)
 
 
 func _all_screens() -> void:
@@ -34,6 +42,7 @@ func _show(game: Node, screen: String) -> void:
     for i in range(3):
         await process_frame
     check(scene.is_inside_tree(), "the screen %s runs" % screen)
+    book.check_screen(scene, screen)
     if screen != "build_site":
         _check_fits(scene, screen)
     scene.queue_free()

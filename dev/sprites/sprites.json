@@ -14,140 +14,1019 @@
     {
       "file": "Hand-Drawn Fantasy Construction Sprite Sheet.png",
       "sprites": [
-        {"id": "floor_wood", "at": [155, 61], "size": [256, 32], "fit": "stretch", "dir": "parts"},
-        {"id": "roof_flat", "at": [456, 61], "size": [256, 32], "fit": "stretch", "dir": "parts"},
-        {"id": "wall_wood", "at": [643, 437], "size": [32, 768], "fit": "stretch", "dir": "parts"},
-        {"id": "wall_short", "at": [716, 175], "size": [32, 256], "fit": "stretch", "dir": "parts"},
-        {"id": "wall_stone", "at": [789, 437], "size": [32, 768], "fit": "stretch", "dir": "parts"},
-        {"id": "door_wood", "at": [880, 306], "size": [64, 512], "fit": "stretch", "dir": "parts"},
         {
-          "id": "beam_wood", "at": [1216, 123], "size": [512, 128], "fit": "stretch",
-          "into": [0, 0.1875, 1, 1], "dir": "parts"
+          "id": "floor_wood",
+          "at": [
+            155,
+            61
+          ],
+          "size": [
+            256,
+            32
+          ],
+          "fit": "stretch",
+          "dir": "parts"
         },
         {
-          "id": "beam_steel", "at": [417, 946], "size": [768, 128], "fit": "stretch",
-          "into": [0, 0.1875, 1, 1], "dir": "parts"
+          "id": "roof_flat",
+          "at": [
+            456,
+            61
+          ],
+          "size": [
+            256,
+            32
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "wall_wood",
+          "at": [
+            643,
+            437
+          ],
+          "size": [
+            32,
+            768
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "wall_short",
+          "at": [
+            716,
+            175
+          ],
+          "size": [
+            32,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "wall_stone",
+          "at": [
+            789,
+            437
+          ],
+          "size": [
+            32,
+            768
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "door_wood",
+          "at": [
+            880,
+            306
+          ],
+          "size": [
+            64,
+            512
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "beam_wood",
+          "at": [
+            1216,
+            123
+          ],
+          "size": [
+            512,
+            128
+          ],
+          "fit": "stretch",
+          "into": [
+            0,
+            0.1875,
+            1,
+            1
+          ],
+          "dir": "parts"
+        },
+        {
+          "id": "beam_steel",
+          "at": [
+            417,
+            946
+          ],
+          "size": [
+            768,
+            128
+          ],
+          "fit": "stretch",
+          "into": [
+            0,
+            0.1875,
+            1,
+            1
+          ],
+          "dir": "parts"
         }
       ]
     },
     {
       "file": "Hand-Drawn Cartoon Game Assets Sprite Sheet.png",
       "sprites": [
-        {"id": "back_wall", "at": [100, 273], "size": [256, 768], "fit": "stretch", "dir": "parts"},
-        {"id": "back_wall_1", "at": [292, 273], "size": [256, 768], "fit": "stretch", "dir": "parts"},
-        {"id": "back_wall_2", "at": [485, 273], "size": [256, 768], "fit": "stretch", "dir": "parts"},
-        {"id": "window_basic", "at": [679, 120], "size": [256, 256], "fit": "stretch", "dir": "parts"},
-        {"id": "window_large", "at": [947, 120], "size": [512, 256], "fit": "stretch", "dir": "parts"},
-        {"id": "stairs_basic", "at": [300, 850], "size": [768, 768], "fit": "stretch", "dir": "parts"},
-        {"id": "ladder_basic", "at": [561, 769], "size": [128, 768], "fit": "stretch", "dir": "parts"}
+        {
+          "id": "back_wall",
+          "at": [
+            100,
+            273
+          ],
+          "size": [
+            256,
+            768
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "back_wall_1",
+          "at": [
+            292,
+            273
+          ],
+          "size": [
+            256,
+            768
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "back_wall_2",
+          "at": [
+            485,
+            273
+          ],
+          "size": [
+            256,
+            768
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "window_basic",
+          "at": [
+            679,
+            120
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "window_large",
+          "at": [
+            947,
+            120
+          ],
+          "size": [
+            512,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "stairs_basic",
+          "at": [
+            300,
+            850
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "ladder_basic",
+          "at": [
+            561,
+            769
+          ],
+          "size": [
+            128,
+            768
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "Cozy Watercolor Furniture Set.png",
       "sprites": [
-        {"id": "bed_single", "at": [330, 280], "size": [384, 256], "fit": "stretch", "dir": "parts"},
-        {"id": "table_basic", "at": [890, 345], "size": [256, 256], "fit": "bottom", "dir": "parts"},
-        {"id": "chair_basic", "at": [1240, 270], "size": [128, 256], "fit": "stretch", "dir": "parts"},
-        {"id": "bench_basic", "at": [335, 735], "size": [384, 256], "fit": "stretch", "dir": "parts"},
-        {"id": "sofa_basic", "at": [1095, 740], "size": [512, 256], "fit": "stretch", "dir": "parts"}
+        {
+          "id": "bed_single",
+          "at": [
+            330,
+            280
+          ],
+          "size": [
+            384,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "table_basic",
+          "at": [
+            890,
+            345
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "chair_basic",
+          "at": [
+            1240,
+            270
+          ],
+          "size": [
+            128,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "bench_basic",
+          "at": [
+            335,
+            735
+          ],
+          "size": [
+            384,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        },
+        {
+          "id": "sofa_basic",
+          "at": [
+            1095,
+            740
+          ],
+          "size": [
+            512,
+            256
+          ],
+          "fit": "stretch",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "Watercolor Kitchen Essentials Collection.png",
       "sprites": [
-        {"id": "sink_basic", "at": [305, 360], "size": [256, 256], "fit": "bottom", "dir": "parts"},
-        {"id": "toilet_basic", "at": [765, 380], "size": [128, 256], "fit": "bottom", "dir": "parts"},
-        {"id": "stove_basic", "at": [1230, 400], "size": [256, 256], "fit": "bottom", "dir": "parts"},
-        {"id": "lamp_basic", "at": [163, 795], "size": [128, 128], "fit": "bottom", "dir": "parts"}
+        {
+          "id": "sink_basic",
+          "at": [
+            305,
+            360
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "toilet_basic",
+          "at": [
+            765,
+            380
+          ],
+          "size": [
+            128,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "stove_basic",
+          "at": [
+            1230,
+            400
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "lamp_basic",
+          "at": [
+            163,
+            795
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "Hand-Drawn Garden Asset Sheet.png",
       "sprites": [
-        {"id": "flower_bed", "at": [140, 125], "size": [256, 128], "fit": "stretch", "dir": "parts"},
         {
-          "id": "grass_patch", "at": [407, 134], "size": [256, 128], "fit": "stretch",
-          "into": [0, 0.25, 1, 1], "dir": "parts"
+          "id": "flower_bed",
+          "at": [
+            140,
+            125
+          ],
+          "size": [
+            256,
+            128
+          ],
+          "fit": "stretch",
+          "dir": "parts"
         },
-        {"id": "tree_small", "at": [726, 340], "size": [384, 640], "fit": "bottom", "dir": "parts"},
-        {"id": "tree_large", "at": [1217, 500], "size": [640, 1024], "fit": "bottom", "dir": "parts"}
+        {
+          "id": "grass_patch",
+          "at": [
+            407,
+            134
+          ],
+          "size": [
+            256,
+            128
+          ],
+          "fit": "stretch",
+          "into": [
+            0,
+            0.25,
+            1,
+            1
+          ],
+          "dir": "parts"
+        },
+        {
+          "id": "tree_small",
+          "at": [
+            726,
+            340
+          ],
+          "size": [
+            384,
+            640
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "tree_large",
+          "at": [
+            1217,
+            500
+          ],
+          "size": [
+            640,
+            1024
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "ChatGPT Image Nov 29, 2026, 12_37_43 PM-1.png",
       "sprites": [
-        {"id": "tree_small_1", "at": [480, 800], "size": [384, 640], "fit": "bottom", "dir": "parts"}
+        {
+          "id": "tree_small_1",
+          "at": [
+            480,
+            800
+          ],
+          "size": [
+            384,
+            640
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "ChatGPT Image Nov 29, 2026, 12_37_44 PM-2.png",
       "sprites": [
-        {"id": "tree_small_2", "at": [485, 850], "size": [384, 640], "fit": "bottom", "dir": "parts"}
+        {
+          "id": "tree_small_2",
+          "at": [
+            485,
+            850
+          ],
+          "size": [
+            384,
+            640
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "ChatGPT Image Nov 29, 2026, 12_37_45 PM-3.png",
       "sprites": [
-        {"id": "tree_large_1", "at": [496, 800], "size": [640, 1024], "fit": "bottom", "dir": "parts"}
+        {
+          "id": "tree_large_1",
+          "at": [
+            496,
+            800
+          ],
+          "size": [
+            640,
+            1024
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "ChatGPT Image Nov 29, 2026, 12_37_46 PM-4.png",
       "sprites": [
-        {"id": "tree_large_2", "at": [496, 800], "size": [640, 1024], "fit": "bottom", "dir": "parts"}
+        {
+          "id": "tree_large_2",
+          "at": [
+            496,
+            800
+          ],
+          "size": [
+            640,
+            1024
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
       ]
     },
     {
       "file": "Watercolor Character Sprite Sheet.png",
       "sprites": [
-        {"id": "resident_vera", "at": [111, 420], "size": [128, 384], "fit": "bottom", "into": [0, 0.1328, 1, 1], "dir": "sprites"},
-        {"id": "resident_tomas", "at": [329, 420], "size": [128, 384], "fit": "bottom", "into": [0, 0.1328, 1, 1], "dir": "sprites"},
-        {"id": "resident_amina", "at": [532, 420], "size": [128, 384], "fit": "bottom", "into": [0, 0.1328, 1, 1], "dir": "sprites"},
-        {"id": "resident_leo", "at": [763, 420], "size": [128, 384], "fit": "bottom", "into": [0, 0.1328, 1, 1], "dir": "sprites"},
-        {"id": "resident_ida", "at": [979, 420], "size": [128, 384], "fit": "bottom", "into": [0, 0.1328, 1, 1], "dir": "sprites"},
-        {"id": "resident_karim", "at": [1190, 420], "size": [128, 384], "fit": "bottom", "into": [0, 0.1328, 1, 1], "dir": "sprites"},
-        {"id": "resident_noor", "at": [1419, 420], "size": [128, 384], "fit": "bottom", "into": [0, 0.1328, 1, 1], "dir": "sprites"}
+        {
+          "id": "resident_vera",
+          "at": [
+            111,
+            420
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_tomas",
+          "at": [
+            329,
+            420
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_amina",
+          "at": [
+            532,
+            420
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_leo",
+          "at": [
+            763,
+            420
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_ida",
+          "at": [
+            979,
+            420
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_karim",
+          "at": [
+            1190,
+            420
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_noor",
+          "at": [
+            1419,
+            420
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
       ]
     },
     {
       "file": "Hand-Drawn Yellow Crane Parts Set.png",
       "sprites": [
-        {"id": "crane_mast_segment", "at": [142, 217], "size": [64, 96], "fit": "stretch", "dir": "sprites"},
-        {"id": "crane_jib_segment", "at": [555, 157], "size": [128, 56], "fit": "stretch", "dir": "sprites"},
-        {"id": "crane_cab", "at": [390, 711], "size": [192, 136], "fit": "stretch", "dir": "sprites"},
-        {"id": "crane_trolley", "at": [1009, 533], "size": [112, 48], "fit": "stretch", "dir": "sprites"},
-        {"id": "crane_hook", "at": [1383, 573], "size": [64, 112], "fit": "middle", "dir": "sprites"}
+        {
+          "id": "crane_mast_segment",
+          "at": [
+            142,
+            217
+          ],
+          "size": [
+            64,
+            96
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "crane_jib_segment",
+          "at": [
+            555,
+            157
+          ],
+          "size": [
+            128,
+            56
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "crane_cab",
+          "at": [
+            390,
+            711
+          ],
+          "size": [
+            192,
+            136
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "crane_trolley",
+          "at": [
+            1009,
+            533
+          ],
+          "size": [
+            112,
+            48
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "crane_hook",
+          "at": [
+            1383,
+            573
+          ],
+          "size": [
+            64,
+            112
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        }
       ]
     },
     {
       "file": "Watercolor Storybook Hills and Clouds.png",
       "scale": 1.0,
       "sprites": [
-        {"id": "backdrop_sky", "at": [634, 386], "size": [1920, 1080], "fit": "stretch", "dir": "sprites"},
-        {"id": "backdrop_hills", "at": [634, 915], "size": [1920, 360], "fit": "bottom", "dir": "sprites"}
+        {
+          "id": "backdrop_sky",
+          "at": [
+            634,
+            386
+          ],
+          "size": [
+            1920,
+            1080
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "backdrop_hills",
+          "at": [
+            634,
+            915
+          ],
+          "size": [
+            1920,
+            360
+          ],
+          "fit": "bottom",
+          "dir": "sprites"
+        }
       ]
     },
     {
       "file": "Cartoon Game Assets_ Grass Tile, Flag, and Speech Bubble.png",
       "scale": 1.0,
       "sprites": [
-        {"id": "ground_tile", "at": [360, 213], "size": [256, 128], "fit": "stretch", "dir": "sprites"},
-        {"id": "entry_flag", "at": [823, 300], "size": [64, 192], "fit": "bottom", "dir": "sprites"},
-        {"id": "speech_bubble", "at": [359, 791], "size": [256, 160], "fit": "stretch", "dir": "sprites"}
+        {
+          "id": "ground_tile",
+          "at": [
+            360,
+            213
+          ],
+          "size": [
+            256,
+            128
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "entry_flag",
+          "at": [
+            823,
+            300
+          ],
+          "size": [
+            64,
+            192
+          ],
+          "fit": "bottom",
+          "dir": "sprites"
+        },
+        {
+          "id": "speech_bubble",
+          "at": [
+            359,
+            791
+          ],
+          "size": [
+            256,
+            160
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        }
       ]
     },
     {
       "file": "Hand-Drawn Wooden Buttons and UI Icons.png",
       "scale": 1.0,
       "sprites": [
-        {"id": "board_button_cream", "at": [316, 142], "size": [384, 128], "fit": "stretch", "dir": "sprites"},
-        {"id": "board_button_orange", "at": [940, 142], "size": [384, 128], "fit": "stretch", "dir": "sprites"},
-        {"id": "hand_cursor", "at": [1383, 143], "size": [128, 128], "fit": "middle", "dir": "sprites"},
-        {"id": "icon_spanner", "at": [125, 369], "size": [128, 128], "fit": "middle", "dir": "sprites"},
-        {"id": "icon_check", "at": [330, 356], "size": [96, 96], "fit": "middle", "dir": "sprites"},
-        {"id": "icon_cross", "at": [516, 356], "size": [96, 96], "fit": "middle", "dir": "sprites"},
-        {"id": "icon_pause", "at": [702, 357], "size": [96, 96], "fit": "middle", "dir": "sprites"},
-        {"id": "card_paper", "at": [411, 747], "size": [512, 320], "fit": "stretch", "dir": "sprites"}
+        {
+          "id": "board_button_cream",
+          "at": [
+            316,
+            142
+          ],
+          "size": [
+            384,
+            128
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "board_button_orange",
+          "at": [
+            940,
+            142
+          ],
+          "size": [
+            384,
+            128
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        },
+        {
+          "id": "hand_cursor",
+          "at": [
+            1383,
+            143
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        },
+        {
+          "id": "icon_spanner",
+          "at": [
+            125,
+            369
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        },
+        {
+          "id": "icon_check",
+          "at": [
+            330,
+            356
+          ],
+          "size": [
+            96,
+            96
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        },
+        {
+          "id": "icon_cross",
+          "at": [
+            516,
+            356
+          ],
+          "size": [
+            96,
+            96
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        },
+        {
+          "id": "icon_pause",
+          "at": [
+            702,
+            357
+          ],
+          "size": [
+            96,
+            96
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        },
+        {
+          "id": "card_paper",
+          "at": [
+            411,
+            747
+          ],
+          "size": [
+            512,
+            320
+          ],
+          "fit": "stretch",
+          "dir": "sprites"
+        }
+      ]
+    },
+    {
+      "file": "Baugenossen-Style Indian Woman in Sari-1.png",
+      "sprites": [
+        {
+          "id": "resident_priya",
+          "at": [
+            362,
+            1100
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
+      ]
+    },
+    {
+      "file": "Baugenossen Woman in Coral Jacket-2.png",
+      "sprites": [
+        {
+          "id": "resident_mei",
+          "at": [
+            362,
+            1100
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
+      ]
+    },
+    {
+      "file": "East Asian Woman in Floral Kimono-2.png",
+      "sprites": [
+        {
+          "id": "resident_yuki",
+          "at": [
+            362,
+            1100
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
+      ]
+    },
+    {
+      "file": "Friendly Trans Man in Workwear-4.png",
+      "sprites": [
+        {
+          "id": "resident_sam",
+          "at": [
+            362,
+            1100
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
+      ]
+    },
+    {
+      "file": "Smiling Trans Woman in Purple Outfit-3.png",
+      "sprites": [
+        {
+          "id": "resident_maya",
+          "at": [
+            362,
+            1100
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
+      ]
+    },
+    {
+      "file": "Teal Hijabi Character Sprite-1.png",
+      "sprites": [
+        {
+          "id": "resident_fatima",
+          "at": [
+            362,
+            1100
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
       ]
     }
   ]

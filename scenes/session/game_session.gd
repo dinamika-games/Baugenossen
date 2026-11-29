@@ -58,12 +58,26 @@ func continue_game() -> bool:
             var record: Variant = saved_missions[id]
             if content.missions.has(str(id)) and record is Dictionary:
                 missions[str(id)] = {
-                    "site": record.get("site", {}) if record.get("site") is Dictionary else {},
+                    "site": _valid_site(str(id), record.get("site")),
                     "status": str(record.get("status", "in_progress")),
                 }
     revision = int(data.get("revision", 0))
     dirty = false
     return true
+
+
+## The saved site of the mission, or an empty one if it is not a site (its
+## parts must be a list; the parts themselves are checked when the site
+## opens, see [method WorldGrid.load_dict]).
+static func _valid_site(mission_id: String, site: Variant) -> Dictionary:
+    if not site is Dictionary:
+        if site != null:
+            push_warning("Save: the site of %s is not a site." % mission_id)
+        return {}
+    if not site.get("instances", []) is Array:
+        push_warning("Save: the parts of the site of %s are not a list." % mission_id)
+        return {}
+    return site
 
 
 func to_dict() -> Dictionary:

@@ -84,7 +84,22 @@ static func plural_index(count: int) -> int:
     var language := TranslationServer.get_locale().left(2)
     if language == "fr":
         return 0 if absi(count) <= 1 else 1
-    if language in ["ru", "hr", "sr", "bs", "uk", "pl", "cs"]:
+    if language == "cs":
+        # NOTE (mristin):
+        # Czech: one is only 1, few only 2 to 4 (CLDR, integers).
+        var n := absi(count)
+        return 0 if n == 1 else (1 if n >= 2 and n <= 4 else 2)
+    if language == "pl":
+        # NOTE (mristin):
+        # Polish: one is only 1; few ends in 2 to 4 but not 12 to 14; the
+        # rest is many (CLDR, integers).
+        var n := absi(count)
+        if n == 1:
+            return 0
+        if n % 10 >= 2 and n % 10 <= 4 and (n % 100 < 12 or n % 100 > 14):
+            return 1
+        return 2
+    if language in ["ru", "hr", "sr", "bs", "uk"]:
         var last := absi(count) % 10
         var last_two := absi(count) % 100
         if last == 1 and last_two != 11:

@@ -75,7 +75,11 @@ static func validate(
         if problem != "":
             problems.append("parameter %s %s" % [name, problem])
     for name in objective:
-        if name not in COMMON_FIELDS and not spec.has(name) and not spec.has("?" + name):
+        # NOTE (mristin):
+        # The question mark only marks an optional parameter in the
+        # specification; in the data, it is a typo.
+        var known := spec.has(name) or spec.has("?" + name)
+        if name not in COMMON_FIELDS and (str(name).begins_with("?") or not known):
             problems.append("unknown parameter %s" % name)
     if type == "connected_zones" and str(objective.get("mode", "walk")) not in ["walk"]:
         problems.append("mode %s is not implemented" % objective.get("mode"))

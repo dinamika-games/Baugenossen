@@ -159,7 +159,7 @@ msgid ""
 "\n"
 "Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
 "\n"
-"The pictures are placeholder drawings made in code. See THIRD_PARTY_NOTICES.md for all the licenses."
+"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. See THIRD_PARTY_NOTICES.md for all the licenses."
 msgstr ""
 
 #. message AUTO_CALIBRATING
@@ -1001,6 +1001,36 @@ msgstr ""
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/residents.json
 msgid "Noor"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Priya"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Mei"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Yuki"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Sam"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Maya"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Fatima"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)

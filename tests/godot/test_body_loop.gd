@@ -6,13 +6,16 @@ extends "res://tests/godot/godot_test.gd"
 ## the yard, and solves the puzzle, which completes by itself. Check that
 ## neither the keys nor the mouse move the hook, that
 ## the level is completed and saved, and that a push-up goes on to the next
-## level.
+## level. The contracts of the build site are checked on every frame (see
+## contracts/contract_book.gd).
 
+const ContractBook := preload("res://tests/godot/contracts/contract_book.gd")
 const GameFixture := preload("res://tests/godot/game_fixture.gd")
 const STEP := 1.0 / 60.0
 
 var site: Node
 var body := SyntheticPoseProvider.new()
+var book := ContractBook.new()
 
 
 func _run() -> void:
@@ -120,6 +123,9 @@ func _run() -> void:
     game.session.replay("place_to_sit")
     check(game.session.open_site("place_to_sit").instances.is_empty(), "a replay starts empty")
     check_equal(game.session.mission_status("place_to_sit"), "completed", "and stays solved")
+    check(book.checks() > 10000, "the contracts were checked (%d times)" % book.checks())
+    for violation in book.violations():
+        check(false, "the contract is broken: %s" % violation)
 
 
 ## Lean until the hook is over the column, then hold neutral.
@@ -170,3 +176,4 @@ func _frames(count: int) -> void:
     for i in range(count):
         body.advance(STEP)
         await process_frame
+        book.check_site(current_scene if current_scene != null else site, "the tutorial")

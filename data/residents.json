@@ -48,6 +48,48 @@
       "skin": 2,
       "hair": 2,
       "clothing": 2
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "skin": 2,
+      "hair": 0,
+      "clothing": 3
+    },
+    {
+      "id": "mei",
+      "name": "Mei",
+      "skin": 1,
+      "hair": 0,
+      "clothing": 1
+    },
+    {
+      "id": "yuki",
+      "name": "Yuki",
+      "skin": 0,
+      "hair": 0,
+      "clothing": 1
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "skin": 1,
+      "hair": 3,
+      "clothing": 2
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "skin": 2,
+      "hair": 1,
+      "clothing": 4
+    },
+    {
+      "id": "fatima",
+      "name": "Fatima",
+      "skin": 2,
+      "hair": 0,
+      "clothing": 5
     }
   ]
 }

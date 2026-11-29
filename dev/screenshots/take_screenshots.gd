@@ -43,7 +43,50 @@ func _run() -> void:
     await _shoot(game, "build_site", output.path_join("04_build_single.png"))
     game.mission_id = "garden_for_everyone"
     await _shoot(game, "build_site", output.path_join("05_build_garden.png"))
+    var solved := builds.new_site("flat_40_24")
+    builds.first_home_single(solved)
+    game.session.store_site("first_home", solved)
+    game.mission_id = "first_home"
+    await _shoot_moving_in(game, output)
     quit()
+
+
+## The residents moving in after the home is solved, and their thanks in the
+## bubble once they arrived (the dialogue of the completion hidden).
+func _shoot_moving_in(game: Node, output: String) -> void:
+    # NOTE (mristin):
+    # The synthetic body's clock stands still, so the next level does not
+    # start while the residents walk.
+    var provider: Variant = game.pose_provider
+    game.pose_provider = SyntheticPoseProvider.new()
+    var scene: Node = load(game.SCREENS["build_site"]).instantiate()
+    root.add_child(scene)
+    for i in range(5):
+        await process_frame
+    scene._submit()
+    scene.overlays.hide_all()
+    scene._delta = 1.0
+    scene._move_hook(12.0 - scene.hook.x, 14.0)
+    scene._show_hook()
+    for i in range(45):
+        await process_frame
+    await _save(output.path_join("06_residents_moving_in.png"))
+    for i in range(1200):
+        await process_frame
+        if not scene.view.bubble.is_empty():
+            break
+    for i in range(3):
+        await process_frame
+    await _save(output.path_join("07_residents_thanks.png"))
+    scene.queue_free()
+    game.pose_provider = provider
+    await process_frame
+
+
+func _save(path: String) -> void:
+    await RenderingServer.frame_post_draw
+    root.get_viewport().get_texture().get_image().save_png(path)
+    print("Saved ", path)
 
 
 func _shoot(game: Node, screen: String, path: String) -> void:

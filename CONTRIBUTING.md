@@ -81,6 +81,8 @@ The Godot tests:
 
 Run one with `$GODOT --headless --fixed-fps 60 --path . --script tests/godot/test_missions.gd`. The tests write only into `user://tests/`.
 
+While the tests play the game, they check its contracts (design by contract, in the tests only, so that the game never pays for them): `tests/godot/contracts/contract_book.gd` holds the invariants of the build site, checked after every frame of the tutorial played with the synthetic body (`test_body_loop.gd`) and of the residents moving in (`test_residents.gd`), e.g., no part is ever lost between the yard, the site and the hook, the grid's slots belong to their parts, the hook never moves while paused or solved and never sinks below what is under it, the checklist is the evaluation of the site, a solved level is saved; and those of every screen (`test_screens.gd`), e.g., no placeholder is left in a text, no English text in another language, no two buttons closer than 24 pixels. A test fails on every broken contract, with the frame where it broke. When you add a rule to the game, add its contract there.
+
 ## Screenshots
 
 To review the screens and the placeholder art without playing (needs a display, or `xvfb-run`):
