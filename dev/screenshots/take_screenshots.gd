@@ -37,6 +37,7 @@ func _run() -> void:
     game.session.store_site("garden_for_everyone", garden)
     game.session.progress.completed_missions.append("place_to_sit")
     await _shoot(game, "city_map", output.path_join("02_city_map.png"))
+    await _shoot(game, "book", output.path_join("02_book.png"))
     game.mission_id = "first_home"
     await _shoot(game, "build_site", output.path_join("03_build_two_storeys.png"))
     game.session.store_site("first_home", single)
@@ -48,6 +49,18 @@ func _run() -> void:
     game.session.store_site("first_home", solved)
     game.mission_id = "first_home"
     await _shoot_moving_in(game, output)
+    # NOTE (mristin):
+    # The fullest book: every project solved with every wish, and the crane
+    # with every gift (Vera's cover, Tomás's bunting, Ida's flower box).
+    for id in game.content.mission_order:
+        if not game.session.progress.has_completed(id):
+            game.session.progress.completed_missions.append(id)
+        for objective in game.content.mission(id)["optional_objectives"]:
+            game.session.progress.fulfilled_wishes["%s:%s" % [id, objective["id"]]] = true
+    await _shoot(game, "book", output.path_join("08_book_full.png"))
+    game.mission_id = "first_home"
+    game.session.replay("first_home")
+    await _shoot(game, "build_site", output.path_join("09_build_gifts.png"))
     quit()
 
 
@@ -64,6 +77,9 @@ func _shoot_moving_in(game: Node, output: String) -> void:
     for i in range(5):
         await process_frame
     scene._submit()
+    for i in range(3):
+        await process_frame
+    await _save(output.path_join("06_solved_with_gifts.png"))
     scene.overlays.hide_all()
     scene._delta = 1.0
     scene._move_hook(12.0 - scene.hook.x, 14.0)

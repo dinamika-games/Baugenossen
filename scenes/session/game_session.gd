@@ -105,6 +105,12 @@ func save() -> bool:
     return true
 
 
+## The parts in the yard of the mission: its own, and those the residents
+## gave (see [method Recognition.yard_parts]).
+func yard_parts(mission_id: String) -> Dictionary:
+    return Recognition.yard_parts(content.mission(mission_id), progress, content)
+
+
 ## The grid of the mission's site, with its saved parts.
 func open_site(mission_id: String) -> WorldGrid:
     var mission := content.mission(mission_id)
@@ -163,14 +169,18 @@ func next_mission(after_id: String) -> String:
 
 ## Submit the mission: record its completion (once) and save it with the
 ## site in one snapshot. Return the summary of
-## [method Progression.complete_mission], with "saved": whether it was saved.
+## [method Progression.complete_mission], with "saved": whether it was saved,
+## and what the residents and the journeyman's book give now (see
+## [method Recognition.changes]: "gifts", "title", "stamps").
 func submit(mission_id: String, grid: WorldGrid) -> Dictionary:
     var mission := content.mission(mission_id)
     var report := MissionEvaluator.evaluate(mission, grid)
     if not report.can_submit():
         return {"submitted": false}
     store_site(mission_id, grid)
+    var before := progress.copy()
     var summary := Progression.complete_mission(progress, mission, report)
+    summary.merge(Recognition.changes(before, progress, content))
     missions[mission_id]["status"] = "completed"
     summary["submitted"] = true
     summary["saved"] = save()

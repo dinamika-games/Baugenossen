@@ -3,11 +3,12 @@ extends "res://tests/godot/godot_test.gd"
 ## without errors, and each kind of invalid content (a missing file or field, an
 ## unknown layer, support rule, category, part, resident, site, zone, mission or
 ## objective type, a bad footprint, stairs without two landings, a site too
-## small, a level without parts, an objective twice) fails the load with a
+## small, a level without parts, an objective twice, a gift or a title which
+## is not valid) fails the load with a
 ## diagnostic which names the record (DESIGN.md, 5.2 and 12). The copies are
 ## written into user://tests/ and removed afterwards.
 
-const FILES := ["parts.json", "sites.json", "residents.json", "missions.json"]
+const FILES := ["parts.json", "sites.json", "residents.json", "missions.json", "gifts.json"]
 
 var _serial := 0
 
@@ -20,6 +21,7 @@ func _run() -> void:
     _test_sites_and_residents()
     _test_missions()
     _test_objectives()
+    _test_gifts()
 
 
 ## The parsed data file of the game, fresh for each change.
@@ -89,6 +91,7 @@ func _test_valid_copy() -> void:
             "sites.json": _data("sites.json"),
             "residents.json": _data("residents.json"),
             "missions.json": _data("missions.json"),
+            "gifts.json": _data("gifts.json"),
         }
     )
     check(parsed.errors.is_empty(), "the content written back loads: %s" % [parsed.errors])
@@ -116,6 +119,8 @@ func _test_default_content() -> void:
     var keys := content.translation_keys()
     check("A bench outside ({current} of {required})" in keys, "nested objective texts are keys")
     check(content.part("bench_basic").name in keys, "part names are keys")
+    check(str(content.gifts[0]["given"]) in keys, "what the residents give is a key")
+    check(str(content.titles[0]["name"]) in keys, "the titles are keys")
 
     var missions := _data("missions.json")
     _mission(missions, "first_home").erase("zones")
@@ -362,4 +367,69 @@ func _test_objectives() -> void:
     _first_objective(data, "place_to_sit").erase("text")
     _expect_failure(
         {"missions.json": data}, ["objective seats: lacks the field text"], "an objective's text"
+    )
+
+
+func _gift(data: Dictionary, id: String) -> Dictionary:
+    for record in data["gifts"]:
+        if record["id"] == id:
+            return record
+    return {}
+
+
+func _test_gifts() -> void:
+    _expect_failure({"gifts.json": null}, ["missing file", "gifts.json"], "no gifts")
+
+    var data := _data("gifts.json")
+    _gift(data, "knitted_hook")["resident_id"] = "ghost"
+    _expect_failure({"gifts.json": data}, ["knitted_hook comes from the unknown resident"], "giver")
+
+    data = _data("gifts.json")
+    _gift(data, "knitted_hook")["gratitude"] = 99
+    _expect_failure(
+        {"gifts.json": data}, ["knitted_hook needs more gratitude than vera"], "out of reach"
+    )
+
+    data = _data("gifts.json")
+    _gift(data, "knitted_hook")["gratitude"] = 0
+    _expect_failure({"gifts.json": data}, ["knitted_hook needs the gratitude 0"], "for nothing")
+
+    data = _data("gifts.json")
+    _gift(data, "knitted_hook")["look"] = "golden_crane"
+    _expect_failure({"gifts.json": data}, ["unknown look golden_crane"], "a look")
+
+    data = _data("gifts.json")
+    _gift(data, "knitted_hook")["parts"] = {"bench_basic": 1}
+    _expect_failure({"gifts.json": data}, ["either a look or parts"], "both")
+
+    data = _data("gifts.json")
+    _gift(data, "sofa")["parts"] = {"throne": 1}
+    _expect_failure({"gifts.json": data}, ["sofa gives the unknown part throne"], "a part")
+
+    data = _data("gifts.json")
+    _gift(data, "sofa")["joins"] = "throne"
+    _expect_failure({"gifts.json": data}, ["sofa joins the unknown part throne"], "joins")
+
+    data = _data("gifts.json")
+    data["gifts"].append(_gift(data, "sofa").duplicate())
+    _expect_failure({"gifts.json": data}, ["gift sofa is defined twice"], "twice")
+
+    data = _data("gifts.json")
+    data["titles"][0]["stamps"] = 1
+    _expect_failure({"gifts.json": data}, ["the first title (apprentice) must need no"], "first")
+
+    data = _data("gifts.json")
+    data["titles"][2]["stamps"] = 2
+    _expect_failure({"gifts.json": data}, ["title master must need more stamps"], "the order")
+
+    data = _data("missions.json")
+    _mission(data, "first_home").erase("gratitude")
+    _expect_failure(
+        {"missions.json": data}, ["mission first_home lacks the field gratitude"], "thankless"
+    )
+
+    data = _data("missions.json")
+    _mission(data, "first_home")["optional_objectives"][0].erase("gratitude")
+    _expect_failure(
+        {"missions.json": data}, ["first_home: the wish two_bedrooms needs a gratitude"], "wish"
     )

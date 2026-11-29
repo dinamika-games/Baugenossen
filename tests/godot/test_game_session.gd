@@ -119,6 +119,13 @@ func _test_submit() -> void:
     check(first["submitted"], "a solved level is submitted")
     check(first["first"], "for the first time")
     check(first["saved"], "and saved")
+    check_equal(
+        first["gifts"].map(func(gift: Dictionary) -> String: return gift["id"]),
+        ["knitted_hook"],
+        "Vera gives her first gift"
+    )
+    check_equal(first["stamps"], 1, "and the book gets a stamp")
+    check_equal(first["title"], {}, "but no new title yet")
     check_equal(saves, 1, "once")
     check_equal(session.revision, 1, "as the first revision")
     check(not session.dirty, "nothing waits")
@@ -126,6 +133,7 @@ func _test_submit() -> void:
     var again := session.submit("place_to_sit", solved)
     check(again["submitted"] and not again["first"], "a second submission is not the first")
     check(again["wishes"].is_empty(), "and fulfils no wish again")
+    check(again["gifts"].is_empty() and again["stamps"] == 0, "and gives nothing twice")
     check_equal(session.progress.completed_missions, ["place_to_sit"], "it counts once")
     check_equal(session.revision, 2, "but is saved again")
 

@@ -12,6 +12,7 @@
       "estimated_placements": 6,
       "tutorial": true,
       "thanks": "What a lovely spot. Come and sit with me sometime!",
+      "gratitude": 3,
       "npc_spawn_defs": [
         {
           "resident_id": "vera"
@@ -55,8 +56,7 @@
           "minimum": 2,
           "reachable": false,
           "count_instances": true,
-          "xp": 5,
-          "karma": 5
+          "gratitude": 2
         }
       ],
       "parts": {
@@ -81,6 +81,7 @@
       ],
       "estimated_placements": 45,
       "thanks": "A home of our own, and it is dry and warm. Thank you!",
+      "gratitude": 3,
       "npc_spawn_defs": [
         {
           "resident_id": "tomas"
@@ -170,8 +171,7 @@
               ]
             }
           ],
-          "xp": 20,
-          "karma": 20
+          "gratitude": 2
         },
         {
           "id": "windows",
@@ -182,8 +182,7 @@
           "indoors": true,
           "reachable": false,
           "count_instances": true,
-          "xp": 10,
-          "karma": 10
+          "gratitude": 2
         },
         {
           "id": "garden",
@@ -206,8 +205,7 @@
               "minimum_cells": 4
             }
           ],
-          "xp": 10,
-          "karma": 10
+          "gratitude": 2
         }
       ],
       "parts": {
@@ -242,6 +240,7 @@
       ],
       "estimated_placements": 20,
       "thanks": "The neighbours already meet here every evening!",
+      "gratitude": 3,
       "npc_spawn_defs": [
         {
           "resident_id": "leo"
@@ -335,8 +334,7 @@
           "minimum": 4,
           "reachable": false,
           "count_instances": true,
-          "xp": 20,
-          "karma": 20
+          "gratitude": 2
         },
         {
           "id": "two_seating_areas",
@@ -360,8 +358,7 @@
               "zone": "east"
             }
           ],
-          "xp": 10,
-          "karma": 10
+          "gratitude": 2
         }
       ],
       "parts": {
@@ -387,6 +384,7 @@
       ],
       "estimated_placements": 45,
       "thanks": "Two rooms full of ideas. We will fix the whole street's bicycles here!",
+      "gratitude": 3,
       "npc_spawn_defs": [
         {
           "resident_id": "karim"
@@ -457,8 +455,7 @@
               "minimum_cells": 4
             }
           ],
-          "xp": 20,
-          "karma": 20
+          "gratitude": 2
         }
       ],
       "parts": {

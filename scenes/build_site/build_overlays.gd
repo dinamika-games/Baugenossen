@@ -122,9 +122,14 @@ func _line(result: Dictionary, optional: bool) -> String:
 ## The thanks of the residents, with the button to the results.
 ## The puzzle is solved: the residents' thanks and one button to the next level
 ## (a push-up goes on, too, and after a while the next level starts by itself).
-func show_completion(thanks: String) -> void:
+## Below the thanks, what the residents gave and what the book says now.
+func show_completion(thanks: String, recognition: Array[String] = []) -> void:
     _open(tr("Solved!"))
     _box.add_child(Ui.label(thanks, Ui.FONT_SIZE, true))
+    for line in recognition:
+        var given := Ui.label("♥ " + line, 18, true)
+        given.add_theme_color_override("font_color", Ui.ACCENT.darkened(0.2))
+        _box.add_child(given)
     var button := Ui.button(tr("Hurrah!"), action_requested.emit.bind("next"), 420)
     _box.add_child(button)
     _countdown = Ui.label("", 18)

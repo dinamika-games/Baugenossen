@@ -4,7 +4,8 @@ extends Control
 ## pose model sees (green: sure, red: unsure), so that the player sees at once
 ## whether the camera follows them. The menus show it dimly behind the
 ## buttons; the build site shows it as an inset. The player wears a hard hat
-## and a hi-vis vest there (see [WorkerOutfit]).
+## and a hi-vis vest there (see [WorkerOutfit]), with the looks they earned
+## (see [OutfitLooks]).
 ##
 ## Nothing is drawn while the camera does not run.
 
@@ -137,14 +138,27 @@ func _draw_outfit(service: Node, rect: Rect2, mirror: bool) -> void:
         return
     var canvas := Rect2(Vector2.ZERO, Vector2.ONE * _outfit.size)
     var tint := Color(1, 1, 1, clampf(picture_alpha * 1.5, 0.0, 1.0))
+    var looks := _looks()
     for piece in ["vest", "helmet"]:
         var transform: Variant = placed[piece]
         var texture := Sprites.sprite("worker/%s_%s" % [piece, placed[piece + "_view"]])
+        if piece == "helmet":
+            texture = Sprites.sprite(OutfitLooks.helmet_sprite(str(placed["helmet_view"]), looks))
         if transform == null or texture == null:
             continue
         draw_set_transform_matrix(transform)
         draw_texture_rect(texture, PartArt.flipped(canvas, bool(placed["flip"])), false, tint)
     draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+    if not looks.is_empty():
+        OutfitLooks.draw(self, _outfit, placed, looks, tint)
+
+
+## The looks the player earned (see [Recognition]); none without a game.
+func _looks() -> Dictionary:
+    var game := get_node_or_null("/root/Game")
+    if game == null or game.session == null or game.session.progress == null:
+        return {}
+    return Recognition.looks(game.session.progress, game.content)
 
 
 func _draw_skeleton(service: Node, rect: Rect2, mirror: bool) -> void:

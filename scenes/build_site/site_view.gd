@@ -42,6 +42,9 @@ var high_contrast := false
 var residents: Array = []
 ## A speech bubble: {"text": String, "position": Vector2 (cells)} or {}.
 var bubble: Dictionary = {}
+## The looks of the crane which the residents gave: look -> true (see
+## [Recognition]).
+var looks: Dictionary = {}
 
 
 func site_size() -> Vector2:
@@ -336,6 +339,10 @@ func _draw_crane(size: Vector2) -> void:
         draw_texture_rect(cab_sprite, cab, false)
     else:
         draw_rect(cab, dark)
+    if looks.has("crane_bunting"):
+        _draw_bunting(Vector2(jib.position.x, jib.end.y), jib.end.x)
+    if looks.has("crane_flowers"):
+        _draw_flower_box(Vector2(cab.get_center().x, cab.position.y))
     var hook_screen := to_screen(hook)
     if not carried.is_empty():
         var hanging := hanging_rect()
@@ -368,10 +375,49 @@ func _draw_crane(size: Vector2) -> void:
         draw_line(trolley + Vector2(0, 10), hook_screen, dark, 2.0)
         draw_arc(hook_screen + Vector2(0, 8), 8.0, 0.0, PI, 10, claw, 3.0)
         draw_circle(hook_screen, 4.0, claw)
+    if looks.has("hook_knitted"):
+        _draw_knitted_cover(hook_screen + Vector2(0, -9))
     if remove_mode and pointed != 0 and grid.instances.has(pointed):
         var instance: PartInstance = grid.instances[pointed]
         var rect := part_rect(grid.definition_of(instance), instance.anchor).grow(4)
         draw_rect(rect, Ui.ACCENT, false, 4.0)
+
+
+## Tomás's bunting: little flags in turns of colour along the jib.
+func _draw_bunting(left: Vector2, right: float) -> void:
+    var colours := [Color("d9483b"), Color("f2c14e"), Color("3f88c5"), Color("5aa469")]
+    var x := left.x + 6.0
+    var i := 0
+    while x + 14.0 < right:
+        var flag := PackedVector2Array(
+            [Vector2(x, left.y), Vector2(x + 14.0, left.y), Vector2(x + 7.0, left.y + 14.0)]
+        )
+        draw_colored_polygon(flag, colours[i % colours.size()])
+        x += 22.0
+        i += 1
+    draw_line(Vector2(left.x, left.y), Vector2(right, left.y), Color("6b4a2b"), 1.5)
+
+
+## Ida's flower box on the cab: a wooden box with flowers.
+func _draw_flower_box(bottom_middle: Vector2) -> void:
+    var box := Rect2(bottom_middle + Vector2(-20, -10), Vector2(40, 10))
+    for i in range(5):
+        var stem := Vector2(box.position.x + 4.0 + i * 8.0, box.position.y)
+        draw_line(stem, stem + Vector2(0, -8), Color("3d7a35"), 2.0)
+        var petals := Color("e05a8a") if i % 2 == 0 else Color("f2c14e")
+        draw_circle(stem + Vector2(0, -10), 4.0, petals)
+        draw_circle(stem + Vector2(0, -10), 1.5, Color("fff3c4"))
+    draw_rect(box, Color("8a5a32"))
+    draw_rect(box, Color("4e3420"), false, 1.5)
+
+
+## Vera's knitted cover: stripes of wool around the top of the hook.
+func _draw_knitted_cover(bottom_middle: Vector2) -> void:
+    var colours := [Color("c0392b"), Color("f4ead6"), Color("2e86ab")]
+    for i in range(4):
+        var stripe := Rect2(bottom_middle + Vector2(-5, -5.0 * (i + 1)), Vector2(10, 5))
+        draw_rect(stripe, colours[i % colours.size()])
+    draw_rect(Rect2(bottom_middle + Vector2(-5, -20), Vector2(10, 20)), Color("4e3420"), false, 1.0)
 
 
 ## Repeat the texture over the rectangle in tiles of the given size (the last

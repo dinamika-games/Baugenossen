@@ -118,8 +118,7 @@ func _test_validate_valid() -> void:
             "zone": "west",
             "reachable": false,
             "count_instances": true,
-            "xp": 5,
-            "karma": 5,
+            "gratitude": 2,
         }
     )
     check(Objectives.validate(full, mission, content).is_empty(), "every option of a tag count")
@@ -228,7 +227,7 @@ func _test_validate_problems() -> void:
 
 
 func _test_result_fields() -> void:
-    var objective := _objective("green_area", {"minimum_cells": 3, "xp": 7, "karma": 4})
+    var objective := _objective("green_area", {"minimum_cells": 3, "gratitude": 2})
     objective["id"] = "lawn"
     var result := _evaluate(objective, _grid())
     check_equal(result["id"], "lawn", "the ID")
@@ -236,12 +235,9 @@ func _test_result_fields() -> void:
     check_equal(result["satisfied"], false, "not satisfied")
     check_equal(result["current"], 0, "the current value")
     check_equal(result["required"], 3, "the required value")
-    check_equal(result["xp"], 7, "the experience")
-    check_equal(result["karma"], 4, "the karma")
+    check(not result.has("gratitude"), "the gratitude is the residents', not the result's")
     check_equal(result["cells"], [], "no cells")
     var plain := _evaluate(_objective("green_area", {"minimum_cells": 0}), _grid())
-    check_equal(plain["xp"], 0, "no experience by default")
-    check_equal(plain["karma"], 0, "no karma by default")
     check(plain["satisfied"], "zero green cells are enough for zero")
 
 

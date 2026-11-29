@@ -13,6 +13,14 @@ func has_completed(mission_id: String) -> bool:
     return mission_id in completed_missions
 
 
+## A copy, which changes apart from this one.
+func copy() -> Progress:
+    var result := Progress.new()
+    result.completed_missions = completed_missions.duplicate()
+    result.fulfilled_wishes = fulfilled_wishes.duplicate()
+    return result
+
+
 func to_dict() -> Dictionary:
     var wishes: Array = fulfilled_wishes.keys()
     wishes.sort()

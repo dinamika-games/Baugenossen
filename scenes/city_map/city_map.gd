@@ -3,7 +3,8 @@ extends Control
 ## for every request with its title, its state (locked, available, in
 ## progress, completed or needs repair), the residents who ask, their problem,
 ## and the button. The details of the needs and the wishes are on
-## the checklist of the build site. Nothing starts on its own: the player
+## the checklist of the build site; the journeyman's book (the title, the
+## stamps and the residents' gifts) is one button away. Nothing starts on its own: the player
 ## picks a project, or saves and stops.
 
 const STATUS_KEYS := {
@@ -31,6 +32,7 @@ func _ready() -> void:
     var title := Ui.label(tr("The cooperative's projects"), Ui.TITLE_SIZE)
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     header.add_child(title)
+    header.add_child(Ui.button(tr("Your book"), _game.go.bind("book")))
     header.add_child(Ui.button(tr("Save and exit"), _on_save_and_exit))
     column.add_child(header)
     var grid := GridContainer.new()

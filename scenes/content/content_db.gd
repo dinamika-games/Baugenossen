@@ -1,7 +1,8 @@
 class_name ContentDb
 extends RefCounted
 ## Load and validate the game content of data/*.json: the parts, the sites,
-## the residents and the missions.
+## the residents, the missions, and the residents' gifts and the titles of the
+## journeyman's book (see [Recognition]).
 ##
 ## The content is language-neutral: every text is a translation key (see
 ## translations/translations.csv). Every reference between the records is checked
@@ -23,6 +24,10 @@ var sites: Dictionary = {}
 var residents: Dictionary = {}
 var missions: Dictionary = {}
 var mission_order: Array[String] = []
+## The residents' gifts, in the order of the file (see [Recognition]).
+var gifts: Array[Dictionary] = []
+## The titles of the journeyman's book, from the first (no stamps) up.
+var titles: Array[Dictionary] = []
 
 ## The problems found while loading; empty if the content is valid.
 var errors: Array[String] = []
@@ -49,10 +54,13 @@ func load_from(directory: String) -> bool:
     residents.clear()
     missions.clear()
     mission_order.clear()
+    gifts.clear()
+    titles.clear()
     _load_parts(_read_json(directory + "/parts.json"))
     _load_sites(_read_json(directory + "/sites.json"))
     _load_residents(_read_json(directory + "/residents.json"))
     _load_missions(_read_json(directory + "/missions.json"))
+    _load_gifts(_read_json(directory + "/gifts.json"))
     return errors.is_empty()
 
 
@@ -89,6 +97,11 @@ func translation_keys() -> Array[String]:
             keys.append(str(zone["name"]))
         for objective in _all_objectives(record):
             keys.append(str(objective["text"]))
+    for gift in gifts:
+        keys.append(str(gift["name"]))
+        keys.append(str(gift["given"]))
+    for record in titles:
+        keys.append(str(record["name"]))
     return keys
 
 
@@ -177,7 +190,7 @@ func _load_residents(data: Dictionary) -> void:
 
 func _load_missions(data: Dictionary) -> void:
     var fields := ["id", "title", "brief", "site_id", "requester_ids", "prerequisite_ids"]
-    fields.append_array(["thanks", "parts"])
+    fields.append_array(["thanks", "gratitude", "parts"])
     fields.append_array(["mandatory_objectives", "optional_objectives", "npc_spawn_defs"])
     for record in data.get("missions", []):
         var context := "mission %s" % record.get("id", "?")
@@ -204,6 +217,11 @@ func _load_missions(data: Dictionary) -> void:
                 elif int(record["parts"][part_id]) < 1:
                     _error("%s gives %s of %s" % [context, record["parts"][part_id], part_id])
             record["available_catalogue_ids"] = record["parts"].keys()
+        if not _is_count(record["gratitude"]):
+            _error("%s has the gratitude %s" % [context, record["gratitude"]])
+        for objective in record["optional_objectives"]:
+            if not _is_count(objective.get("gratitude")):
+                _error("%s: the wish %s needs a gratitude" % [context, objective.get("id", "?")])
         var ids := {}
         for objective in record["mandatory_objectives"] + record["optional_objectives"]:
             var id := str(objective.get("id", ""))
@@ -219,3 +237,67 @@ func _load_missions(data: Dictionary) -> void:
         for prerequisite in missions[id]["prerequisite_ids"]:
             if prerequisite not in missions:
                 _error("mission %s requires the unknown mission %s" % [id, prerequisite])
+
+
+## Whether the value is a whole number of at least zero (JSON numbers are
+## floats).
+static func _is_count(value: Variant) -> bool:
+    return (value is int or value is float) and value >= 0 and floorf(value) == value
+
+
+func _load_gifts(data: Dictionary) -> void:
+    for record in data.get("titles", []):
+        if not _require(record, ["id", "name", "stamps", "look"], "title"):
+            continue
+        var context := "title %s" % record["id"]
+        if not _is_count(record["stamps"]):
+            _error("%s needs %s stamps" % [context, record["stamps"]])
+        elif titles.is_empty() and int(record["stamps"]) != 0:
+            _error("the first title (%s) must need no stamps" % record["id"])
+        elif not titles.is_empty() and int(record["stamps"]) <= int(titles[-1]["stamps"]):
+            _error("%s must need more stamps than the title before" % context)
+        if str(record["look"]) != "" and str(record["look"]) not in Recognition.OUTFIT_LOOKS:
+            _error("%s has the unknown look %s" % [context, record["look"]])
+        titles.append(record)
+    if titles.is_empty():
+        _error("there are no titles")
+    var ids := {}
+    for record in data.get("gifts", []):
+        var context := "gift %s" % record.get("id", "?")
+        if not _require(record, ["id", "resident_id", "gratitude", "name", "given"], context):
+            continue
+        if ids.has(str(record["id"])):
+            _error("%s is defined twice" % context)
+        ids[str(record["id"])] = true
+        var resident := str(record["resident_id"])
+        if resident not in residents:
+            _error("%s comes from the unknown resident %s" % [context, resident])
+        if not _is_count(record["gratitude"]) or int(record["gratitude"]) < 1:
+            _error("%s needs the gratitude %s" % [context, record["gratitude"]])
+        elif int(record["gratitude"]) > Recognition.reachable_gratitude(resident, self):
+            _error("%s needs more gratitude than %s can ever feel" % [context, resident])
+        _check_gift_kind(record, context)
+        gifts.append(record)
+
+
+## A gift is a look ("look") or parts ("parts", part ID -> count, which join
+## the yard of every level giving the part "joins"), never both.
+func _check_gift_kind(record: Dictionary, context: String) -> void:
+    if record.has("look") == record.has("parts"):
+        _error("%s must be either a look or parts" % context)
+        return
+    if record.has("look"):
+        var look := str(record["look"])
+        if look not in Recognition.CRANE_LOOKS and look not in Recognition.OUTFIT_LOOKS:
+            _error("%s has the unknown look %s" % [context, look])
+        return
+    if str(record.get("joins", "")) not in parts:
+        _error("%s joins the unknown part %s" % [context, record.get("joins", "")])
+    if not record["parts"] is Dictionary or record["parts"].is_empty():
+        _error("%s gives no parts" % context)
+        return
+    for part_id in record["parts"]:
+        if part_id not in parts:
+            _error("%s gives the unknown part %s" % [context, part_id])
+        elif not _is_count(record["parts"][part_id]) or int(record["parts"][part_id]) < 1:
+            _error("%s gives %s of %s" % [context, record["parts"][part_id], part_id])

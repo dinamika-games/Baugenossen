@@ -2,7 +2,9 @@ extends "res://tests/godot/godot_test.gd"
 ## Check the cooperative's progress and the parts of the levels (DESIGN.md, 2.4, 4
 ## and 12): the missions open in order, a completion and its wishes count once,
 ## every mission can be completed, every level gives enough parts for its
-## sample solutions, and the yard gives and takes back the parts.
+## sample solutions, the yard gives and takes back the parts, and the
+## residents' gratitude, their gifts and the journeyman's book follow the
+## progress.
 
 const SampleBuilds := preload("res://tests/godot/sample_builds.gd")
 
@@ -16,6 +18,9 @@ func _run() -> void:
     _test_completion()
     _test_supply()
     _test_levels_give_enough()
+    _test_gratitude()
+    _test_gifts()
+    _test_book()
 
 
 func _test_missions_open_in_order() -> void:
@@ -114,3 +119,97 @@ func _test_levels_give_enough() -> void:
                     "%s gives enough of %s" % [id, part_id]
                 )
             check(supply.counts.values().max() >= 0, "%s: the supply is consistent" % id)
+
+
+func _gift_ids(gifts: Array[Dictionary]) -> Array:
+    return gifts.map(func(gift: Dictionary) -> String: return gift["id"])
+
+
+## The gratitude is every resident's own: the thanks of their projects and
+## of their wishes, never passed to another resident.
+func _test_gratitude() -> void:
+    var progress := Progress.new()
+    check_equal(Recognition.gratitude(progress, content), {}, "nobody is grateful yet")
+    progress.completed_missions.append("place_to_sit")
+    check_equal(Recognition.gratitude(progress, content), {"vera": 3}, "Vera thanks for her spot")
+    progress.fulfilled_wishes["place_to_sit:flower_beds"] = true
+    check_equal(Recognition.gratitude(progress, content)["vera"], 5, "and for her flowers")
+    progress.completed_missions.append("first_home")
+    var thanks := Recognition.gratitude(progress, content)
+    check_equal(thanks["vera"], 5, "the home of others does not add to Vera's")
+    check_equal(thanks["tomas"], 3, "Tomás thanks for the home")
+    check_equal(thanks["amina"], 3, "and Amina")
+    check_equal(Recognition.reachable_gratitude("tomas", content), 9, "the home and its wishes")
+    check_equal(Recognition.reachable_gratitude("sam", content), 0, "Sam asks for nothing yet")
+
+
+func _test_gifts() -> void:
+    var progress := Progress.new()
+    check(Recognition.received_gifts(progress, content).is_empty(), "no gift before any work")
+    check_equal(Recognition.next_gift("vera", progress, content)["missing"], 3, "Vera's first")
+    var tutorial := content.mission("place_to_sit")
+    var home := content.mission("first_home")
+    check_equal(
+        Recognition.yard_parts(home, progress, content), home["parts"], "the yard as the level"
+    )
+    var before := progress.copy()
+    progress.completed_missions.append("place_to_sit")
+    var changes := Recognition.changes(before, progress, content)
+    check_equal(_gift_ids(changes["gifts"]), ["knitted_hook"], "Vera knits a cover")
+    check(before.completed_missions.is_empty(), "the copy stays apart")
+    check(Recognition.looks(progress, content).has("hook_knitted"), "which the hook wears")
+    check_equal(Recognition.next_gift("vera", progress, content)["id"], "helmet_flower", "next")
+    progress.fulfilled_wishes["place_to_sit:flower_beds"] = true
+    check(Recognition.next_gift("vera", progress, content).is_empty(), "Vera gave everything")
+
+    for id in ["first_home", "garden_for_everyone", "neighbourhood_workshop"]:
+        progress.completed_missions.append(id)
+    var yard := Recognition.yard_parts(home, progress, content)
+    check_equal(yard["wall_stone"], 3, "Karim's stone walls join the walls")
+    check(not yard.has("beam_steel"), "Noor waits for her wish")
+    check(not yard.has("sofa_basic"), "and Amina for all of hers")
+    check_equal(yard["wall_wood"], home["parts"]["wall_wood"], "the level's own parts stay")
+    check_equal(
+        Recognition.yard_parts(tutorial, progress, content),
+        tutorial["parts"],
+        "no walls in the tutorial: nothing joins it"
+    )
+    check_equal(
+        Recognition.yard_parts(content.mission("garden_for_everyone"), progress, content).get(
+            "tree_large", 0
+        ),
+        0,
+        "Leo's tree waits for the garden's wishes"
+    )
+    progress.fulfilled_wishes["neighbourhood_workshop:garden"] = true
+    check_equal(Recognition.yard_parts(home, progress, content)["beam_steel"], 2, "Noor's beams")
+
+
+func _test_book() -> void:
+    var progress := Progress.new()
+    check_equal(Recognition.stamps(progress), 0, "an empty book")
+    check_equal(Recognition.title(progress, content)["id"], "apprentice", "of an apprentice")
+    check_equal(Recognition.next_title(progress, content)["missing"], 3, "three stamps ahead")
+    check_equal(Recognition.met_residents(progress, content), ["vera"], "Vera asks first")
+    progress.completed_missions.append("place_to_sit")
+    progress.completed_missions.append("first_home")
+    check_equal(
+        Recognition.met_residents(progress, content),
+        ["vera", "tomas", "amina", "leo", "ida"],
+        "the garden's residents ask next"
+    )
+    var before := progress.copy()
+    progress.fulfilled_wishes["first_home:windows"] = true
+    check_equal(Recognition.stamps(progress), 3, "a stamp for every project and every wish")
+    var changes := Recognition.changes(before, progress, content)
+    check_equal(changes["title"]["id"], "journeyman", "the book makes a journeyman")
+    check_equal(changes["stamps"], 1, "with one new stamp")
+    check(Recognition.looks(progress, content).has("neckerchief"), "who wears the neckerchief")
+    for id in content.mission_order:
+        if not progress.has_completed(id):
+            progress.completed_missions.append(id)
+        for objective in content.mission(id)["optional_objectives"]:
+            progress.fulfilled_wishes["%s:%s" % [id, objective["id"]]] = true
+    check_equal(Recognition.title(progress, content)["id"], "master", "all of it: a master")
+    check(Recognition.next_title(progress, content).is_empty(), "the highest title")
+    check(Recognition.looks(progress, content).has("golden_band"), "with the golden band")

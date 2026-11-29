@@ -101,8 +101,11 @@ func _ready() -> void:
         return
     mission = content.mission(mission_id)
     grid = _game.session.open_site(mission_id)
-    _context.offered = mission["available_catalogue_ids"]
-    supply = PartSupply.for_level(mission["parts"], grid)
+    # NOTE (mristin):
+    # The residents' gifts join the yard after the level's own parts.
+    var yard_parts: Dictionary = _game.session.yard_parts(mission_id)
+    _context.offered = yard_parts.keys()
+    supply = PartSupply.for_level(yard_parts, grid)
 
     dispatcher.command.connect(_on_command)
     dispatcher.state_changed.connect(func(_state: String) -> void: _refresh_status())
@@ -121,6 +124,7 @@ func _ready() -> void:
     view.grid = grid
     view.high_contrast = bool(_settings.get_value("high_contrast"))
     view.show_guides = true
+    view.looks = Recognition.looks(_game.session.progress, content)
     add_child(view)
     camera = Camera2D.new()
     add_child(camera)
@@ -856,5 +860,33 @@ func _submit() -> void:
     _sound("cheer")
     var names := MissionText.requesters(mission, content)
     overlays.show_completion(
-        Grammar.format(tr("{names}: “{thanks}”"), {"names": names, "thanks": tr(mission["thanks"])})
+        Grammar.format(
+            tr("{names}: “{thanks}”"), {"names": names, "thanks": tr(mission["thanks"])}
+        ),
+        _recognition_lines(summary)
     )
+    view.looks = Recognition.looks(_game.session.progress, content)
+    if not summary["gifts"].is_empty() or not summary["title"].is_empty():
+        _sound("reward")
+
+
+## What the residents gave and what the book says now, a sentence each.
+func _recognition_lines(summary: Dictionary) -> Array[String]:
+    var lines: Array[String] = []
+    for gift in summary["gifts"]:
+        lines.append(tr(gift["given"]))
+    if not summary["title"].is_empty():
+        lines.append(
+            Grammar.format(
+                tr("Enough stamps in your book: your new title is {title}."),
+                {"title": tr(summary["title"]["name"])}
+            )
+        )
+    elif int(summary["stamps"]) > 0:
+        lines.append(
+            Grammar.format(
+                tr("{count} new {count|stamp|stamps} in your journeyman's book."),
+                {"count": int(summary["stamps"])}
+            )
+        )
+    return lines

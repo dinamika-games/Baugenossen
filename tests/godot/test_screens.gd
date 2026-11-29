@@ -30,10 +30,33 @@ func _all_screens() -> void:
     game.session.new_game()
     check(game.session.save(), "the game is saved into the fixture")
     await _show(game, "city_map")
+    await _show(game, "book")
+    for id in game.content.mission_order:
+        game.mission_id = id
+        await _show(game, "build_site")
+    # NOTE (mristin):
+    # The fullest book and map: every project solved with every wish, every
+    # gift given and the highest title (the gifted parts in the yards, too).
+    _complete_everything(game)
+    await _show(game, "city_map")
+    await _show(game, "book")
     for id in game.content.mission_order:
         game.mission_id = id
         await _show(game, "build_site")
     check(fixture.directory != "", "the fixture has its own directory")
+
+
+func _complete_everything(game: Node) -> void:
+    var progress: Progress = game.session.progress
+    for id in game.content.mission_order:
+        progress.completed_missions.append(id)
+        for objective in game.content.mission(id)["optional_objectives"]:
+            progress.fulfilled_wishes["%s:%s" % [id, objective["id"]]] = true
+    check_equal(
+        Recognition.received_gifts(progress, game.content).size(),
+        game.content.gifts.size(),
+        "every gift is given"
+    )
 
 
 func _show(game: Node, screen: String) -> void:

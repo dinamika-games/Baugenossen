@@ -24,6 +24,14 @@ Run (numpy, opencv-python-headless and pillow):
 
 --preview cuts every painting of PAINTINGS (not only the chosen ones) into a contact sheet, to
 pick the best panel per view in CHOSEN.
+
+--looks cuts the looks which the player earns (DESIGN.md, 4.1; the prompts of
+write_look_prompts.py) instead: the master builder's helmet of each view (all the paint: its
+golden band splits the yellow, helmet_master_<view>.png), the journeyman's neckerchief (the red
+pieces of the paint, neckerchief_<view>.png), both in the canvas of the template like the helmet
+and the vest, and
+the stickers of the flower and the patch from their sheet (look_helmet_flower.png,
+look_vest_patch.png, cropped to the sticker).
 """
 
 import argparse
@@ -59,6 +67,24 @@ UPRIGHT_PAINTINGS: Dict[str, str] = {"upright": "Construction Worker Safety Illu
 
 # Which painting of PAINTINGS gives each push-up view (an index), chosen with --preview.
 CHOSEN = {"front_low": 2, "front_high": 1, "three_quarter": 2, "bottom": 2}
+
+# The paintings of the looks (see write_look_prompts.py): (what to keep: "all" the paint or the
+# "red" pieces, name, view) -> the file, written to <name>_<view>.png.
+LOOK_PAINTINGS: Dict[Tuple[str, str, str], str] = {
+    ("all", "helmet_master", "upright"): "Construction Helmet Mannequin-1.png",
+    ("all", "helmet_master", "three_quarter"): "Crawling Mannequin in Builder’s Hard Hat-2.png",
+    ("all", "helmet_master", "front_low"): "Hard Hat Push-Up Mannequin-3.png",
+    ("all", "helmet_master", "front_high"): "Construction Helmet Push-Up Mannequin-4.png",
+    ("all", "helmet_master", "bottom"): "Helmeted Push-Up Mannequin-5.png",
+    ("red", "neckerchief", "upright"): "Grey Mannequin with Red Neckerchief.png",
+    ("red", "neckerchief", "bottom"): "Helmeted Push-Up Man with Red Neckerchief.png",
+}
+# The sheet of the stickers, from left to right.
+STICKERS = (
+    "Pink Cosmos and Embroidered House Patch.png",
+    ["look_helmet_flower", "look_vest_patch"],
+)
+STICKER_SIZE = 160
 
 VIEW_NAMES = [view[0] for view in VIEWS]
 KEYPOINTS = {view[0]: view[2] for view in ALL_VIEWS}
@@ -316,12 +342,102 @@ def preview(folder: pathlib.Path, path: pathlib.Path) -> None:
     Image.fromarray(np.vstack(rows)).save(path)
 
 
+def cut_stickers(path: pathlib.Path, names: List[str]) -> Dict[str, np.ndarray]:
+    """The stickers of a magenta sheet, from left to right, each cropped and scaled to fit a
+    square of STICKER_SIZE (RGBA)."""
+    rgb = np.array(Image.open(path).convert("RGB"))
+    paint = (~magenta_mask(rgb)).astype(np.uint8)
+    paint = cv2.morphologyEx(paint, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(
+        cv2.dilate(paint, np.ones((15, 15), np.uint8)), 8
+    )
+    biggest = sorted(range(1, count), key=lambda k: -stats[k, cv2.CC_STAT_AREA])[: len(names)]
+    result = {}
+    for name, k in zip(names, sorted(biggest, key=lambda k: stats[k, cv2.CC_STAT_LEFT])):
+        left, top, width, height = stats[k, :4]
+        side = max(width, height)
+        alpha = np.where((labels == k) & (paint > 0), 255, 0).astype(np.uint8)
+        soft = cv2.GaussianBlur(alpha.astype(np.float32), (0, 0), 0.9).astype(np.uint8)
+        rgba = np.zeros((side, side, 4), np.uint8)
+        x, y = (side - width) // 2, (side - height) // 2
+        rgba[y : y + height, x : x + width, :3] = rgb[top : top + height, left : left + width]
+        rgba[y : y + height, x : x + width, 3] = soft[top : top + height, left : left + width]
+        pre = rgba.astype(np.float32)
+        pre[..., :3] *= pre[..., 3:4] / 255.0
+        small = cv2.resize(pre, (STICKER_SIZE, STICKER_SIZE), interpolation=cv2.INTER_AREA)
+        a = small[..., 3:4] / 255.0
+        colour = np.where(a > 0, small[..., :3] / np.maximum(a, 1e-6), 0)
+        result[name] = np.clip(np.concatenate([colour, small[..., 3:4]], 2), 0, 255).astype(
+            np.uint8
+        )
+    return result
+
+
+def keep_look(pieces: Dict[str, np.ndarray], keep: str) -> np.ndarray:
+    """All the paint of the pieces of a panel, or only its pieces which are mostly red."""
+    rgba = pieces["helmet"].copy()
+    rgba[..., 3] = np.maximum(pieces["helmet"][..., 3], pieces["vest"][..., 3])
+    if keep == "all":
+        return rgba
+    hsv = cv2.cvtColor(np.ascontiguousarray(rgba[..., :3]), cv2.COLOR_RGB2HSV)
+    hue, sat = hsv[..., 0].astype(int), hsv[..., 1].astype(int)
+    red = ((hue <= 8) | (hue >= 170)) & (sat > 120)
+    solid = (rgba[..., 3] > 128).astype(np.uint8)
+    count, labels = cv2.connectedComponents(solid, connectivity=8)
+    mask = np.zeros(solid.shape, bool)
+    for k in range(1, count):
+        component = labels == k
+        if red[component].mean() > 0.3:
+            mask |= component
+    mask = cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    rgba[..., 3] = np.where(mask, rgba[..., 3], 0)
+    return rgba
+
+
+def fit_to(rgba: np.ndarray, model: np.ndarray) -> np.ndarray:
+    """The piece scaled and moved so that its opaque box is as wide as the model's, its bottom
+    in the middle of the model's bottom (ChatGPT paints the master's helmet smaller than the
+    worker's, which the game fits to the same head)."""
+    ys, xs = np.nonzero(rgba[..., 3] > 32)
+    my, mx = np.nonzero(model[..., 3] > 32)
+    scale = (mx.max() - mx.min()) / max(1, xs.max() - xs.min())
+    tx = (mx.min() + mx.max()) / 2 - scale * (xs.min() + xs.max()) / 2
+    ty = my.max() - scale * ys.max()
+    matrix = np.array([[scale, 0, tx], [0, scale, ty]], np.float32)
+    size = (rgba.shape[1], rgba.shape[0])
+    alpha = rgba[..., 3:4].astype(np.float32) / 255.0
+    pre = np.concatenate([rgba[..., :3] * alpha, rgba[..., 3:4]], 2).astype(np.float32)
+    warped = cv2.warpAffine(pre, matrix, size, flags=cv2.INTER_CUBIC, borderValue=(0, 0, 0, 0))
+    a = np.clip(warped[..., 3:4], 0, 255) / 255.0
+    colour = np.where(a > 0, warped[..., :3] / np.maximum(a, 1e-6), 0)
+    return np.clip(np.concatenate([colour, a * 255.0], 2), 0, 255).astype(np.uint8)
+
+
+def cut_looks(folder: pathlib.Path) -> None:
+    """Cut the looks (see LOOK_PAINTINGS and STICKERS) into OUT."""
+    for (keep, name, view), source in LOOK_PAINTINGS.items():
+        pieces, agreed = cut_single(folder / source, view)
+        rgba = halve(keep_look(pieces, keep))
+        if name == "helmet_master":
+            rgba = fit_to(rgba, np.array(Image.open(OUT / f"helmet_{view}.png").convert("RGBA")))
+        Image.fromarray(rgba).save(OUT / f"{name}_{view}.png", optimize=True)
+        print(f"{name}_{view}: {source}, {agreed} dots agreed")
+    for name, rgba in cut_stickers(folder / STICKERS[0], STICKERS[1]).items():
+        Image.fromarray(rgba).save(OUT / f"{name}.png", optimize=True)
+        print(f"{name}: {STICKERS[0]}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("folder", nargs="?", default="~/Downloads", help="the paintings")
     parser.add_argument("--preview", default=None, help="write a contact sheet of all panels")
+    parser.add_argument("--looks", action="store_true", help="cut the looks the player earns")
     args = parser.parse_args()
     folder = pathlib.Path(args.folder).expanduser()
+    if args.looks:
+        OUT.mkdir(parents=True, exist_ok=True)
+        cut_looks(folder)
+        return 0
     if args.preview:
         preview(folder, pathlib.Path(args.preview).expanduser())
         return 0

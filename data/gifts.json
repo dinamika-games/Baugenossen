@@ -1,0 +1,119 @@
+{
+  "titles": [
+    {
+      "id": "apprentice",
+      "name": "Apprentice",
+      "stamps": 0,
+      "look": ""
+    },
+    {
+      "id": "journeyman",
+      "name": "Journeyman",
+      "stamps": 3,
+      "look": "neckerchief"
+    },
+    {
+      "id": "master",
+      "name": "Master builder",
+      "stamps": 9,
+      "look": "golden_band"
+    }
+  ],
+  "gifts": [
+    {
+      "id": "knitted_hook",
+      "resident_id": "vera",
+      "gratitude": 3,
+      "name": "A knitted cover for the hook",
+      "given": "Vera knitted a striped cover for the hook of your crane.",
+      "look": "hook_knitted"
+    },
+    {
+      "id": "helmet_flower",
+      "resident_id": "vera",
+      "gratitude": 5,
+      "name": "A flower for the helmet",
+      "given": "Vera pinned a flower from her flower bed onto your helmet.",
+      "look": "helmet_flower"
+    },
+    {
+      "id": "bunting",
+      "resident_id": "tomas",
+      "gratitude": 3,
+      "name": "Bunting on the crane",
+      "given": "Tomás hung the bunting of the housewarming party on your crane.",
+      "look": "crane_bunting"
+    },
+    {
+      "id": "vest_patch",
+      "resident_id": "amina",
+      "gratitude": 3,
+      "name": "A patch on the vest",
+      "given": "Amina sewed the patch of the cooperative onto your vest.",
+      "look": "vest_patch"
+    },
+    {
+      "id": "large_windows",
+      "resident_id": "tomas",
+      "gratitude": 9,
+      "name": "Two large windows",
+      "given": "Tomás found two large windows for you: from now on, they wait in the yard wherever windows are given.",
+      "parts": {
+        "window_large": 2
+      },
+      "joins": "window_basic"
+    },
+    {
+      "id": "sofa",
+      "resident_id": "amina",
+      "gratitude": 9,
+      "name": "A sofa for three",
+      "given": "Amina gave you her old sofa for three: from now on, it waits in the yard wherever chairs are given.",
+      "parts": {
+        "sofa_basic": 1
+      },
+      "joins": "chair_basic"
+    },
+    {
+      "id": "flower_box",
+      "resident_id": "ida",
+      "gratitude": 3,
+      "name": "A flower box on the cab",
+      "given": "Ida planted a flower box on the cab of your crane.",
+      "look": "crane_flowers"
+    },
+    {
+      "id": "large_tree",
+      "resident_id": "leo",
+      "gratitude": 7,
+      "name": "A large tree",
+      "given": "Leo raised a large tree for you: from now on, it waits in the yard wherever trees are given.",
+      "parts": {
+        "tree_large": 1
+      },
+      "joins": "tree_small"
+    },
+    {
+      "id": "stone_walls",
+      "resident_id": "karim",
+      "gratitude": 3,
+      "name": "Three stone walls",
+      "given": "Karim taught you to build stone walls: from now on, three wait in the yard wherever walls are given.",
+      "parts": {
+        "wall_stone": 3
+      },
+      "joins": "wall_wood"
+    },
+    {
+      "id": "steel_beams",
+      "resident_id": "noor",
+      "gratitude": 5,
+      "name": "Two steel beams",
+      "given": "Noor brought two steel beams from the old factory: from now on, they wait in the yard wherever walls are given.",
+      "parts": {
+        "beam_steel": 2
+      },
+      "joins": "wall_wood"
+    }
+  ]
+}

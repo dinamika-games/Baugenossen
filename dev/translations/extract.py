@@ -67,6 +67,7 @@ DATA_FIELDS = {
     "brief": "the problem of the residents, two short sentences",
     "thanks": "what the residents say after moving in, one or two short sentences",
     "text": "an objective; {current} and {required} are numbers",
+    "given": "what a resident gives the builder as thanks, one or two sentences",
 }
 
 #: The fields of data/*.json which are not translated even though named so

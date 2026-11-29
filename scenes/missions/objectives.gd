@@ -45,7 +45,7 @@ const FUTURE_TYPES := [
     "heritage_preservation",
 ]
 
-const COMMON_FIELDS := ["id", "type", "text", "xp", "karma"]
+const COMMON_FIELDS := ["id", "type", "text", "gratitude"]
 
 
 ## Check an objective of the mission; return the problems (empty if valid).
@@ -118,8 +118,6 @@ static func _result(
         "hint_key": "",
         "cells": [],
         "instances": [],
-        "xp": int(objective.get("xp", 0)),
-        "karma": int(objective.get("karma", 0)),
     }
 
 

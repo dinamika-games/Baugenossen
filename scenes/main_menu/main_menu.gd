@@ -1,5 +1,6 @@
 extends Control
-## Show the main menu: continue, new game, credits and quit, and the language.
+## Show the main menu: the motto, continue, new game, credits and quit, and
+## the language.
 
 var _message: Label
 @onready var _game: Node = get_node("/root/Game")
@@ -13,6 +14,12 @@ func _ready() -> void:
     for title in [Ui.label("Baugenossen", 60), Ui.label(tr("A City Built Together"), 26)]:
         title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         column.add_child(title)
+    # NOTE (mristin):
+    # The motto of the game: nothing in it is bought (see Recognition).
+    var motto := Ui.label(tr("Money can't buy you love. Your neighbours give it."), 20)
+    motto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    motto.add_theme_color_override("font_color", Ui.ACCENT.darkened(0.25))
+    column.add_child(motto)
     var has_save: bool = _game.session.has_save()
     var continue_button := BoardButton.create(tr("Continue"), _on_continue, has_save)
     continue_button.disabled = not has_save

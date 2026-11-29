@@ -7,6 +7,8 @@ extends "res://tests/godot/godot_test.gd"
 ## on the player's head as the head detector finds it (not another person's),
 ## calmly, held for a moment when the detector misses it; upright, the player
 ## wears the upright view, or the front helmet and no vest until it is painted.
+## The looks the player earned are painted for it: the master's helmet in
+## every view, the neckerchief upright and at the bottom, and the stickers.
 
 const INDEX := {
     "nose": 0,
@@ -26,6 +28,7 @@ const INDEX := {
 
 
 func _run() -> void:
+    _test_looks()
     var outfit := WorkerOutfit.load_default()
     check(outfit != null, "the anchors of the outfit load")
     if outfit == null:
@@ -251,3 +254,23 @@ func _test_upright() -> void:
         check_equal(placed["vest_view"], "", "but no push-up vest")
         check(placed["vest"] == null, "so none is placed")
     check(placed["helmet"] != null, "the helmet sits on the head")
+
+
+func _test_looks() -> void:
+    var master := {"golden_band": true}
+    for view in ["front_low", "front_high", "three_quarter", "bottom", "upright"]:
+        check_equal(
+            OutfitLooks.helmet_sprite(view, {}), "worker/helmet_" + view, "the worker's helmet"
+        )
+        var helmet := OutfitLooks.helmet_sprite(view, master)
+        check_equal(helmet, "worker/helmet_master_" + view, "a master wears the master's")
+        check(Sprites.sprite(helmet) != null, "the master's helmet of %s is painted" % view)
+    check_equal(
+        OutfitLooks.helmet_sprite("sideways", master),
+        "worker/helmet_sideways",
+        "without a painted master's helmet, the worker's"
+    )
+    for id in [
+        "neckerchief_upright", "neckerchief_bottom", "look_helmet_flower", "look_vest_patch"
+    ]:
+        check(Sprites.sprite("worker/" + id) != null, "%s is painted" % id)

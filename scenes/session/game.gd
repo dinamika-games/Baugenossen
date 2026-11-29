@@ -17,6 +17,7 @@ const SCREENS := {
     "city_map": "res://scenes/city_map/city_map.tscn",
     "build_site": "res://scenes/build_site/build_site.tscn",
     "credits": "res://scenes/main_menu/credits.tscn",
+    "book": "res://scenes/book/book.tscn",
 }
 
 var content: ContentDb
