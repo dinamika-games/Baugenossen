@@ -33,6 +33,8 @@ static func start(
         if goal != Vector2i(-1, -1):
             path = analysis.navigation.path(grid.entry, goal)
         var look := {
+            "id": resident.get("id", ""),
+            "facing": 1.0,
             "skin": resident.get("skin", 0),
             "hair": resident.get("hair", 0),
             "clothing": resident.get("clothing", 0),
@@ -84,6 +86,8 @@ func update(delta: float, reduced_motion: bool) -> bool:
         var a := Vector2(path[i].x + 0.5, path[i].y)
         var b := Vector2(path[j].x + 0.5, path[j].y)
         walker["position"] = a.lerp(b, progress - float(i))
+        if not is_equal_approx(a.x, b.x):
+            walker["look"]["facing"] = signf(b.x - a.x)
         walker["step"] = progress if progress < last else 0.0
         if float(walker["progress"]) < last:
             arrived = false

@@ -56,7 +56,11 @@ func _build_top_bar() -> void:
     bar.add_child(_status)
     # NOTE (mristin):
     # The pause button is always visible (DESIGN.md, 7).
-    bar.add_child(Ui.button(tr("Pause"), action_requested.emit.bind("pause"), 110))
+    var pause := Ui.button(tr("Pause"), action_requested.emit.bind("pause"), 110)
+    pause.icon = Sprites.sprite("icon_pause")
+    pause.expand_icon = true
+    pause.add_theme_constant_override("icon_max_width", 28)
+    bar.add_child(pause)
     for child in bar.get_children():
         if child is Button:
             child.focus_mode = Control.FOCUS_NONE
@@ -142,13 +146,33 @@ func set_checklist(report: MissionEvaluator.Report) -> void:
             _checklist.add_child(_objective_label(result, true))
 
 
-static func _objective_label(result: Dictionary, optional: bool) -> Label:
-    var mark := "✓" if result["satisfied"] else ("○" if optional else "✗")
-    var line := Ui.label("%s %s" % [mark, MissionText.result_line(result)], 17, true)
-    line.custom_minimum_size.x = 300
-    var colour := Ui.OK_COLOUR if result["satisfied"] else (Ui.INK if optional else Ui.BAD_COLOUR)
+## A line of the checklist: a green tick or a red cross (an open circle for a
+## wish not fulfilled yet) and the condition, in its colour, so that it is
+## readable without the colours, too.
+static func _objective_label(result: Dictionary, optional: bool) -> Control:
+    var satisfied := bool(result["satisfied"])
+    var mark := "✓" if satisfied else ("○" if optional else "✗")
+    var icon := Sprites.sprite("icon_check" if satisfied else "icon_cross")
+    if optional and not satisfied:
+        icon = null
+    var row := Ui.hbox(6)
+    var text := MissionText.result_line(result)
+    if icon != null:
+        var picture := TextureRect.new()
+        picture.texture = icon
+        picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        picture.custom_minimum_size = Vector2(22, 22)
+        picture.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+        row.add_child(picture)
+    else:
+        text = "%s %s" % [mark, text]
+    var line := Ui.label(text, 17, true)
+    line.custom_minimum_size.x = 300 - (28 if icon != null else 0)
+    var colour := Ui.OK_COLOUR if satisfied else (Ui.INK if optional else Ui.BAD_COLOUR)
     line.add_theme_color_override("font_color", colour)
-    return line
+    row.add_child(line)
+    return row
 
 
 ## Move the camera inset out of the way of a point of the screen (the hook):

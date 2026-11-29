@@ -1,0 +1,242 @@
+{
+  "_comment": "Written by dev/sprites/cut_worker.py. The key points (COCO names of RTMPose) of each view in the pixels of its helmet_<view>.png and vest_<view>.png, in the mirrored picture as the player sees themselves (the player's left on the left); hidden: not seen by the camera in that view (estimated).",
+  "size": 512,
+  "views": {
+    "front_low": {
+      "points": {
+        "nose": [
+          256.0,
+          266.0
+        ],
+        "left_eye": [
+          234.0,
+          246.0
+        ],
+        "right_eye": [
+          278.0,
+          246.0
+        ],
+        "left_ear": [
+          200.0,
+          239.0
+        ],
+        "right_ear": [
+          312.0,
+          239.0
+        ],
+        "left_shoulder": [
+          150.0,
+          270.0
+        ],
+        "right_shoulder": [
+          362.0,
+          270.0
+        ],
+        "left_elbow": [
+          153.0,
+          360.0
+        ],
+        "right_elbow": [
+          359.0,
+          360.0
+        ],
+        "left_wrist": [
+          159.0,
+          445.0
+        ],
+        "right_wrist": [
+          353.0,
+          445.0
+        ],
+        "left_hip": [
+          225.0,
+          200.0
+        ],
+        "right_hip": [
+          287.0,
+          200.0
+        ]
+      },
+      "hidden": [
+        "left_hip",
+        "right_hip"
+      ]
+    },
+    "front_high": {
+      "points": {
+        "nose": [
+          256.0,
+          345.0
+        ],
+        "left_eye": [
+          235.0,
+          334.0
+        ],
+        "right_eye": [
+          277.0,
+          334.0
+        ],
+        "left_ear": [
+          204.0,
+          306.0
+        ],
+        "right_ear": [
+          308.0,
+          306.0
+        ],
+        "left_shoulder": [
+          150.0,
+          290.0
+        ],
+        "right_shoulder": [
+          362.0,
+          290.0
+        ],
+        "left_elbow": [
+          141.0,
+          370.0
+        ],
+        "right_elbow": [
+          371.0,
+          370.0
+        ],
+        "left_wrist": [
+          150.0,
+          450.0
+        ],
+        "right_wrist": [
+          362.0,
+          450.0
+        ],
+        "left_hip": [
+          204.0,
+          125.0
+        ],
+        "right_hip": [
+          308.0,
+          125.0
+        ]
+      },
+      "hidden": []
+    },
+    "three_quarter": {
+      "points": {
+        "nose": [
+          113.0,
+          274.0
+        ],
+        "left_eye": [
+          146.0,
+          256.0
+        ],
+        "right_eye": [
+          120.0,
+          258.0
+        ],
+        "left_ear": [
+          186.0,
+          250.0
+        ],
+        "right_ear": [
+          107.0,
+          235.0
+        ],
+        "left_shoulder": [
+          220.0,
+          280.0
+        ],
+        "right_shoulder": [
+          165.0,
+          274.0
+        ],
+        "left_elbow": [
+          224.0,
+          360.0
+        ],
+        "right_elbow": [
+          171.0,
+          356.0
+        ],
+        "left_wrist": [
+          226.0,
+          440.0
+        ],
+        "right_wrist": [
+          174.0,
+          434.0
+        ],
+        "left_hip": [
+          400.0,
+          235.0
+        ],
+        "right_hip": [
+          370.0,
+          226.0
+        ]
+      },
+      "hidden": [
+        "right_ear"
+      ]
+    },
+    "bottom": {
+      "points": {
+        "nose": [
+          256.0,
+          371.0
+        ],
+        "left_eye": [
+          233.0,
+          350.0
+        ],
+        "right_eye": [
+          279.0,
+          350.0
+        ],
+        "left_ear": [
+          198.0,
+          345.0
+        ],
+        "right_ear": [
+          314.0,
+          345.0
+        ],
+        "left_shoulder": [
+          150.0,
+          360.0
+        ],
+        "right_shoulder": [
+          362.0,
+          360.0
+        ],
+        "left_elbow": [
+          95.0,
+          395.0
+        ],
+        "right_elbow": [
+          417.0,
+          395.0
+        ],
+        "left_wrist": [
+          150.0,
+          450.0
+        ],
+        "right_wrist": [
+          362.0,
+          450.0
+        ],
+        "left_hip": [
+          220.0,
+          280.0
+        ],
+        "right_hip": [
+          292.0,
+          280.0
+        ]
+      },
+      "hidden": [
+        "left_hip",
+        "right_hip"
+      ]
+    }
+  }
+}

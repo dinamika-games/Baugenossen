@@ -3,7 +3,8 @@ extends Control
 ## Show the player in the camera picture, mirrored, with the key points the
 ## pose model sees (green: sure, red: unsure), so that the player sees at once
 ## whether the camera follows them. The menus show it dimly behind the
-## buttons; the build site shows it as an inset.
+## buttons; the build site shows it as an inset. The player wears a hard hat
+## and a hi-vis vest there (see [WorkerOutfit]).
 ##
 ## Nothing is drawn while the camera does not run.
 
@@ -14,6 +15,8 @@ var picture_alpha := 1.0
 ## Whether the picture covers the whole control (cropped), or fits in it.
 var cover := false
 var show_skeleton := true
+## Whether the player wears the hard hat and the vest.
+var show_outfit := true
 ## The guides (see [method PoseController.guides]): "shoulders", the middle of
 ## the shoulders in the picture as the player sees it, normalized; {} for
 ## none.
@@ -23,6 +26,8 @@ var frame: Control = null
 ## Whether the view is hidden on purpose (e.g., the inset of the build site
 ## while the camera covers the whole screen behind a dialogue).
 var suppressed := false
+
+var _outfit: WorkerOutfit = null
 
 
 func _ready() -> void:
@@ -66,6 +71,8 @@ func _draw() -> void:
         draw_set_transform(Vector2(size.x, 0), 0, Vector2(-1, 1))
     draw_texture_rect(texture, rect, false, Color(1, 1, 1, picture_alpha))
     draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+    if show_outfit:
+        _draw_outfit(service, rect, mirror)
     if show_skeleton:
         _draw_skeleton(service, rect, mirror)
     _draw_guides(rect)
@@ -79,6 +86,35 @@ func _draw_guides(rect: Rect2) -> void:
     var at: Vector2 = guides["shoulders"]
     draw_circle(rect.position + at * rect.size, 8.0, Color(1.0, 0.8, 0.1))
     draw_arc(rect.position + at * rect.size, 8.0, 0.0, TAU, 16, Color.BLACK, 2.0)
+
+
+## The hard hat and the vest over the player, as [WorkerOutfit] places them,
+## as opaque as the picture.
+func _draw_outfit(service: Node, rect: Rect2, mirror: bool) -> void:
+    if _outfit == null:
+        _outfit = WorkerOutfit.load_default()
+        if _outfit == null:
+            show_outfit = false
+            return
+    var points: Array = []
+    for point in service.GetKeypoints():
+        var at: Vector2 = point
+        if mirror:
+            at.x = 1.0 - at.x
+        points.append(rect.position + at * rect.size)
+    var placed := _outfit.place(points, service.GetKeypointScores())
+    if placed.is_empty():
+        return
+    var canvas := Rect2(Vector2.ZERO, Vector2.ONE * _outfit.size)
+    var tint := Color(1, 1, 1, clampf(picture_alpha * 1.5, 0.0, 1.0))
+    for piece in ["vest", "helmet"]:
+        var transform: Variant = placed[piece]
+        var texture := Sprites.sprite("worker/%s_%s" % [piece, placed["view"]])
+        if transform == null or texture == null:
+            continue
+        draw_set_transform_matrix(transform)
+        draw_texture_rect(texture, PartArt.flipped(canvas, bool(placed["flip"])), false, tint)
+    draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 
 func _draw_skeleton(service: Node, rect: Rect2, mirror: bool) -> void:

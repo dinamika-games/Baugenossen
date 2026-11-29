@@ -104,9 +104,23 @@ Both scripts check on the page that each source is still under its license. List
 
 ## Content
 
-* **A part**: add it to `data/parts.json` (the layer, the footprint, the tags, the support rule, the requirements for advanced parts), its name and description in English (run `dev/translations/extract.py` afterwards), and its drawing to `PartArt.draw_part` (by `visual_id`).
+* **A part**: add it to `data/parts.json` (the layer, the footprint, the tags, the support rule, the requirements for advanced parts), its name and description in English (run `dev/translations/extract.py` afterwards), and its sprite `assets/parts/<visual_id>.png` (see "Sprites"; `PartArt.draw_part` draws a placeholder for a part without one).
 * **A mission**: add it to `data/missions.json` with only implemented objective types (see `Objectives.TYPES`), its texts in English (run `dev/translations/extract.py` afterwards), and at least two sample solutions and the failures to `tests/godot/sample_builds.gd` and `test_missions.gd` before making it selectable (DESIGN.md, 5.4).
-* **The sprites** will replace the vector drawings: draw `assets/parts/<visual_id>.png` in `PartArt.draw_part` and keep the footprints. Record the provenance in THIRD_PARTY_NOTICES.md.
+## Sprites
+
+The sprites are painted by ChatGPT (image generation) from our prompts, and cut into the game's sprites by scripts in `dev/sprites/` (numpy, OpenCV and Pillow from `dev/requirements.txt`; inkscape renders the SVG references of the prompts):
+
+```
+venv/bin/python dev/sprites/write_sprite_prompts.py [<folder>]   # the prompts, one folder each
+venv/bin/python dev/sprites/write_worker_prompt.py [<folder>]    # the helmet and the vest
+venv/bin/python -I dev/sprites/cut_sprites.py [<folder of the paintings>] [--only <id> ...] [--sheet <png>]
+venv/bin/python -I dev/sprites/cut_worker.py [<folder of the paintings>] [--preview <png>]
+```
+
+* The prompts go to `~/Downloads/baugenossen/` by default: one folder per prompt with the prompt (`prompt.md`), a layout of the sheet and a reference per sprite (at most 20 files, as ChatGPT takes at most 20 attachments). The references are drawn after the placeholder art at 128 pixels per cell, so the proportions match the footprints.
+* `dev/sprites/sprites.json` says where each sprite is in which painting (the file name, a point on the sprite), its size and how it fills its box; `cut_sprites.py` keys out the faint glow which ChatGPT paints around the pieces and saves the sprites at 64 pixels per cell (the screen-sized pictures at full size): `assets/parts/<visual_id>.png` (with `<visual_id>_<n>.png` for the colour variants, e.g., the back walls and the trees) and `assets/sprites/<id>.png`. `--sheet` writes a contact sheet to look at.
+* The worker's helmet and vest over the camera picture are painted over grey templates of the player in four push-up views, with black dots on the key points (`dev/sprites/worker_templates.py`). `cut_worker.py` aligns each painted panel to its template by the dots, keys out the magenta, the grey and the dots, splits the helmet from the vest and writes `assets/sprites/worker/` with the key points of each view (`anchors.json`), which `WorkerOutfit` maps onto the player. `--preview` cuts all the paintings into a contact sheet, to choose the best panel per view in `CHOSEN`.
+* After new sprites, import them (`$GODOT --headless --path . --import`) and look at them with the screenshots. A missing sprite falls back to the placeholder drawing (`Sprites` returns null). Record the provenance in THIRD_PARTY_NOTICES.md.
 
 ## Translations
 

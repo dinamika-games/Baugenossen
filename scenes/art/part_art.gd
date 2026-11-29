@@ -1,12 +1,9 @@
 class_name PartArt
 extends RefCounted
-## Draw the parts, the residents and the crane as placeholder vector art, until
-## the painted sprites arrive (DESIGN.md, 7). Each part is drawn in its
-## footprint rectangle in screen space (y down); the drawing never decides
-## anything about the game.
-##
-## When the sprites come, put them in assets/parts/<visual_id>.png and draw them
-## here instead; the footprints stay the same.
+## Draw the parts and the residents (DESIGN.md, 7): the painted sprites (see
+## [Sprites]), or placeholder vector art for those which are not painted. Each
+## part is drawn in its footprint rectangle in screen space (y down); the
+## drawing never decides anything about the game.
 
 const WOOD := [Color("b07a45"), Color("8f6a4e"), Color("c79a5b")]
 const WOOD_DARK := Color("6b4a2c")
@@ -48,6 +45,13 @@ static func draw_part(
     canvas: CanvasItem, visual_id: String, rect: Rect2, mirrored: bool, variant: int, alpha := 1.0
 ) -> void:
     var fade := Color(1, 1, 1, alpha)
+    var texture := Sprites.part(visual_id, variant)
+    if texture != null:
+        # NOTE (mristin):
+        # A door is a little thicker than a wall, so that it shows in the wall.
+        var target := rect.grow_individual(4, 0, 4, 0) if visual_id == "door_wood" else rect
+        canvas.draw_texture_rect(texture, flipped(target, mirrored), false, fade)
+        return
     match visual_id:
         "floor_wood", "roof_flat":
             var colour := (
@@ -94,6 +98,14 @@ static func draw_part(
             canvas.draw_rect(rect.grow_individual(0, -6, 0, 0), OUTLINE * fade, false, 1.5)
         _:
             _draw_furniture(canvas, visual_id, rect, mirrored, variant, fade)
+
+
+## The rectangle, flipped horizontally if [param mirrored] (a texture drawn
+## into a rectangle of negative width is mirrored).
+static func flipped(rect: Rect2, mirrored: bool) -> Rect2:
+    if not mirrored:
+        return rect
+    return Rect2(rect.position + Vector2(rect.size.x, 0), Vector2(-rect.size.x, rect.size.y))
 
 
 static func _draw_wall(
@@ -260,11 +272,24 @@ static func _draw_furniture(
             canvas.draw_rect(rect, Color(0.8, 0.3, 0.8, 0.6) * fade)
 
 
-## Draw a resident (or the builder) standing with the feet at [param feet].
+## Draw a resident standing with the feet at [param feet]: their sprite
+## (resident_<id>, facing right, flipped when [code]look.facing[/code] is
+## negative, bobbing while they walk), or a placeholder figure in their colours.
 static func draw_person(
     canvas: CanvasItem, feet: Vector2, cell: float, look: Dictionary, step := 0.0, alpha := 1.0
 ) -> void:
     var fade := Color(1, 1, 1, alpha)
+    var texture := Sprites.sprite("resident_" + str(look.get("id", "")))
+    if texture != null:
+        # NOTE (mristin):
+        # The sprite is one cell wide and three tall; the person fills its
+        # lower 2.6 cells.
+        var bob := -absf(sin(step * TAU)) * cell * 0.08
+        var rect := Rect2(feet + Vector2(-cell * 0.5, -cell * 3.0 + bob), Vector2(cell, cell * 3.0))
+        canvas.draw_texture_rect(
+            texture, flipped(rect, float(look.get("facing", 1.0)) < 0.0), false, fade
+        )
+        return
     var height := cell * 2.6
     var swing := sin(step * TAU) * cell * 0.12
     var body := pick(CLOTHES, int(look.get("clothing", 0))) * fade

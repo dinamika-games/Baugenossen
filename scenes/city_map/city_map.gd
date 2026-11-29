@@ -75,6 +75,9 @@ func _mission_card(content: ContentDb, id: String) -> Array:
         box.add_child(action)
     var panel := Ui.panel(box)
     panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var card := Sprites.box("card_paper", 60.0, Vector2(12, 10))
+    if card != null:
+        panel.add_theme_stylebox_override("panel", card)
     if status == "locked":
         panel.modulate = Color(1, 1, 1, 0.7)
     return [panel, action]

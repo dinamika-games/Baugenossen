@@ -325,6 +325,13 @@ func _draw_ring(outer: Rect2, share: float) -> void:
 
 ## An open hand: a palm and five fingers, outlined, big enough to see from afar.
 func _draw_hand(at: Vector2) -> void:
+    var painted := Sprites.sprite("hand_cursor")
+    if painted != null:
+        var side := RADIUS * 2.4
+        _canvas.draw_texture_rect(
+            painted, Rect2(at + Vector2(-side / 2.0, -side * 0.55), Vector2(side, side)), false
+        )
+        return
     var skin := Color("f2c79b")
     var ink := Ui.INK
     var palm := Rect2(at + Vector2(-RADIUS * 0.55, -RADIUS * 0.1), Vector2(RADIUS * 1.1, RADIUS))

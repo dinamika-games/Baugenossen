@@ -1,0 +1,324 @@
+"""Cut the worker's helmet and vest out of the paintings which ChatGPT made over the templates of
+worker_templates.py (see write_worker_prompt.py).
+
+A painting is a grid of 2x2 magenta panels, one per view in the order of VIEWS (front_low,
+front_high, three_quarter, bottom), each the grey template with the helmet and the vest painted
+over it. For each panel:
+
+1. Align it to its template: map the template into the panel, find the black dots (and the dark
+   eyes) near where the template puts its key points, and fit a similarity to them (RANSAC), since
+   ChatGPT moves the figure a little.
+2. Warp the panel into the canvas of the template, so that the key points of the template hold.
+3. Key out the magenta, the grey placeholder and the dots (inpainted under the clothes); keep the
+   saturated paint (yellow, orange), what it encloses (the reflective bands, the highlights) and
+   its dark outline.
+4. Split the helmet (yellow) from the vest (orange) by the nearest paint.
+
+The results go to assets/sprites/worker/{helmet,vest}_<view>.png at half the template's size,
+with assets/sprites/worker/anchors.json: the key points of each view in their pixels, which the
+game warps onto the player's key points.
+
+Run (numpy, opencv-python-headless and pillow):
+
+    venv/bin/python -I dev/sprites/cut_worker.py [<folder of the paintings>] [--preview <png>]
+
+--preview cuts every painting of PAINTINGS (not only the chosen ones) into a contact sheet, to
+pick the best panel per view in CHOSEN.
+"""
+
+import argparse
+import json
+import pathlib
+import sys
+from typing import Dict, List, Optional, Tuple
+
+import cv2
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+from worker_templates import HIDDEN, NAMES, SIZE, VIEWS  # noqa: E402
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+OUT = REPO / "assets" / "sprites" / "worker"
+SCALE = 0.5
+
+# The paintings, in ~/Downloads by default.
+PAINTINGS = [
+    "Construction Mannequin Push-Up Poses-1.png",
+    "Construction Worker Pose Study Grid-2.png",
+    "Four-View Construction Robot Push-Ups-3.png",
+    "Hard Hat Push-Up Grid-4.png",
+]
+
+# Which painting gives each view (an index into PAINTINGS), chosen with --preview.
+CHOSEN = {"front_low": 2, "front_high": 1, "three_quarter": 2, "bottom": 2}
+
+VIEW_NAMES = [view[0] for view in VIEWS]
+KEYPOINTS = {view[0]: view[2] for view in VIEWS}
+
+
+def magenta_mask(rgb: np.ndarray) -> np.ndarray:
+    """Where the picture is magenta (also blended into the edges)."""
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    h, s, v = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
+    return (np.abs(h - 150) < 14) & (s > 70) & (v > 90)
+
+
+def panels(rgb: np.ndarray) -> List[Tuple[int, int, int, int]]:
+    """The four magenta panels (left, top, width, height), in the order of VIEWS."""
+    mask = magenta_mask(rgb)
+    # NOTE (mristin):
+    # The figure cuts the magenta into pieces; the panel is the box of all magenta in its quarter.
+    h, w = mask.shape
+    boxes = []
+    for row in range(2):
+        for column in range(2):
+            quarter = np.zeros_like(mask)
+            quarter[row * h // 2 : (row + 1) * h // 2, column * w // 2 : (column + 1) * w // 2] = 1
+            ys, xs = np.nonzero(mask & quarter)
+            boxes.append((xs.min(), ys.min(), xs.max() + 1 - xs.min(), ys.max() + 1 - ys.min()))
+    return boxes
+
+
+def dark_blobs(rgb: np.ndarray, radius: int) -> np.ndarray:
+    """The mask of the thick dark blobs (the dots, the eyes), not the thin outlines."""
+    dark = (rgb.max(axis=2) < 80).astype(np.uint8)
+    disk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * radius + 1, 2 * radius + 1))
+    return cv2.morphologyEx(dark, cv2.MORPH_OPEN, disk)
+
+
+def match(
+    found: np.ndarray, view: str, matrix: np.ndarray, radius: float
+) -> Tuple[List[Tuple[float, float]], List[np.ndarray]]:
+    """Pair the visible key points of the template with the blobs within the radius, one to one,
+    the nearest pairs first."""
+    pairs = []
+    for name in NAMES:
+        if name in HIDDEN.get(view, set()):
+            continue
+        x, y = KEYPOINTS[view][name]
+        predicted = matrix @ np.array([x, y, 1.0])
+        for index, blob in enumerate(found):
+            distance = float(np.linalg.norm(blob - predicted))
+            if distance < radius:
+                pairs.append((distance, name, index))
+    source, target = [], []
+    names_done, blobs_done = set(), set()
+    for _, name, index in sorted(pairs):
+        if name in names_done or index in blobs_done:
+            continue
+        names_done.add(name)
+        blobs_done.add(index)
+        source.append(KEYPOINTS[view][name])
+        target.append(found[index])
+    return source, target
+
+
+def align(panel: np.ndarray, view: str) -> Tuple[np.ndarray, int]:
+    """The similarity from the template's pixels to the panel's, and how many dots agreed.
+
+    The first pass searches widely around where the template puts the key points, the second
+    closely around where the first fit puts them.
+    """
+    factor = panel.shape[1] / SIZE
+    matrix = np.array([[factor, 0, 0], [0, factor, 0]], np.float64)
+    blobs = dark_blobs(panel, max(2, round(4 * factor)))
+    count, _, _, centroids = cv2.connectedComponentsWithStats(blobs, 8)
+    found = centroids[1:count]
+    agreed = 0
+    for radius in (110 * factor, 35 * factor):
+        source, target = match(found, view, matrix, radius)
+        if len(source) < 3:
+            break
+        fitted, inliers = cv2.estimateAffinePartial2D(
+            np.array(source, np.float32),
+            np.array(target, np.float32),
+            method=cv2.RANSAC,
+            ransacReprojThreshold=20 * factor,
+        )
+        if fitted is None:
+            break
+        scale = float(np.hypot(fitted[0, 0], fitted[1, 0]))
+        if not 0.75 * factor < scale < 1.33 * factor:
+            break
+        matrix, agreed = fitted, int(inliers.sum())
+    return matrix, agreed
+
+
+def key_out(rgb: np.ndarray) -> np.ndarray:
+    """The alpha of the clothes in the warped panel (template canvas)."""
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    sat, val = hsv[..., 1].astype(int), hsv[..., 2].astype(int)
+    magenta = magenta_mask(rgb)
+    paint = (sat > 110) & (val > 120) & ~magenta
+    paint = cv2.morphologyEx(paint.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    # What the paint encloses: the reflective bands, the highlights, the outlines inside.
+    region = cv2.morphologyEx(paint, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    filled = region.copy()
+    contours, _ = cv2.findContours(region, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    cv2.drawContours(filled, contours, -1, 1, cv2.FILLED)
+    spread = rgb.max(axis=2).astype(int) - rgb.min(axis=2).astype(int)
+    grey = (spread < 22) & (val > 110) & (val < 222)
+    # The reflective bands may cross the whole vest, so that the paint does not enclose them:
+    # near-white pieces touching the paint belong to the clothes, too.
+    white = (val > 225) & (spread < 35) & ~magenta
+    candidate = ((filled > 0) | white).astype(np.uint8)
+    count, labels = cv2.connectedComponents(candidate, connectivity=8)
+    touching = np.zeros(count, bool)
+    touching[np.unique(labels[paint > 0])] = True
+    touching[0] = False
+    inside = touching[labels] & ~grey & ~magenta
+    # The outline around the paint: dark pixels in a ring around it.
+    ring = cv2.dilate(filled, np.ones((9, 9), np.uint8)) > 0
+    outline = ring & (rgb.max(axis=2) < 110) & ~magenta
+    alpha = (inside | outline).astype(np.uint8)
+    # Drop specks.
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(alpha, 8)
+    for k in range(1, count):
+        if stats[k, cv2.CC_STAT_AREA] < 400:
+            alpha[labels == k] = 0
+    return alpha
+
+
+def split(rgb: np.ndarray, alpha: np.ndarray) -> Dict[str, np.ndarray]:
+    """The masks of the helmet and the vest: the helmet is the yellow paint, what it encloses
+    and its outline; the vest is the rest (the game draws the helmet over the vest)."""
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    hue, sat = hsv[..., 0].astype(int), hsv[..., 1].astype(int)
+    yellow = ((alpha > 0) & (sat > 140) & (hue >= 18) & (hue <= 35)).astype(np.uint8)
+    yellow = cv2.morphologyEx(yellow, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(yellow, 8)
+    if count > 1:
+        biggest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+        yellow = (labels == biggest).astype(np.uint8)
+    closed = cv2.morphologyEx(yellow, cv2.MORPH_CLOSE, np.ones((21, 21), np.uint8))
+    contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    cv2.drawContours(closed, contours, -1, 1, cv2.FILLED)
+    helmet = (cv2.dilate(closed, np.ones((9, 9), np.uint8)) > 0) & (alpha > 0)
+    vest = (alpha > 0) & ~helmet
+    result = {}
+    for name, mask in (("helmet", helmet), ("vest", vest)):
+        mask = mask.astype(np.uint8)
+        count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+        if count > 1:
+            biggest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+            keep = stats[:, cv2.CC_STAT_AREA] >= 0.08 * stats[biggest, cv2.CC_STAT_AREA]
+            keep[0] = False
+            mask = keep[labels].astype(np.uint8)
+        result[name] = mask
+    return result
+
+
+def cut_panel(panel: np.ndarray, view: str) -> Tuple[Dict[str, np.ndarray], int]:
+    """The helmet and the vest (RGBA in the template canvas), and the dots which agreed."""
+    matrix, agreed = align(panel, view)
+    inverse = cv2.invertAffineTransform(matrix)
+    warped = cv2.warpAffine(
+        panel,
+        inverse,
+        (SIZE, SIZE),
+        flags=cv2.INTER_CUBIC,
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=(255, 0, 255),
+    )
+    # Paint over the dots (and the eyes) from their surroundings, so that the clothes have no
+    # holes where a dot was.
+    dots = cv2.dilate(dark_blobs(warped, 4), np.ones((7, 7), np.uint8))
+    clean = cv2.inpaint(warped, dots, 7, cv2.INPAINT_TELEA)
+    alpha = key_out(clean)
+    pieces = {}
+    for name, mask in split(clean, alpha).items():
+        soft = cv2.GaussianBlur(mask.astype(np.float32) * 255.0, (0, 0), 0.9)
+        rgba = np.dstack([clean, np.clip(soft, 0, 255).astype(np.uint8)])
+        pieces[name] = rgba
+    return pieces, agreed
+
+
+def halve(rgba: np.ndarray) -> np.ndarray:
+    size = round(SIZE * SCALE)
+    alpha = rgba[..., 3:4].astype(np.float32) / 255.0
+    pre = np.concatenate([rgba[..., :3] * alpha, rgba[..., 3:4]], axis=2).astype(np.float32)
+    small = cv2.resize(pre, (size, size), interpolation=cv2.INTER_AREA)
+    a = small[..., 3:4] / 255.0
+    rgb = np.where(a > 0, small[..., :3] / np.maximum(a, 1e-6), 0)
+    return np.clip(np.concatenate([rgb, small[..., 3:4]], axis=2), 0, 255).astype(np.uint8)
+
+
+def over_checker(rgba: np.ndarray) -> np.ndarray:
+    h, w = rgba.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    board = np.where(((yy // 16 + xx // 16) % 2 == 0)[..., None], 205.0, 160.0)
+    a = rgba[..., 3:4] / 255.0
+    return (rgba[..., :3] * a + board * (1 - a)).astype(np.uint8)
+
+
+def cut_painting(path: pathlib.Path) -> Dict[str, Tuple[Dict[str, np.ndarray], int]]:
+    rgb = np.array(Image.open(path).convert("RGB"))
+    result = {}
+    for view, (x, y, w, h) in zip(VIEW_NAMES, panels(rgb)):
+        result[view] = cut_panel(np.ascontiguousarray(rgb[y : y + h, x : x + w]), view)
+    return result
+
+
+def preview(folder: pathlib.Path, path: pathlib.Path) -> None:
+    """A sheet: one row per painting, one column per view, helmet and vest together."""
+    rows = []
+    for name in PAINTINGS:
+        cells = []
+        for view, (pieces, agreed) in cut_painting(folder / name).items():
+            both = pieces["vest"].copy()
+            a = pieces["helmet"][..., 3:4] / 255.0
+            both[..., :3] = (pieces["helmet"][..., :3] * a + both[..., :3] * (1 - a)).astype(
+                np.uint8
+            )
+            both[..., 3] = np.maximum(both[..., 3], pieces["helmet"][..., 3])
+            cell = cv2.resize(over_checker(both), (384, 384), interpolation=cv2.INTER_AREA)
+            cv2.putText(cell, f"{view} {agreed}", (8, 24), 0, 0.7, (0, 0, 0), 2)
+            cells.append(cell)
+        rows.append(np.hstack(cells))
+        print(name, "done")
+    Image.fromarray(np.vstack(rows)).save(path)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("folder", nargs="?", default="~/Downloads", help="the paintings")
+    parser.add_argument("--preview", default=None, help="write a contact sheet of all panels")
+    args = parser.parse_args()
+    folder = pathlib.Path(args.folder).expanduser()
+    if args.preview:
+        preview(folder, pathlib.Path(args.preview).expanduser())
+        return 0
+    OUT.mkdir(parents=True, exist_ok=True)
+    cache: Dict[int, Dict[str, Tuple[Dict[str, np.ndarray], int]]] = {}
+    anchors: Dict[str, object] = {
+        "_comment": (
+            "Written by dev/sprites/cut_worker.py. The key points (COCO names of RTMPose) of each "
+            "view in the pixels of its helmet_<view>.png and vest_<view>.png, in the mirrored "
+            "picture as the player sees themselves (the player's left on the left); hidden: not "
+            "seen by the camera in that view (estimated)."
+        ),
+        "size": round(SIZE * SCALE),
+        "views": {},
+    }
+    for view in VIEW_NAMES:
+        index = CHOSEN[view]
+        if index not in cache:
+            cache[index] = cut_painting(folder / PAINTINGS[index])
+        pieces, agreed = cache[index][view]
+        for name, rgba in pieces.items():
+            Image.fromarray(halve(rgba)).save(OUT / f"{name}_{view}.png", optimize=True)
+        points = {n: [round(c * SCALE, 1) for c in KEYPOINTS[view][n]] for n in NAMES}
+        anchors["views"][view] = {
+            "points": points,
+            "hidden": sorted(HIDDEN.get(view, set())),
+        }
+        print(f"{view}: {PAINTINGS[index]}, {agreed} dots agreed")
+    (OUT / "anchors.json").write_text(json.dumps(anchors, indent=2) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

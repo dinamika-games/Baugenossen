@@ -8,6 +8,8 @@ extends Node2D
 
 const CELL := 32.0
 const GROUND_DEPTH := 3.0
+## How far the ground and the hills reach beyond the site on both sides.
+const WORLD_MARGIN := 4000.0
 ## The draw order of the layers (back to front).
 const LAYER_ORDER := ["background", "window", "volume", "decor", "surface", "edge_v", "edge_h"]
 
@@ -78,8 +80,8 @@ func _draw() -> void:
     if grid == null:
         return
     var size := site_size()
-    draw_rect(Rect2(Vector2(-4000, size.y), Vector2(size.x + 8000, 4000)), Color("8b6a45"))
-    draw_rect(Rect2(Vector2(-4000, size.y), Vector2(size.x + 8000, 6)), Color("5f9a3f"))
+    _draw_hills(size)
+    _draw_ground(size)
     _draw_grid_lines(size)
     var by_layer := {}
     for id in grid.sorted_ids():
@@ -118,6 +120,41 @@ func _draw() -> void:
     _draw_bubble()
 
 
+## The distant hills on the horizon behind the site, repeated sideways.
+func _draw_hills(size: Vector2) -> void:
+    var hills := Sprites.sprite("backdrop_hills")
+    if hills == null:
+        return
+    var tile := Vector2(hills.get_width(), hills.get_height()) * (CELL * 6.0 / hills.get_height())
+    var x := floorf(-WORLD_MARGIN / tile.x) * tile.x
+    while x < size.x + WORLD_MARGIN:
+        draw_texture_rect(hills, Rect2(Vector2(x, size.y - tile.y), tile), false)
+        x += tile.x
+
+
+## The ground under the site: the painted cut of the turf and the soil,
+## repeated sideways, and plain soil below it.
+func _draw_ground(size: Vector2) -> void:
+    draw_rect(
+        Rect2(Vector2(-WORLD_MARGIN, size.y), Vector2(size.x + 2 * WORLD_MARGIN, 4000)),
+        Color("8b6a45")
+    )
+    var ground := Sprites.sprite("ground_tile")
+    if ground == null:
+        draw_rect(
+            Rect2(Vector2(-WORLD_MARGIN, size.y), Vector2(size.x + 2 * WORLD_MARGIN, 6)),
+            Color("5f9a3f")
+        )
+        return
+    # NOTE (mristin):
+    # The tufts of the turf stick out a little above the ground line.
+    var tile := Vector2(CELL * 4.0, CELL * 2.0)
+    var x := floorf(-WORLD_MARGIN / tile.x) * tile.x
+    while x < size.x + WORLD_MARGIN:
+        draw_texture_rect(ground, Rect2(Vector2(x, size.y - CELL * 0.3), tile), false)
+        x += tile.x
+
+
 func _draw_grid_lines(size: Vector2) -> void:
     var colour := Color(1, 1, 1, 0.25 if not high_contrast else 0.5)
     for x in range(grid.width + 1):
@@ -129,6 +166,13 @@ func _draw_grid_lines(size: Vector2) -> void:
 
 func _draw_entry() -> void:
     var feet := to_screen(Vector2(grid.entry.x + 0.5, grid.entry.y))
+    var flag := Sprites.sprite("entry_flag")
+    if flag != null:
+        # NOTE (mristin):
+        # The pole is at a fifth of the sprite's width.
+        var size := Vector2(CELL * 0.5, CELL * 1.5)
+        draw_texture_rect(flag, Rect2(feet + Vector2(-10 - size.x * 0.2, -size.y), size), false)
+        return
     draw_colored_polygon(
         PackedVector2Array(
             [feet + Vector2(-10, -40), feet + Vector2(10, -32), feet + Vector2(-10, -24)]
@@ -270,16 +314,28 @@ func _draw_crane(size: Vector2) -> void:
     var jib_y := -CELL * 2.0
     var steel := Color("e0a030")
     var dark := Color("3a3a3a")
-    draw_rect(Rect2(mast_x - 8, jib_y, 16, size.y - jib_y), steel)
-    for i in range(int((size.y - jib_y) / 24.0)):
-        var y := jib_y + i * 24.0
-        draw_line(Vector2(mast_x - 8, y), Vector2(mast_x + 8, y + 24), dark, 1.5)
     var jib_left := ((yard_cards[0].position.x if not yard_cards.is_empty() else 0.0) - 1.0) * CELL
     var jib_right := (float(grid.width) + 3.0) * CELL
-    draw_rect(
-        Rect2(jib_left, jib_y - 10, maxf(mast_x, jib_right) + CELL * 3.0 - jib_left, 14), steel
-    )
-    draw_rect(Rect2(mast_x + CELL, jib_y - 10, CELL * 1.5, 34), dark)
+    var jib := Rect2(jib_left, jib_y - 10, maxf(mast_x, jib_right) + CELL * 3.0 - jib_left, 14)
+    var cab := Rect2(mast_x + CELL, jib_y - 10, CELL * 1.5, 34)
+    var mast_sprite := Sprites.sprite("crane_mast_segment")
+    var jib_sprite := Sprites.sprite("crane_jib_segment")
+    var cab_sprite := Sprites.sprite("crane_cab")
+    if mast_sprite != null:
+        _draw_repeated(mast_sprite, Rect2(mast_x - 8, jib_y, 16, size.y - jib_y), Vector2(16, 24))
+    else:
+        draw_rect(Rect2(mast_x - 8, jib_y, 16, size.y - jib_y), steel)
+        for i in range(int((size.y - jib_y) / 24.0)):
+            var y := jib_y + i * 24.0
+            draw_line(Vector2(mast_x - 8, y), Vector2(mast_x + 8, y + 24), dark, 1.5)
+    if jib_sprite != null:
+        _draw_repeated(jib_sprite, jib, Vector2(32, 14))
+    else:
+        draw_rect(jib, steel)
+    if cab_sprite != null:
+        draw_texture_rect(cab_sprite, cab, false)
+    else:
+        draw_rect(cab, dark)
     var hook_screen := to_screen(hook)
     if not carried.is_empty():
         var hanging := hanging_rect()
@@ -293,15 +349,48 @@ func _draw_crane(size: Vector2) -> void:
         )
         hook_screen.y -= 6.0
     var trolley := Vector2(hook_screen.x, jib_y + 4)
-    draw_rect(Rect2(trolley + Vector2(-14, -2), Vector2(28, 12)), dark)
-    draw_line(trolley + Vector2(0, 10), hook_screen, dark, 2.0)
+    var trolley_sprite := Sprites.sprite("crane_trolley")
+    var hook_sprite := Sprites.sprite("crane_hook")
+    if trolley_sprite != null:
+        draw_texture_rect(trolley_sprite, Rect2(trolley + Vector2(-14, -2), Vector2(28, 12)), false)
+    else:
+        draw_rect(Rect2(trolley + Vector2(-14, -2), Vector2(28, 12)), dark)
+    draw_line(trolley + Vector2(0, 10), hook_screen + Vector2(0, -10), dark, 2.0)
     var claw := Ui.ACCENT if remove_mode else dark
-    draw_arc(hook_screen + Vector2(0, 8), 8.0, 0.0, PI, 10, claw, 3.0)
-    draw_circle(hook_screen, 4.0, claw)
+    if hook_sprite != null:
+        # NOTE (mristin):
+        # The hook glows in the accent when it would lift the part under it.
+        var tint := Ui.ACCENT.lightened(0.3) if remove_mode else Color.WHITE
+        draw_texture_rect(
+            hook_sprite, Rect2(hook_screen + Vector2(-8, -12), Vector2(16, 28)), false, tint
+        )
+    else:
+        draw_line(trolley + Vector2(0, 10), hook_screen, dark, 2.0)
+        draw_arc(hook_screen + Vector2(0, 8), 8.0, 0.0, PI, 10, claw, 3.0)
+        draw_circle(hook_screen, 4.0, claw)
     if remove_mode and pointed != 0 and grid.instances.has(pointed):
         var instance: PartInstance = grid.instances[pointed]
         var rect := part_rect(grid.definition_of(instance), instance.anchor).grow(4)
         draw_rect(rect, Ui.ACCENT, false, 4.0)
+
+
+## Repeat the texture over the rectangle in tiles of the given size (the last
+## tile cut off).
+func _draw_repeated(texture: Texture2D, rect: Rect2, tile: Vector2) -> void:
+    var source := Vector2(texture.get_width(), texture.get_height())
+    var y := rect.position.y
+    while y < rect.end.y:
+        var x := rect.position.x
+        var h := minf(tile.y, rect.end.y - y)
+        while x < rect.end.x:
+            var w := minf(tile.x, rect.end.x - x)
+            draw_texture_rect_region(
+                texture,
+                Rect2(x, y, w, h),
+                Rect2(Vector2.ZERO, source * Vector2(w / tile.x, h / tile.y))
+            )
+            x += tile.x
+        y += tile.y
 
 
 func _draw_bubble() -> void:
@@ -313,8 +402,15 @@ func _draw_bubble() -> void:
     var lines := font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, width, 18)
     var anchor := to_screen(bubble["position"]) + Vector2(-width / 2.0, -CELL * 3.6 - lines.y)
     var box := Rect2(anchor - Vector2(10, 22), Vector2(width + 20, lines.y + 20))
-    draw_rect(box, Color.WHITE)
-    draw_rect(box, Color("3b2a1c"), false, 2.0)
+    var style := Sprites.box("speech_bubble", 36.0)
+    if style != null:
+        # NOTE (mristin):
+        # The painted bubble has its tail below the middle of its bottom edge.
+        style.texture_margin_bottom = 64.0
+        draw_style_box(style, box.grow_individual(4, 4, 4, 30))
+    else:
+        draw_rect(box, Color.WHITE)
+        draw_rect(box, Color("3b2a1c"), false, 2.0)
     draw_multiline_string(
         font, anchor, text, HORIZONTAL_ALIGNMENT_LEFT, width, 18, -1, Color("3b2a1c")
     )

@@ -5,7 +5,8 @@ extends Button
 ## button of a screen is warm orange. Hovered by the mouse, it grows a little.
 ## The hand cursor clicks it like any button.
 ##
-## Drawn in code until the painted sprites arrive.
+## The painted boards (board_button_cream, board_button_orange; see [Sprites])
+## stretch as nine-patches; without them, the board is drawn in code.
 
 const WOOD := Color("8a5a2b")
 const WOOD_LIGHT := Color("b07a45")
@@ -29,10 +30,17 @@ static func create(label: String, action: Callable, is_primary := false) -> Boar
         button.add_theme_color_override(state, ink)
     button.add_theme_color_override("font_disabled_color", Color(Ui.INK, 0.35))
     var face := ORANGE if is_primary else CREAM
-    button.add_theme_stylebox_override("normal", _board(face))
-    button.add_theme_stylebox_override("hover", _board(face.lightened(0.12)))
-    button.add_theme_stylebox_override("pressed", _board(face.darkened(0.12)))
-    button.add_theme_stylebox_override("disabled", _board(face.lerp(Color("d8d0c0"), 0.6)))
+    var painted := "board_button_orange" if is_primary else "board_button_cream"
+    if Sprites.sprite(painted) != null:
+        button.add_theme_stylebox_override("normal", _painted(painted, Color.WHITE))
+        button.add_theme_stylebox_override("hover", _painted(painted, Color(1.12, 1.12, 1.12)))
+        button.add_theme_stylebox_override("pressed", _painted(painted, Color(0.85, 0.85, 0.85)))
+        button.add_theme_stylebox_override("disabled", _painted(painted, Color(1, 1, 1, 0.55)))
+    else:
+        button.add_theme_stylebox_override("normal", _board(face))
+        button.add_theme_stylebox_override("hover", _board(face.lightened(0.12)))
+        button.add_theme_stylebox_override("pressed", _board(face.darkened(0.12)))
+        button.add_theme_stylebox_override("disabled", _board(face.lerp(Color("d8d0c0"), 0.6)))
     button.add_theme_stylebox_override("focus", _focus())
     button.pressed.connect(action)
     button.pressed.connect(Ui._click.bind(button))
@@ -58,6 +66,13 @@ static func _board(face: Color) -> StyleBoxFlat:
     return box
 
 
+## The painted board, tinted (lighter under the mouse, darker when pressed).
+static func _painted(id: String, tint: Color) -> StyleBoxTexture:
+    var box := Sprites.box(id, 28.0)
+    box.modulate_color = tint
+    return box
+
+
 static func _focus() -> StyleBoxFlat:
     var box := StyleBoxFlat.new()
     box.draw_center = false
@@ -78,6 +93,8 @@ func _grow(on: bool) -> void:
 
 
 func _draw() -> void:
+    if get_theme_stylebox("normal") is StyleBoxTexture:
+        return
     # NOTE (mristin):
     # The grain of the frame and a nail head in every corner.
     var frame := Rect2(Vector2.ZERO, size)

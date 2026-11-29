@@ -116,6 +116,7 @@ func _ready() -> void:
     pose.height_control = true
 
     RenderingServer.set_default_clear_color(Color("bfe3f2"))
+    _add_sky()
     view = SiteView.new()
     view.grid = grid
     view.high_contrast = bool(_settings.get_value("high_contrast"))
@@ -149,6 +150,24 @@ func _ready() -> void:
     _show_hook()
     _refresh_status()
     get_viewport().size_changed.connect(_fit_camera)
+
+
+## The painted sky behind everything, fixed on the screen (the hills and the
+## ground move with the site; see [SiteView]).
+func _add_sky() -> void:
+    var sky := Sprites.sprite("backdrop_sky")
+    if sky == null:
+        return
+    var layer := CanvasLayer.new()
+    layer.layer = -1
+    add_child(layer)
+    var picture := TextureRect.new()
+    picture.texture = sky
+    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+    picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    layer.add_child(picture)
 
 
 ## Fit the height of the site (with the crane's jib and a strip of ground) to

@@ -14,6 +14,14 @@ func _process(delta: float) -> void:
 func _draw() -> void:
     var centre := size / 2.0
     var length := minf(size.x, size.y) * 0.8
+    var painted := Sprites.sprite("icon_spanner")
+    if painted != null:
+        # NOTE (mristin):
+        # The painted spanner lies diagonally already; it only rocks.
+        draw_set_transform(centre, sin(_time * 3.0) * 0.35, Vector2.ONE)
+        draw_texture_rect(painted, Rect2(-Vector2.ONE * length / 2.0, Vector2.ONE * length), false)
+        draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+        return
     draw_set_transform(centre, -PI / 4.0 + sin(_time * 3.0) * 0.35, Vector2.ONE)
     var steel := Color("6b7480")
     var handle := length * 0.16
