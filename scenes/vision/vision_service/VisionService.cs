@@ -156,6 +156,15 @@ public partial class VisionService : Node
     /// <summary>Whether a screen shows the hand cursor and needs the hands.</summary>
     private volatile bool _handTracking;
 
+    /// <summary>Whether a screen dresses the player and needs the heads (for the helmet).</summary>
+    private volatile bool _headTracking;
+
+    /// <summary>
+    /// While only the heads are needed, the detector runs at most this often a second, so that
+    /// it leaves the processor to the pose.
+    /// </summary>
+    private const double HeadsOnlyRate = 12.0;
+
     private readonly FrameSlot _handSlot = new();
 
     /// <summary>The hands which YOLOX found last: the time, the size of the frame and the boxes.</summary>
@@ -165,6 +174,7 @@ public partial class VisionService : Node
         public int Width { get; init; }
         public int Height { get; init; }
         public IReadOnlyList<BoundingBox> Hands { get; init; } = Array.Empty<BoundingBox>();
+        public IReadOnlyList<BoundingBox> Heads { get; init; } = Array.Empty<BoundingBox>();
     }
 
     private HandSnapshot? _latestHands;
@@ -321,6 +331,39 @@ public partial class VisionService : Node
     /// so that it takes the processor only while a screen needs it.
     /// </summary>
     public void SetHandTracking(bool on) => _handTracking = on;
+
+    /// <summary>
+    /// Run the head detector (for the helmet over the player in the camera picture) or stop it;
+    /// it is the same detector as for the hands, at a lower rate while only the heads are needed.
+    /// </summary>
+    public void SetHeadTracking(bool on) => _headTracking = on;
+
+    /// <summary>
+    /// The boxes of the heads which the detector found lately, in the <em>not mirrored</em>
+    /// picture, normalized (x, y, width, height); empty if none were found in the last 0.3 s,
+    /// or the detector does not run.
+    /// </summary>
+    public Rect2[] GetHeads()
+    {
+        var snapshot = Volatile.Read(ref _latestHands);
+        if (snapshot == null || !(_headTracking || _handTracking) || Now - snapshot.Timestamp > 0.3)
+        {
+            return Array.Empty<Rect2>();
+        }
+
+        var heads = new Rect2[snapshot.Heads.Count];
+        for (int i = 0; i < heads.Length; i++)
+        {
+            var box = snapshot.Heads[i];
+            heads[i] = new Rect2(
+                box.X1 / snapshot.Width,
+                box.Y1 / snapshot.Height,
+                box.Width / snapshot.Width,
+                box.Height / snapshot.Height);
+        }
+
+        return heads;
+    }
 
     /// <summary>
     /// The centers of the hands which the detector found lately, in the
@@ -614,7 +657,7 @@ public partial class VisionService : Node
         }
 
         bool forPose = _poseSlot.Requested;
-        bool forHands = _handTracking && _handSlot.Requested;
+        bool forHands = (_handTracking || _headTracking) && _handSlot.Requested;
         bool twoPlanes = _feed.GetDatatype() == CameraFeed.FeedDataType.YcbcrSep;
         if (!forPose && !forHands && !twoPlanes)
         {
@@ -750,13 +793,22 @@ public partial class VisionService : Node
         {
             detector = new YoloxHeadDetector(model);
             var heads = new List<Detection>();
+            double lastRun = double.NegativeInfinity;
             while (_running)
             {
-                if (!_handTracking)
+                if (!_handTracking && !_headTracking)
                 {
                     Thread.Sleep(50);
                     continue;
                 }
+
+                if (!_handTracking && Now - lastRun < 1.0 / HeadsOnlyRate)
+                {
+                    Thread.Sleep(10);
+                    continue;
+                }
+
+                lastRun = Now;
 
                 var frame = NextFrame(_handSlot);
                 if (frame == null)
@@ -771,12 +823,19 @@ public partial class VisionService : Node
                     hands.Add(hand.Box);
                 }
 
+                var headBoxes = new List<BoundingBox>();
+                foreach (var head in heads)
+                {
+                    headBoxes.Add(head.Box);
+                }
+
                 Volatile.Write(ref _latestHands, new HandSnapshot
                 {
                     Timestamp = frame.Timestamp,
                     Width = frame.Width,
                     Height = frame.Height,
                     Hands = hands,
+                    Heads = headBoxes,
                 });
             }
         }

@@ -12,7 +12,13 @@ extends RefCounted
 ## the key points of its view in its pixels (assets/sprites/worker/anchors.json,
 ## written by dev/sprites/cut_worker.py); [method place] picks the view from
 ## the key points and maps the sprite's key points onto the player's with a
-## similarity (the ears or the eyes for the helmet, the shoulders for the vest).
+## similarity: the shoulders carry the vest. The helmet follows the player's
+## head as the head detector finds it (a box, steadier than the key points of
+## the face), smoothed; without a head, the ears or the eyes carry it.
+##
+## Upright (in the menus), the player wears the upright view, if it is painted;
+## else the helmet of the front view, and no vest (the push-up vest does not fit
+## an upright body).
 ##
 ## No nodes: [CameraView] draws what this computes.
 
@@ -60,6 +66,21 @@ const NOSE_BELOW := 0.15
 ## that the clothes do not flicker between two views.
 const VIEW_FRAMES := 6
 
+## Upright: the hips hang below the shoulders by this share of their width, or
+## the nose is above them by this share.
+const HIPS_BELOW := 0.5
+const NOSE_ABOVE := 0.4
+
+## The player's head is the detected head nearest their nose (or ears, eyes),
+## at most this many shoulder widths away.
+const HEAD_REACH := 1.2
+## A head which the detector lost is held this long, in seconds.
+const HEAD_HOLD := 0.5
+## The smoothing of the head's box (1€ filter, on pixels of the picture): calm
+## at rest, quick when the head moves.
+const HEAD_CUTOFF := 1.0
+const HEAD_BETA := 0.007
+
 ## The views: name -> {"points": {name -> Vector2}, "hidden": Array}.
 var views := {}
 ## The size of the (square) sprites, in pixels.
@@ -68,6 +89,12 @@ var size := 512.0
 var _view := ""
 var _candidate := ""
 var _candidate_frames := 0
+var _head_x := OneEuroFilter.new(HEAD_CUTOFF, HEAD_BETA)
+var _head_y := OneEuroFilter.new(HEAD_CUTOFF, HEAD_BETA)
+var _head_size := OneEuroFilter.new(HEAD_CUTOFF, HEAD_BETA)
+## The smoothed head: its middle and its size (the square root of its area).
+var _head := Vector3.ZERO
+var _head_at := -INF
 
 
 ## The outfit with the painted anchors, or null without them.
@@ -89,16 +116,33 @@ static func from_anchors(data: Dictionary) -> WorkerOutfit:
         for name in data["views"][view]["points"]:
             var xy: Array = data["views"][view]["points"][name]
             points[name] = Vector2(float(xy[0]), float(xy[1]))
-        outfit.views[view] = {"points": points, "hidden": data["views"][view]["hidden"]}
+        var head: Array = data["views"][view].get("head", [])
+        outfit.views[view] = {
+            "points": points,
+            "hidden": data["views"][view]["hidden"],
+            "head":
+            (
+                Rect2(
+                    float(head[0]),
+                    float(head[1]),
+                    float(head[2]) - float(head[0]),
+                    float(head[3]) - float(head[1])
+                )
+                if head.size() == 4
+                else Rect2()
+            ),
+        }
     return outfit
 
 
 ## Where to draw the clothes over the player, from the key points in the
-## picture as it is drawn (mirrored or not) and their confidences:
-## {} if the shoulders are not seen; else {"view", "flip" (draw the sprites
-## mirrored), "helmet" and "vest" (Transform2D from the sprite's pixels to the
-## picture, or null when not seen)}.
-func place(points: Array, scores: Array) -> Dictionary:
+## picture as it is drawn (mirrored or not), their confidences, the boxes of
+## the heads which the detector found (in the same picture) and the time (in
+## seconds, for the smoothing): {} if the shoulders are not seen; else {"view",
+## "flip" (draw the sprites mirrored), "helmet_view", "vest_view" (the views
+## whose sprites to draw, "" for none), "helmet" and "vest" (Transform2D from
+## the sprite's pixels to the picture, or null when not seen)}.
+func place(points: Array, scores: Array, heads: Array = [], now := 0.0) -> Dictionary:
     var seen := {}
     for index in NAMES:
         if index < points.size() and index < scores.size() and float(scores[index]) >= SURE:
@@ -106,9 +150,35 @@ func place(points: Array, scores: Array) -> Dictionary:
     if not (seen.has("left_shoulder") and seen.has("right_shoulder")):
         return {}
     var view := _settle(_pick_view(seen))
+    var helmet_view := view
+    var vest_view := view
     if not views.has(view):
-        return {}
+        if view != "upright" or not views.has("front_low"):
+            return {}
+        helmet_view = "front_low"
+        vest_view = ""
     var flip := _flipped(view, seen)
+    var fitted := _template(helmet_view, flip, seen)
+    var helmet: Variant = _fit_head(helmet_view, flip, seen, heads, now)
+    if helmet == null:
+        helmet = _fit(HELMET_PAIRS, fitted["points"], fitted["hidden"], seen)
+    var vest: Variant = null
+    if vest_view != "":
+        var body := _template(vest_view, flip, seen)
+        vest = _fit(VEST_PAIRS, body["points"], body["hidden"], seen)
+    return {
+        "view": view,
+        "flip": flip,
+        "helmet_view": helmet_view,
+        "vest_view": vest_view,
+        "helmet": helmet,
+        "vest": vest,
+    }
+
+
+## The key points of the view's sprites (mirrored if [param flip]), named after
+## the player's sides, and the hidden ones: {"points", "hidden"}.
+func _template(view: String, flip: bool, seen: Dictionary) -> Dictionary:
     var template: Dictionary = views[view]["points"]
     var hidden: Array = views[view]["hidden"]
     if flip:
@@ -129,12 +199,61 @@ func place(points: Array, scores: Array) -> Dictionary:
             swapped[_other_side(name)] = template[name]
         template = swapped
         hidden = hidden.map(_other_side)
-    return {
-        "view": view,
-        "flip": flip,
-        "helmet": _fit(HELMET_PAIRS, template, hidden, seen),
-        "vest": _fit(VEST_PAIRS, template, hidden, seen),
-    }
+    return {"points": template, "hidden": hidden}
+
+
+## The helmet on the player's head as the detector found it: the sprite's head
+## box onto the smoothed head (no turning: the box does not tell it); null
+## without a head (seen in the last [constant HEAD_HOLD] seconds).
+func _fit_head(view: String, flip: bool, seen: Dictionary, heads: Array, now: float) -> Variant:
+    var template: Rect2 = views[view]["head"]
+    if template.has_area() and not heads.is_empty():
+        var head := _player_head(seen, heads)
+        if head.has_area():
+            var middle := head.get_center()
+            _head = Vector3(
+                _head_x.filter(middle.x, now),
+                _head_y.filter(middle.y, now),
+                _head_size.filter(sqrt(head.get_area()), now)
+            )
+            _head_at = now
+    if not template.has_area() or now - _head_at > HEAD_HOLD:
+        return null
+    if flip:
+        template.position.x = size - template.end.x
+    var scale := _head.z / sqrt(template.get_area())
+    var origin := Vector2(_head.x, _head.y) - template.get_center() * scale
+    return Transform2D(0.0, Vector2(scale, scale), 0.0, origin)
+
+
+## The detected head of the player: the one nearest their nose (else ears,
+## eyes), within reach of the shoulders; an empty box if none.
+func _player_head(seen: Dictionary, heads: Array) -> Rect2:
+    var left: Vector2 = seen["left_shoulder"]
+    var right: Vector2 = seen["right_shoulder"]
+    var width := left.distance_to(right)
+    var reference := (left + right) / 2.0 - Vector2(0, width / 2.0)
+    for names in [["nose"], ["left_ear", "right_ear"], ["left_eye", "right_eye"]]:
+        var found: Array = []
+        for name in names:
+            if seen.has(name):
+                found.append(name)
+        if not found.is_empty():
+            reference = Vector2.ZERO
+            for name in found:
+                var point: Vector2 = seen[name]
+                reference += point
+            reference /= float(found.size())
+            break
+    var best := Rect2()
+    var best_distance := HEAD_REACH * width
+    for box in heads:
+        var head: Rect2 = box
+        var distance := head.get_center().distance_to(reference)
+        if distance <= best_distance:
+            best = head
+            best_distance = distance
+    return best
 
 
 ## The view which the key points look like.
@@ -144,6 +263,12 @@ func _pick_view(seen: Dictionary) -> String:
     var width := left.distance_to(right)
     var middle := (left + right) / 2.0
     var one_ear := seen.has("left_ear") != seen.has("right_ear")
+    var hips_below := false
+    for hip in ["left_hip", "right_hip"]:
+        if seen.has(hip) and seen[hip].y - middle.y > HIPS_BELOW * width:
+            hips_below = true
+    if hips_below or (seen.has("nose") and middle.y - seen["nose"].y > NOSE_ABOVE * width):
+        return "upright"
     if seen.has("left_ear") and seen.has("right_ear"):
         var ears: float = seen["left_ear"].distance_to(seen["right_ear"])
         if width < NARROW_SHOULDERS * ears:

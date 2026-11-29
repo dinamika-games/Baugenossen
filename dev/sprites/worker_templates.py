@@ -394,4 +394,94 @@ def view_bottom():
     )
 
 
+def view_upright():
+    k = {
+        "nose": (512, 290),
+        "left_eye": (472, 252),
+        "right_eye": (552, 252),
+        "left_ear": (420, 262),
+        "right_ear": (604, 262),
+        "left_shoulder": (330, 450),
+        "right_shoulder": (694, 450),
+        "left_elbow": (300, 650),
+        "right_elbow": (724, 650),
+        "left_wrist": (296, 830),
+        "right_wrist": (728, 830),
+        "left_hip": (420, 840),
+        "right_hip": (604, 840),
+    }
+
+    def body():
+        return [
+            limb([(452, 840), (444, 1040)], 110, LEG),
+            limb([(572, 840), (580, 1040)], 110, LEG),
+            poly([(300, 470), (370, 410), (654, 410), (724, 470), (650, 870), (374, 870)], TORSO),
+            limb([k["left_shoulder"], k["left_elbow"], k["left_wrist"]], 84, ARM),
+            limb([k["right_shoulder"], k["right_elbow"], k["right_wrist"]], 84, ARM),
+            el(330, 455, 62, 50, TORSO),
+            el(694, 455, 62, 50, TORSO),
+            el(296, 850, 36, 44, HAND),
+            el(728, 850, 36, 44, HAND),
+            limb([(512, 360), (512, 420)], 90, HEAD),
+            el(420, 265, 22, 42, EAR),
+            el(604, 265, 22, 42, EAR),
+            el(512, 252, 96, 118, HEAD),
+            el(472, 252, 24, 13, EYE),
+            el(552, 252, 24, 13, EYE),
+            limb([(512, 268), (512, 300)], 5, FEATURE),
+            path("M480,326 Q512,344 544,326", "none", FEATURE, 5),
+        ]
+
+    def helmet():
+        return [
+            path("M408,222 C408,90 616,90 616,222 Z", HELMET, "#3b2a1c", 5),
+            limb([(512, 112), (512, 220)], 26, HELMET_DARK),
+            el(512, 226, 132, 22, HELMET),
+        ]
+
+    def vest():
+        return [
+            poly(
+                [
+                    (300, 472),
+                    (372, 412),
+                    (452, 412),
+                    (512, 520),
+                    (572, 412),
+                    (652, 412),
+                    (724, 472),
+                    (660, 880),
+                    (364, 880),
+                ],
+                VEST,
+            ),
+            poly([(326, 640), (698, 640), (690, 684), (334, 684)], STRIPE),
+            poly([(342, 760), (682, 760), (676, 804), (348, 804)], STRIPE),
+        ]
+
+    return (
+        "upright",
+        "The player stands (or kneels) upright, facing the camera, about 2 m away, in the menus: the head, the shoulders, the arms hanging down and the torso to the hips are seen, the face looking at the camera. The game mirrors the picture, as a mirror.",
+        k,
+        body,
+        helmet,
+        vest,
+    )
+
+
+# The box around the head of each view, with the ears (left, top, right, bottom), in the pixels
+# of the template: the helmet follows the head which the head detector finds (YOLOX), which is
+# calmer than the key points of the face.
+HEADS = {
+    "front_low": (378, 342, 646, 598),
+    "front_high": (388, 492, 636, 728),
+    "three_quarter": (198, 368, 402, 612),
+    "bottom": (374, 558, 650, 822),
+    "upright": (398, 134, 626, 370),
+}
+
+# The push-up views, in the order of the panels of a 2x2 painting (see cut_worker.py).
 VIEWS = [view_front_low(), view_front_high(), view_three_quarter(), view_bottom()]
+# The player upright (in the menus), painted on its own.
+UPRIGHT_VIEWS = [view_upright()]
+ALL_VIEWS = VIEWS + UPRIGHT_VIEWS

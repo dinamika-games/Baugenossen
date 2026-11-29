@@ -3,7 +3,10 @@ extends "res://tests/godot/godot_test.gd"
 ## (DESIGN.md, 7; [WorkerOutfit]): every view of the painted outfit is
 ## recognized from its own key points, its sprites land on the player's key
 ## points, the other side is drawn mirrored, a short glimpse of another view
-## does not switch, and without the shoulders nothing is drawn.
+## does not switch, and without the shoulders nothing is drawn. The helmet sits
+## on the player's head as the head detector finds it (not another person's),
+## calmly, held for a moment when the detector misses it; upright, the player
+## wears the upright view, or the front helmet and no vest until it is painted.
 
 const INDEX := {
     "nose": 0,
@@ -39,6 +42,9 @@ func _run() -> void:
     _test_mirrored()
     _test_settles()
     _test_without_shoulders()
+    _test_helmet_on_detected_head()
+    _test_head_is_smoothed_and_held()
+    _test_upright()
 
 
 ## The key points of a view in a picture: its template's points, moved and
@@ -119,3 +125,100 @@ func _test_without_shoulders() -> void:
     var scores: Array = body[1]
     scores[5] = 0.1
     check(outfit.place(body[0], scores).is_empty(), "without the shoulders, no clothes")
+
+
+## The head box of the view in the picture of [method _body].
+func _head_in_picture(outfit: WorkerOutfit, view: String) -> Rect2:
+    var head: Rect2 = outfit.views[view]["head"]
+    return Rect2(Vector2(100, 40) + head.position * 0.75, head.size * 0.75)
+
+
+func _test_helmet_on_detected_head() -> void:
+    var outfit := WorkerOutfit.load_default()
+    for view in ["front_low", "front_high", "three_quarter", "bottom"]:
+        check(outfit.views[view]["head"].has_area(), "the head of %s is known" % view)
+    var body := _body(outfit, "front_low")
+    var head := _head_in_picture(outfit, "front_low")
+    # NOTE (mristin):
+    # Someone else stands far to the side, and the player's head is found a
+    # little lower than the template's.
+    var player := Rect2(head.position + Vector2(0, 12), head.size)
+    var other := Rect2(Vector2(900, 40), head.size)
+    var placed := outfit.place(body[0], body[1], [other, player], 1.0)
+    var helmet: Variant = placed.get("helmet")
+    check(helmet != null, "the helmet is placed on a detected head")
+    if helmet == null:
+        return
+    var template: Rect2 = outfit.views["front_low"]["head"]
+    check(
+        (helmet * template.get_center()).distance_to(player.get_center()) < 0.5,
+        "on the player's head, not the other one (%s)" % (helmet * template.get_center())
+    )
+    check(absf(helmet.get_scale().x - 0.75) < 0.01, "as large as the head")
+    check(absf(helmet.get_rotation()) < 1e-4, "upright, without the wobble of the face")
+
+
+func _test_head_is_smoothed_and_held() -> void:
+    var outfit := WorkerOutfit.load_default()
+    var body := _body(outfit, "front_low")
+    var head := _head_in_picture(outfit, "front_low")
+    var template: Rect2 = outfit.views["front_low"]["head"]
+    var lowest := INF
+    var highest := -INF
+    var time := 0.0
+    for frame in range(90):
+        time = frame / 30.0
+        # NOTE (mristin):
+        # The detector's box jitters by 6 pixels up and down from frame to
+        # frame while the player holds still.
+        var shaken := Rect2(head.position + Vector2(0, 6 if frame % 2 == 0 else -6), head.size)
+        var placed := outfit.place(body[0], body[1], [shaken], time)
+        if frame >= 60:
+            var y: float = (placed["helmet"] * template.get_center()).y
+            lowest = minf(lowest, y)
+            highest = maxf(highest, y)
+    check(highest - lowest < 3.0, "the jitter is smoothed (%.1f of 12 pixels)" % (highest - lowest))
+    var held := outfit.place(body[0], body[1], [], time + 0.3)
+    check(
+        (held["helmet"] * template.get_center()).distance_to(head.get_center()) < 4.0,
+        "a head missed for a moment is held"
+    )
+    var lost := outfit.place(body[0], body[1], [], time + 1.0)
+    var ears: Vector2 = outfit.views["front_low"]["points"]["left_ear"]
+    check(
+        (lost["helmet"] * ears).distance_to(Vector2(100, 40) + ears * 0.75) < 1.0,
+        "a head lost for long falls back to the ears"
+    )
+
+
+func _test_upright() -> void:
+    var outfit := WorkerOutfit.load_default()
+    var points: Array = []
+    var scores: Array = []
+    for i in range(17):
+        points.append(Vector2.ZERO)
+        scores.append(0.0)
+    # NOTE (mristin):
+    # Standing: the head above the shoulders, the hips below them.
+    var standing := {
+        0: Vector2(256, 145),
+        3: Vector2(210, 131),
+        4: Vector2(302, 131),
+        5: Vector2(165, 225),
+        6: Vector2(347, 225),
+        11: Vector2(210, 420),
+        12: Vector2(302, 420),
+    }
+    for index in standing:
+        points[index] = standing[index]
+        scores[index] = 0.9
+    var placed := outfit.place(points, scores, [Rect2(199, 67, 114, 118)], 0.0)
+    check_equal(placed.get("view", ""), "upright", "a standing player is upright")
+    if outfit.views.has("upright"):
+        check_equal(placed["vest_view"], "upright", "and wears the upright vest")
+        check(placed["vest"] != null, "which is placed")
+    else:
+        check_equal(placed["helmet_view"], "front_low", "and wears the front helmet")
+        check_equal(placed["vest_view"], "", "but no push-up vest")
+        check(placed["vest"] == null, "so none is placed")
+    check(placed["helmet"] != null, "the helmet sits on the head")

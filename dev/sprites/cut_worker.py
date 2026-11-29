@@ -38,13 +38,14 @@ from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from worker_templates import HIDDEN, NAMES, SIZE, VIEWS  # noqa: E402
+from worker_templates import ALL_VIEWS, HEADS, HIDDEN, NAMES, SIZE, VIEWS  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 OUT = REPO / "assets" / "sprites" / "worker"
 SCALE = 0.5
 
-# The paintings, in ~/Downloads by default.
+# The paintings, in ~/Downloads by default: a grid of 2x2 panels of the push-up views (in the
+# order of VIEWS), or one view (the upright one, see UPRIGHT_PAINTINGS).
 PAINTINGS = [
     "Construction Mannequin Push-Up Poses-1.png",
     "Construction Worker Pose Study Grid-2.png",
@@ -52,11 +53,15 @@ PAINTINGS = [
     "Hard Hat Push-Up Grid-4.png",
 ]
 
-# Which painting gives each view (an index into PAINTINGS), chosen with --preview.
+# The paintings of one view each: view -> the file. Add the painting of the upright view here
+# (see the prompt in 12_webcam_upright).
+UPRIGHT_PAINTINGS: Dict[str, str] = {"upright": "Construction Worker Safety Illustration.png"}
+
+# Which painting of PAINTINGS gives each push-up view (an index), chosen with --preview.
 CHOSEN = {"front_low": 2, "front_high": 1, "three_quarter": 2, "bottom": 2}
 
 VIEW_NAMES = [view[0] for view in VIEWS]
-KEYPOINTS = {view[0]: view[2] for view in VIEWS}
+KEYPOINTS = {view[0]: view[2] for view in ALL_VIEWS}
 
 
 def magenta_mask(rgb: np.ndarray) -> np.ndarray:
@@ -211,6 +216,25 @@ def split(rgb: np.ndarray, alpha: np.ndarray) -> Dict[str, np.ndarray]:
     return result
 
 
+# Holes enclosed by a piece up to this many pixels (of the template) are filled: shading of the
+# reflective bands which looked like the grey of the template.
+SMALL_HOLE = 1200
+
+
+def fill_small_holes(mask: np.ndarray) -> np.ndarray:
+    """The mask with its small enclosed holes filled."""
+    holes = (mask == 0).astype(np.uint8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(holes, 4)
+    filled = mask.copy()
+    h, w = mask.shape
+    for k in range(1, count):
+        left, top, width, height, area = stats[k]
+        touches = left == 0 or top == 0 or left + width == w or top + height == h
+        if not touches and area <= SMALL_HOLE:
+            filled[labels == k] = 1
+    return filled
+
+
 def cut_panel(panel: np.ndarray, view: str) -> Tuple[Dict[str, np.ndarray], int]:
     """The helmet and the vest (RGBA in the template canvas), and the dots which agreed."""
     matrix, agreed = align(panel, view)
@@ -230,6 +254,7 @@ def cut_panel(panel: np.ndarray, view: str) -> Tuple[Dict[str, np.ndarray], int]
     alpha = key_out(clean)
     pieces = {}
     for name, mask in split(clean, alpha).items():
+        mask = fill_small_holes(mask)
         soft = cv2.GaussianBlur(mask.astype(np.float32) * 255.0, (0, 0), 0.9)
         rgba = np.dstack([clean, np.clip(soft, 0, 255).astype(np.uint8)])
         pieces[name] = rgba
@@ -255,11 +280,20 @@ def over_checker(rgba: np.ndarray) -> np.ndarray:
 
 
 def cut_painting(path: pathlib.Path) -> Dict[str, Tuple[Dict[str, np.ndarray], int]]:
+    """Cut the four push-up views out of a 2x2 painting."""
     rgb = np.array(Image.open(path).convert("RGB"))
     result = {}
     for view, (x, y, w, h) in zip(VIEW_NAMES, panels(rgb)):
         result[view] = cut_panel(np.ascontiguousarray(rgb[y : y + h, x : x + w]), view)
     return result
+
+
+def cut_single(path: pathlib.Path, view: str) -> Tuple[Dict[str, np.ndarray], int]:
+    """Cut one view out of a painting of it alone (its magenta panel)."""
+    rgb = np.array(Image.open(path).convert("RGB"))
+    ys, xs = np.nonzero(magenta_mask(rgb))
+    panel = rgb[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+    return cut_panel(np.ascontiguousarray(panel), view)
 
 
 def preview(folder: pathlib.Path, path: pathlib.Path) -> None:
@@ -298,24 +332,31 @@ def main() -> int:
             "Written by dev/sprites/cut_worker.py. The key points (COCO names of RTMPose) of each "
             "view in the pixels of its helmet_<view>.png and vest_<view>.png, in the mirrored "
             "picture as the player sees themselves (the player's left on the left); hidden: not "
-            "seen by the camera in that view (estimated)."
+            "seen by the camera in that view (estimated); head: the box around the head with the "
+            "ears (left, top, right, bottom), which the helmet fits to the detected head."
         ),
         "size": round(SIZE * SCALE),
         "views": {},
     }
-    for view in VIEW_NAMES:
-        index = CHOSEN[view]
-        if index not in cache:
-            cache[index] = cut_painting(folder / PAINTINGS[index])
-        pieces, agreed = cache[index][view]
+    for view in VIEW_NAMES + sorted(UPRIGHT_PAINTINGS):
+        if view in UPRIGHT_PAINTINGS:
+            source = UPRIGHT_PAINTINGS[view]
+            pieces, agreed = cut_single(folder / source, view)
+        else:
+            index = CHOSEN[view]
+            source = PAINTINGS[index]
+            if index not in cache:
+                cache[index] = cut_painting(folder / source)
+            pieces, agreed = cache[index][view]
         for name, rgba in pieces.items():
             Image.fromarray(halve(rgba)).save(OUT / f"{name}_{view}.png", optimize=True)
         points = {n: [round(c * SCALE, 1) for c in KEYPOINTS[view][n]] for n in NAMES}
         anchors["views"][view] = {
             "points": points,
             "hidden": sorted(HIDDEN.get(view, set())),
+            "head": [round(c * SCALE, 1) for c in HEADS[view]],
         }
-        print(f"{view}: {PAINTINGS[index]}, {agreed} dots agreed")
+        print(f"{view}: {source}, {agreed} dots agreed")
     (OUT / "anchors.json").write_text(json.dumps(anchors, indent=2) + "\n")
     return 0
 

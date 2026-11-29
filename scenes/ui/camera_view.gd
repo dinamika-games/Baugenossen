@@ -10,6 +10,10 @@ extends Control
 
 const BONES := [[5, 6], [5, 7], [7, 9], [6, 8], [8, 10], [5, 11], [6, 12], [11, 12], [0, 5], [0, 6]]
 
+## The camera views which dress the player now (their instance IDs): the head
+## detector runs while there is one.
+static var _dressing := {}
+
 ## How opaque the picture is.
 var picture_alpha := 1.0
 ## Whether the picture covers the whole control (cropped), or fits in it.
@@ -35,10 +39,25 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+    var service := _service()
     if frame != null:
-        var service := _service()
         frame.visible = service != null and service.IsRunning() and not suppressed
+    _want_heads(service, show_outfit and is_visible_in_tree() and not suppressed)
     queue_redraw()
+
+
+func _exit_tree() -> void:
+    _want_heads(_service(), false)
+
+
+## Run the head detector while any camera view dresses the player.
+func _want_heads(service: Node, on: bool) -> void:
+    if on:
+        _dressing[get_instance_id()] = true
+    else:
+        _dressing.erase(get_instance_id())
+    if service != null:
+        service.SetHeadTracking(not _dressing.is_empty())
 
 
 func _service() -> Node:
@@ -102,14 +121,25 @@ func _draw_outfit(service: Node, rect: Rect2, mirror: bool) -> void:
         if mirror:
             at.x = 1.0 - at.x
         points.append(rect.position + at * rect.size)
-    var placed := _outfit.place(points, service.GetKeypointScores())
+    # NOTE (mristin):
+    # The head detector runs while the player is dressed (see
+    # [method _process]); its boxes come normalized, in the picture as the
+    # camera took it.
+    var heads: Array = []
+    for box in service.GetHeads():
+        var head: Rect2 = box
+        if mirror:
+            head.position.x = 1.0 - head.end.x
+        heads.append(Rect2(rect.position + head.position * rect.size, head.size * rect.size))
+    var now := Time.get_ticks_msec() / 1000.0
+    var placed := _outfit.place(points, service.GetKeypointScores(), heads, now)
     if placed.is_empty():
         return
     var canvas := Rect2(Vector2.ZERO, Vector2.ONE * _outfit.size)
     var tint := Color(1, 1, 1, clampf(picture_alpha * 1.5, 0.0, 1.0))
     for piece in ["vest", "helmet"]:
         var transform: Variant = placed[piece]
-        var texture := Sprites.sprite("worker/%s_%s" % [piece, placed["view"]])
+        var texture := Sprites.sprite("worker/%s_%s" % [piece, placed[piece + "_view"]])
         if transform == null or texture == null:
             continue
         draw_set_transform_matrix(transform)
