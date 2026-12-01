@@ -59,6 +59,12 @@ python3 dev/pose/analyze_pose_log.py godot.log --csv pose.csv
 prints, for each screen, the sample rate, the stale frames, the joints with low confidence, the time frozen and lost, the gestures started, completed and cancelled (many cancelled ones hint at false triggers), any hook movement while a gesture pends (a bug), the range of each measure and the jumps of key points; the CSV has every sample for a plot.
 Log only with the player's consent; the log has no pictures, but it is a record of their movements.
 
+With their consent, keep a log of real players for the tests in `dev/test_data/<date>-<who>/`: `pose.log` (only the lines starting with `POSE `: `grep '^POSE ' godot.log`), a `README.md` (who played what, and what is in it) and an `expected.json` (`{"push_ups": <the least number of push-ups to the ground>}`). `tests/godot/test_pose_logs.gd` replays every one of them through the controls, and `dev/pose/replay_pose_log.gd` replays one to look at it:
+
+```
+$GODOT --headless --path . --script dev/pose/replay_pose_log.gd -- dev/test_data/<dir>/pose.log --every=5
+```
+
 The camera starts with the game (not in headless runs). The hook moves only with the body, without any calibration: the measures mean the same for every player. The keyboard and the mouse help with everything else, never with the hook. In the menus, the hand cursor (`scenes/hand_cursor/`, the autoload `HandCursor`, from Steppe Rescue) follows a raised hand, found by the hand detector (YOLOX) of the vision, sticks to the buttons and clicks them after two seconds; it works with every ordinary Godot button, and the screens use big ◀/▶ choosers (`Chooser`) instead of drop-down lists, which a hand can not open.
 
 ## Checks before a pull request
@@ -75,6 +81,7 @@ The Godot tests:
 * `test_missions.gd`: rooms and doors, roof gaps, stairs, green area, distinct-room matching, unknown objective types, and every initial mission with several valid layouts (`sample_builds.gd`) and the failures of DESIGN.md, 11, M2;
 * `test_progression.gd`: missions open in order, every mission solvable, completions once, the parts of the levels (take, give back, every level gives enough for its sample solutions), the gratitude, the gifts and the titles of the book;
 * `test_persistence.gd`: roundtrip, incomplete sites, backup after corruption, unknown versions, migration, invalid values, a completion counts once after a restart;
+* `test_pose_logs.gd`: the pose logs of real players in `dev/test_data/` (tracked, push-ups to the ground, the background moves nothing);
 * `test_input.gd`: synthetic pose sequences: neutral, the lean, dips, tracking loss, reacquisition, the catalogue, concurrent confirms, dwell;
 * `test_body_loop.gd`: plays the tutorial with a synthetic body (leaning, going down and up: grabbing in the yard, putting down, lifting up again, giving back, solving the puzzle), and checks that neither the keys nor the mouse move the hook; `test_hand_cursor.gd`: the dwell clicks, toggles, disabled and scrolled-away buttons, and scrolling;
 * `test_screens.gd`: starts every screen; `test_localization.gd`: the translation coverage.

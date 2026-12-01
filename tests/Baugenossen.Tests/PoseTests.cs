@@ -41,5 +41,31 @@ namespace Baugenossen.Tests
             var picked = PlayerSelection.Pick(new[] { far, near }, 0.3f, 640);
             Assert.Same(near, picked);
         }
+
+        [Fact]
+        public void A_clearly_larger_person_takes_over()
+        {
+            var background = MakePose(330f, 305f, 200f, 0.9f);
+            var player = MakePose(420f, 260f, 200f, 0.9f);
+            Assert.True(PlayerSelection.ShouldSwitch(background, player, 0.3f));
+        }
+
+        [Fact]
+        public void A_similar_person_does_not_take_over()
+        {
+            var player = MakePose(400f, 260f, 200f, 0.9f);
+            var other = MakePose(420f, 250f, 200f, 0.9f);
+            Assert.False(PlayerSelection.ShouldSwitch(player, other, 0.3f));
+            Assert.False(PlayerSelection.ShouldSwitch(other, player, 0.3f));
+        }
+
+        [Fact]
+        public void A_followed_pose_without_a_unit_gives_way()
+        {
+            var vague = MakePose(400f, 260f, 200f, 0.1f);
+            var player = MakePose(400f, 260f, 200f, 0.9f);
+            Assert.True(PlayerSelection.ShouldSwitch(vague, player, 0.3f));
+            Assert.False(PlayerSelection.ShouldSwitch(player, vague, 0.3f));
+        }
     }
 }

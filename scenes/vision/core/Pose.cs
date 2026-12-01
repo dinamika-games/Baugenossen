@@ -194,6 +194,33 @@ namespace Baugenossen.Vision
     public static class PlayerSelection
     {
         /// <summary>
+        /// How much larger (closer to the camera) another person must be than the
+        /// followed one to take over: the follower otherwise keeps whoever it
+        /// follows, and a pose log of a parent and a child showed it stuck for
+        /// minutes on a small figure in the background, with shoulders of 25
+        /// pixels, while the players (130 to 180 pixels) played in front.
+        /// </summary>
+        public const float SwitchFactor = 1.5f;
+
+        /// <summary>
+        /// Whether the candidate, picked by <see cref="Pick(IReadOnlyList{Pose}, float, int, int, int)"/>,
+        /// should take over from the followed pose: it is clearly larger, so
+        /// closer to the camera. Without a unit of the followed pose, any
+        /// candidate with a unit takes over.
+        /// </summary>
+        public static bool ShouldSwitch(Pose followed, Pose candidate, float threshold)
+        {
+            var candidateUnit = candidate.Unit(threshold);
+            if (candidateUnit == null)
+            {
+                return false;
+            }
+
+            var followedUnit = followed.Unit(threshold);
+            return followedUnit == null || candidateUnit.Value > SwitchFactor * followedUnit.Value;
+        }
+
+        /// <summary>
         /// Pick the person with a head and the largest unit (that is, the
         /// closest to the camera), preferring the one near the center; null if
         /// no person has a head.

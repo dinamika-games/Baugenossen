@@ -126,3 +126,46 @@ func _emit(record: Dictionary) -> void:
     if keep_lines:
         lines.append(line)
     print(line)
+
+
+## The records of a pose log (its lines starting with [constant PREFIX],
+## anywhere in a line of Godot's output), in order: the starts of the screens
+## and the samples.
+static func records(text: String) -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for line in text.split("\n"):
+        var at := line.find(PREFIX)
+        if at < 0:
+            continue
+        var record: Variant = Json.parse(line.substr(at + PREFIX.length()))
+        if record is Dictionary:
+            result.append(record)
+    return result
+
+
+## Rebuild the frame of a logged sample (see [PoseProvider]); the key points
+## which are not logged get no confidence. {} for a sample without key points.
+static func frame_of(record: Dictionary) -> Dictionary:
+    if not record.has("kp") or not record.has("size"):
+        return {}
+    var indices := {}
+    for index in KEYPOINTS:
+        indices[KEYPOINTS[index]] = index
+    var points: Array = []
+    points.resize(PoseProvider.KEYPOINT_COUNT)
+    points.fill(Vector2.ZERO)
+    var scores: Array = []
+    scores.resize(PoseProvider.KEYPOINT_COUNT)
+    scores.fill(0.0)
+    for name in record["kp"]:
+        var value: Array = record["kp"][name]
+        points[indices[name]] = Vector2(float(value[0]), float(value[1]))
+        scores[indices[name]] = float(value[2])
+    return {
+        "timestamp": float(record["t"]),
+        "width": int(record["size"][0]),
+        "height": int(record["size"][1]),
+        "keypoints": points,
+        "scores": scores,
+        "mirrored": bool(record.get("mirrored", true)),
+    }

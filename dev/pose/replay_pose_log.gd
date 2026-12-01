@@ -5,19 +5,6 @@ extends SceneTree
 ##
 ## $GODOT --headless --path . --script dev/pose/replay_pose_log.gd -- <log> [--every=5]
 
-const NAMES := {
-    "nose": 0,
-    "l_shoulder": 5,
-    "r_shoulder": 6,
-    "l_elbow": 7,
-    "r_elbow": 8,
-    "l_wrist": 9,
-    "r_wrist": 10,
-    "l_hip": 11,
-    "r_hip": 12
-}
-
-
 func _initialize() -> void:
     var args := OS.get_cmdline_user_args()
     if args.is_empty():
@@ -36,15 +23,11 @@ func _initialize() -> void:
     var printed := 0
     var hook := Vector2.ZERO
     var last_t := -1.0
-    for line in FileAccess.get_file_as_string(args[0]).split("\n"):
-        var at := line.find(PoseLog.PREFIX)
-        if at < 0:
-            continue
-        var record: Variant = Json.parse(line.substr(at + PoseLog.PREFIX.length()))
-        if not record is Dictionary or record.get("kind") != "sample" or not record.has("kp"):
+    for record in PoseLog.records(FileAccess.get_file_as_string(args[0])):
+        if record.get("kind") != "sample" or not record.has("kp"):
             continue
         line_number += 1
-        var frame := _frame(record)
+        var frame := PoseLog.frame_of(record)
         var now := float(record["t"])
         var events: Array = []
         var output := controller.update(frame, now, InputDispatcher.BUILD)
@@ -77,25 +60,3 @@ func _initialize() -> void:
     print("%d frames replayed." % line_number)
     quit(0)
 
-
-## Rebuild the frame of a logged sample (the key points which are not logged
-## get no confidence).
-func _frame(record: Dictionary) -> Dictionary:
-    var points: Array = []
-    points.resize(PoseProvider.KEYPOINT_COUNT)
-    points.fill(Vector2.ZERO)
-    var scores: Array = []
-    scores.resize(PoseProvider.KEYPOINT_COUNT)
-    scores.fill(0.0)
-    for name in record["kp"]:
-        var value: Array = record["kp"][name]
-        points[NAMES[name]] = Vector2(float(value[0]), float(value[1]))
-        scores[NAMES[name]] = float(value[2])
-    return {
-        "timestamp": float(record["t"]),
-        "width": int(record["size"][0]),
-        "height": int(record["size"][1]),
-        "keypoints": points,
-        "scores": scores,
-        "mirrored": bool(record.get("mirrored", true)),
-    }

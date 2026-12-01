@@ -24,8 +24,10 @@ extends RefCounted
 ##   While a lift is recognized, the hook stands still.
 ## * In the catalogue, the raised hand points (see [member cursor]); the
 ##   return of the hand completes the dwell selection.
-## * If a required joint is less confident than [member min_confidence] or the
-##   frame is older than [member stale_seconds], everything freezes at once;
+## * If a required joint is less confident than [member min_confidence], the
+##   body is too small to be the player (a figure in the background, see
+##   [constant MIN_SHOULDER_SHARE]), or the frame is older than
+##   [member stale_seconds], everything freezes at once;
 ##   after [member lost_seconds] the tracking counts as lost. After that, and
 ##   after a catalogue selection, the hook moves only once the player held the
 ##   neutral posture for [member neutral_seconds]; a pending gesture is dropped,
@@ -49,6 +51,11 @@ const BEND_RANGE := 30.0
 ## How high the elbows rest relative to their shoulders, in shoulder widths
 ## (below them), for the lifted hands.
 const RESTING_LIFT := -0.75
+## The least width of the shoulders, as a share of the width of the picture,
+## for a body to count as the player: in the pose log of a parent and a child,
+## the players' shoulders were 130 to 180 of 640 pixels wide, while a figure
+## in the background (25 to 30 pixels) moved the hook and placed parts.
+const MIN_SHOULDER_SHARE := 0.08
 ## The dips, as shares of [constant BEND_RANGE] beyond the baseline and the
 ## slack: a short dip, a full dip, and back up.
 const DIP_SHORT := 0.45
@@ -165,6 +172,8 @@ func update(frame: Dictionary, now: float, input_state: String) -> Dictionary:
     var measures := {}
     if fresh and PoseMeasure.confident(frame, min_confidence):
         measures = PoseMeasure.measure(frame)
+        if not measures.is_empty() and not _large_enough(measures):
+            measures = {}
     last_measures = measures
     if measures.is_empty():
         _lose(now, events)
@@ -384,6 +393,13 @@ func _event_for(input_state: String) -> String:
             return "gesture_cancelled"
         _:
             return "open_catalogue"
+
+
+## Whether the body is large enough to be the player (see
+## [constant MIN_SHOULDER_SHARE]).
+static func _large_enough(measures: Dictionary) -> bool:
+    var size: Vector2 = measures["size"]
+    return float(measures["unit"]) >= MIN_SHOULDER_SHARE * size.x
 
 
 ## The guides of the camera picture, as the player sees them (mirrored like

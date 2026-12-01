@@ -48,9 +48,12 @@ namespace Baugenossen.Vision
     /// <remarks>
     /// <para>
     /// RTMPose-t follows a player on every frame, in the box of their previous
-    /// pose. RTMO, which is slower, runs only while some player is not followed:
-    /// at the start, and when a player was lost or left their half of the
-    /// picture.
+    /// pose. RTMO, which is slower, runs while some player is not followed (at
+    /// the start, and when a player was lost or left their half of the
+    /// picture), and once every <see cref="RecheckSeconds"/> anyway, so that a
+    /// clearly larger person (see <see cref="PlayerSelection.ShouldSwitch"/>)
+    /// takes over from a small figure in the background, which RTMPose-t would
+    /// otherwise follow for ever.
     /// </para>
     /// <para>The instance is not thread-safe; use it from a single thread only.</para>
     /// </remarks>
@@ -58,6 +61,11 @@ namespace Baugenossen.Vision
     {
         /// <summary>RTMO picks the players by the key points of at least this score.</summary>
         public float KeypointThreshold = 0.5f;
+
+        /// <summary>How often RTMO looks for a closer person while all players are followed, in seconds.</summary>
+        public double RecheckSeconds = 1.0;
+
+        private double _lastSearch = double.NegativeInfinity;
 
         private readonly RtmoPoseEstimator _finder;
         private readonly RtmPoseTracker[] _trackers;
@@ -111,18 +119,26 @@ namespace Baugenossen.Vision
                 _trackers[i].Lose();
             }
 
-            if (anyLost)
+            bool recheck = frame.Timestamp - _lastSearch >= RecheckSeconds;
+            if (anyLost || recheck)
             {
+                _lastSearch = frame.Timestamp;
                 _finder.Estimate(frame, _found);
                 for (int i = 0; i < count; i++)
                 {
-                    if (players[i] != null)
+                    var pose = PlayerSelection.Pick(_found, KeypointThreshold, frame.Width, i, count);
+                    if (pose == null)
                     {
                         continue;
                     }
 
-                    var pose = PlayerSelection.Pick(_found, KeypointThreshold, frame.Width, i, count);
-                    if (pose != null && _trackers[i].Seed(pose))
+                    var followed = players[i];
+                    if (followed != null && !PlayerSelection.ShouldSwitch(followed, pose, KeypointThreshold))
+                    {
+                        continue;
+                    }
+
+                    if (_trackers[i].Seed(pose))
                     {
                         players[i] = pose;
                         sources[i] = PoseSource.Rtmo;

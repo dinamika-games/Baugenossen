@@ -1,0 +1,116 @@
+extends "res://tests/godot/godot_test.gd"
+## Replay the pose logs of real players (dev/test_data/*/pose.log, recorded
+## with `-- --log-pose`: key points only, never pictures) through the body
+## controls, and check what any algorithm must keep doing on them: the players
+## are tracked nearly all the time, their push-ups bring the hook to the ground
+## and back up, and a figure in the background (shoulders narrower than
+## [constant PoseController.MIN_SHOULDER_SHARE] of the picture) never moves the
+## hook nor places anything.
+
+const TEST_DATA := "res://dev/test_data"
+## The least share of the players' frames which must be tracked.
+const MIN_TRACKED := 0.9
+## The hook counts as on the ground below this height, and back up above the
+## other.
+const GROUND := 0.1
+const TOP := 0.9
+
+
+func _run() -> void:
+    var directories := DirAccess.get_directories_at(TEST_DATA)
+    check(directories.size() > 0, "there are pose logs to replay")
+    for directory in directories:
+        var path := "%s/%s/pose.log" % [TEST_DATA, directory]
+        if not FileAccess.file_exists(path):
+            continue
+        _replay(directory, PoseLog.records(FileAccess.get_file_as_string(path)))
+
+
+## The expectations of a recording (its expected.json): "push_ups", the least
+## number of push-ups to the ground over all of its screens.
+func _expected(directory: String) -> Dictionary:
+    var text := FileAccess.get_file_as_string("%s/%s/expected.json" % [TEST_DATA, directory])
+    var parsed: Variant = Json.parse(text)
+    return parsed if parsed is Dictionary else {}
+
+
+func _replay(directory: String, records: Array[Dictionary]) -> void:
+    var expected := _expected(directory)
+    check(expected.has("push_ups"), "%s says how many push-ups it holds" % directory)
+    var controller: PoseController = null
+    var players := 0
+    var tracked := 0
+    var background := 0
+    var background_moves := 0
+    var background_events: Array[String] = []
+    var push_ups := 0
+    var down := false
+    for record in records:
+        if record.get("kind") == "start":
+            controller = _controller()
+            down = false
+            continue
+        if record.get("kind") != "sample" or controller == null:
+            continue
+        var frame := PoseLog.frame_of(record)
+        if frame.is_empty():
+            continue
+        var output := controller.update(frame, float(record["t"]), InputDispatcher.BUILD)
+        var unit := _unit(frame)
+        if unit < PoseController.MIN_SHOULDER_SHARE * float(frame["width"]):
+            if unit > 0.0:
+                background += 1
+                if Vector2(output["velocity"]).length() > 0.0:
+                    background_moves += 1
+                background_events.append_array(output["events"])
+            continue
+        if not PoseMeasure.confident(frame, controller.min_confidence):
+            continue
+        players += 1
+        if controller.tracking == "ok":
+            tracked += 1
+        if not down and controller.height < GROUND:
+            down = true
+            push_ups += 1
+        elif down and controller.height > TOP:
+            down = false
+    print(
+        (
+            "%s: %d frames of the players, %d tracked, %d push-ups; %d frames in the background"
+            % [directory, players, tracked, push_ups, background]
+        )
+    )
+    check(players > 0, "%s has frames of the players" % directory)
+    check(
+        tracked >= MIN_TRACKED * players,
+        "%s: the players are tracked (%d of %d)" % [directory, tracked, players]
+    )
+    check(
+        push_ups >= int(expected.get("push_ups", 1)),
+        "%s: the push-ups bring the hook to the ground (%d)" % [directory, push_ups]
+    )
+    check_equal(background_moves, 0, "%s: the background never moves the hook" % directory)
+    check(
+        background_events.is_empty(), "%s: nor places anything: %s" % [directory, background_events]
+    )
+
+
+static func _controller() -> PoseController:
+    var controller := PoseController.new()
+    controller.height_control = true
+    controller.hand_gestures = false
+    controller.needs_neutral = false
+    return controller
+
+
+## The width of the shoulders in pixels, or 0 if they are not seen.
+static func _unit(frame: Dictionary) -> float:
+    var scores: Array = frame["scores"]
+    if (
+        float(scores[PoseProvider.LEFT_SHOULDER]) <= 0.0
+        or float(scores[PoseProvider.RIGHT_SHOULDER]) <= 0.0
+    ):
+        return 0.0
+    return PoseMeasure.point(frame, PoseProvider.LEFT_SHOULDER).distance_to(
+        PoseMeasure.point(frame, PoseProvider.RIGHT_SHOULDER)
+    )
