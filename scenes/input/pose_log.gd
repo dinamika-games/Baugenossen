@@ -128,6 +128,15 @@ func _emit(record: Dictionary) -> void:
     print(line)
 
 
+## The text of a pose log file, gzipped if its name ends in ".gz" (the logs of
+## dev/test_data are), or "" if it can not be read.
+static func read(path: String) -> String:
+    var bytes := FileAccess.get_file_as_bytes(path)
+    if path.ends_with(".gz") and not bytes.is_empty():
+        bytes = bytes.decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP)
+    return bytes.get_string_from_utf8()
+
+
 ## The records of a pose log (its lines starting with [constant PREFIX],
 ## anywhere in a line of Godot's output), in order: the starts of the screens
 ## and the samples.

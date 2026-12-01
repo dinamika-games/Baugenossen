@@ -21,6 +21,7 @@ key points between samples. With --csv, every sample becomes one row.
 import argparse
 import collections
 import csv
+import gzip
 import json
 import math
 import pathlib
@@ -37,7 +38,8 @@ JUMP = 0.15
 
 
 def records(path: pathlib.Path) -> Iterator[Dict[str, Any]]:
-    with path.open(encoding="utf-8", errors="replace") as stream:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8", errors="replace") as stream:
         for line in stream:
             index = line.find(PREFIX)
             if index < 0:

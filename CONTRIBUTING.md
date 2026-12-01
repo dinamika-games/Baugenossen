@@ -56,13 +56,13 @@ They go to the standard output and to Godot's log file (`~/.local/share/godot/ap
 python3 dev/pose/analyze_pose_log.py godot.log --csv pose.csv
 ```
 
-prints, for each screen, the sample rate, the stale frames, the joints with low confidence, the time frozen and lost, the gestures started, completed and cancelled (many cancelled ones hint at false triggers), any hook movement while a gesture pends (a bug), the range of each measure and the jumps of key points; the CSV has every sample for a plot.
+prints, for each screen, the sample rate, the stale frames, the joints with low confidence, the time frozen and lost, the gestures started, completed and cancelled (many cancelled ones hint at false triggers), any hook movement while a gesture pends (a bug), the range of each measure and the jumps of key points; the CSV has every sample for a plot. It reads gzipped logs (`.gz`), too.
 Log only with the player's consent; the log has no pictures, but it is a record of their movements.
 
-With their consent, keep a log of real players for the tests in `dev/test_data/<date>-<who>/`: `pose.log` (only the lines starting with `POSE `: `grep '^POSE ' godot.log`), a `README.md` (who played what, and what is in it) and an `expected.json` (`{"push_ups": <the least number of push-ups to the ground>}`). `tests/godot/test_pose_logs.gd` replays every one of them through the controls, and `dev/pose/replay_pose_log.gd` replays one to look at it:
+With their consent, keep a log of real players for the tests in `dev/test_data/<date>-<who>/`: `pose.log.gz` (only the lines starting with `POSE `, gzipped, in Git LFS: `grep '^POSE ' godot.log | gzip -9 > pose.log.gz`), a `README.md` (who played what, and what is in it) and an `expected.json` (`{"push_ups": <the least number of push-ups to the ground>}`). `tests/godot/test_pose_logs.gd` replays every one of them through the controls, and `dev/pose/replay_pose_log.gd` replays one to look at it:
 
 ```
-$GODOT --headless --path . --script dev/pose/replay_pose_log.gd -- dev/test_data/<dir>/pose.log --every=5
+$GODOT --headless --path . --script dev/pose/replay_pose_log.gd -- dev/test_data/<dir>/pose.log.gz --every=5
 ```
 
 The camera starts with the game (not in headless runs). The hook moves only with the body, without any calibration: the measures mean the same for every player. The keyboard and the mouse help with everything else, never with the hook. In the menus, the hand cursor (`scenes/hand_cursor/`, the autoload `HandCursor`, from Steppe Rescue) follows a raised hand, found by the hand detector (YOLOX) of the vision, sticks to the buttons and clicks them after two seconds; it works with every ordinary Godot button, and the screens use big ◀/▶ choosers (`Chooser`) instead of drop-down lists, which a hand can not open.

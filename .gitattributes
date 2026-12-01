@@ -7,3 +7,4 @@
 *.mid binary
 *.dll binary
 *.ttf filter=lfs diff=lfs merge=lfs -text
+*.log.gz filter=lfs diff=lfs merge=lfs -text

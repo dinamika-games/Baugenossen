@@ -3,7 +3,8 @@
 A pose log (`--log-pose`, see CONTRIBUTING.md, "The pose log") of a parent and
 their son playing at home on the evening of 2026-12-01: the tutorial
 (`place_to_sit`, 75 s, solved) and the first house (`first_home`, about 11
-minutes, not solved). Only the lines starting with `POSE `: the key points with
+minutes, not solved). `pose.log.gz` (gzipped, in Git LFS) holds only the
+lines starting with `POSE `: the key points with
 their confidence, the measures and what the controls made of them; no
 pictures.
 

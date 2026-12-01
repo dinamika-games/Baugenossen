@@ -1,5 +1,5 @@
 extends "res://tests/godot/godot_test.gd"
-## Replay the pose logs of real players (dev/test_data/*/pose.log, recorded
+## Replay the pose logs of real players (dev/test_data/*/pose.log.gz, recorded
 ## with `-- --log-pose`: key points only, never pictures) through the body
 ## controls, and check what any algorithm must keep doing on them: the players
 ## are tracked nearly all the time, their push-ups bring the hook to the ground
@@ -20,10 +20,10 @@ func _run() -> void:
     var directories := DirAccess.get_directories_at(TEST_DATA)
     check(directories.size() > 0, "there are pose logs to replay")
     for directory in directories:
-        var path := "%s/%s/pose.log" % [TEST_DATA, directory]
+        var path := "%s/%s/pose.log.gz" % [TEST_DATA, directory]
         if not FileAccess.file_exists(path):
             continue
-        _replay(directory, PoseLog.records(FileAccess.get_file_as_string(path)))
+        _replay(directory, PoseLog.records(PoseLog.read(path)))
 
 
 ## The expectations of a recording (its expected.json): "push_ups", the least

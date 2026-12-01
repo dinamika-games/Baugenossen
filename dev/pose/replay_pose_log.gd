@@ -23,7 +23,7 @@ func _initialize() -> void:
     var printed := 0
     var hook := Vector2.ZERO
     var last_t := -1.0
-    for record in PoseLog.records(FileAccess.get_file_as_string(args[0])):
+    for record in PoseLog.records(PoseLog.read(args[0])):
         if record.get("kind") != "sample" or not record.has("kp"):
             continue
         line_number += 1
