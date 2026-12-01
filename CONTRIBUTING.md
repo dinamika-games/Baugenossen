@@ -115,6 +115,18 @@ Both scripts check on the page that each source is still under its license. List
 
 * **A part**: add it to `data/parts.json` (the layer, the footprint, the tags, the support rule, the requirements for advanced parts), its name and description in English (run `dev/translations/extract.py` afterwards), and its sprite `assets/parts/<visual_id>.png` (see "Sprites"; `PartArt.draw_part` draws a placeholder for a part without one).
 * **A mission**: add it to `data/missions.json` with only implemented objective types (see `Objectives.TYPES`), its texts in English (run `dev/translations/extract.py` afterwards), and at least two sample solutions and the failures to `tests/godot/sample_builds.gd` and `test_missions.gd` before making it selectable (DESIGN.md, 5.4).
+## Exports
+
+`export_presets.cfg` exports the game for Linux, Windows and macOS into `build/` (ignored by Git), with the icon; it needs the export templates of Godot 4.6.2 .NET (Editor → Manage Export Templates):
+
+```
+$GODOT --headless --path . --export-release Linux build/linux/Baugenossen.x86_64
+$GODOT --headless --path . --export-release Windows build/windows/Baugenossen.exe
+$GODOT --headless --path . --export-release macOS build/macos/Baugenossen.zip
+```
+
+The data files (`data/*.json`) are not resources, so the presets include them explicitly. Godot writes the icon into the Windows executable itself (no rcedit needed). The macOS app is signed ad hoc, not notarized, and asks for the camera with `privacy/camera_usage_description`.
+
 ## Sprites
 
 The sprites are painted by ChatGPT (image generation) from our prompts, and cut into the game's sprites by scripts in `dev/sprites/` (numpy, OpenCV and Pillow from `dev/requirements.txt`; inkscape renders the SVG references of the prompts):
@@ -134,6 +146,7 @@ venv/bin/python -I dev/sprites/cut_ground.py [<folder of the paintings>] [--shee
 * The worker's helmet and vest over the camera picture are painted over grey templates of the player in four push-up views, with black dots on the key points (`dev/sprites/worker_templates.py`). `cut_worker.py` aligns each painted panel to its template by the dots, keys out the magenta, the grey and the dots, splits the helmet from the vest and writes `assets/sprites/worker/` with the key points of each view (`anchors.json`), which `WorkerOutfit` maps onto the player. `--preview` cuts all the paintings into a contact sheet, to choose the best panel per view in `CHOSEN`. The upright view is painted alone (`12_webcam_upright`); list its painting in `UPRIGHT_PAINTINGS`.
 * The ground is cut by `cut_ground.py` from paintings of one tile each (a side cut of the turf and the soil, 2:1), listed in `PLAIN` (`ground_tile`, `ground_tile_<n>`) and `FINDS` (`ground_find`, `ground_find_<n>`: a fossil or something lost in the soil). It lines up the turf of all tiles, fades their left and right edges into one shared strip of soil (so any tile fits next to any other) and their bottom into the plain soil below (`SOIL`, also in `site_view.gd`). The site shows a find in about every other tile, never two side by side.
 * The office's backdrop, cork board and note paper come from the prompts `16_office_backdrop` and `17_office_board_note` (the screen-sized pictures at scale 1.0). The pin of the note stays in the middle of its top edge, so the note stretches only a little.
+* The icon of the game (`icon.png` for the window and Linux, `icon.ico` for the Windows executable, `icon.icns` for the macOS app) is composed of the sprites: the crane lowers the last piece of roof onto a small house. After changing the sprites, compose it again with `venv/bin/python -I dev/sprites/make_icon.py`.
 * After new sprites, import them (`$GODOT --headless --path . --import`) and look at them with the screenshots. A missing sprite falls back to the placeholder drawing (`Sprites` returns null). Record the provenance in THIRD_PARTY_NOTICES.md.
 
 ## Handwriting

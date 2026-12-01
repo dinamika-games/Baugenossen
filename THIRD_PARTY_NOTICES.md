@@ -1,7 +1,7 @@
 # Third-party notices
 
 Baugenossen is licensed under the MIT License; see [LICENSE](LICENSE).
-This covers the code, the scenes, the content in `data/`, everything the game draws in code, and the sprites in `assets/parts/` and `assets/sprites/`: they were generated for this project with ChatGPT (OpenAI's image generation) from our prompts (`dev/sprites/`), and cut and edited by `dev/sprites/cut_sprites.py`, `dev/sprites/cut_worker.py` and `dev/sprites/cut_ground.py`; the sounds and the music are listed below.
+This covers the code, the scenes, the content in `data/`, everything the game draws in code, and the sprites in `assets/parts/` and `assets/sprites/`: they were generated for this project with ChatGPT (OpenAI's image generation) from our prompts (`dev/sprites/`), and cut and edited by `dev/sprites/cut_sprites.py`, `dev/sprites/cut_worker.py` and `dev/sprites/cut_ground.py` (the icon, `icon.png`, `icon.ico` and `icon.icns`, is composed of these sprites by `dev/sprites/make_icon.py`); the sounds and the music are listed below.
 
 The game includes, or is built with, the following third-party components.
 Each keeps its own license.
