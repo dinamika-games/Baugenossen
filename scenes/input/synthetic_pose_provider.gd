@@ -6,11 +6,11 @@ extends PoseProvider
 ##
 ## The body is described in the picture's units (0 to 1), not mirrored.
 
-## How many degrees the elbows bend per picture unit of going down (a negative
-## [member rise]); the arms are straight at the neutral height and above it.
-const DEGREES_PER_RISE := 450.0
-## The least angle at the elbows.
-const MIN_ANGLE := 40.0
+## The bend of the arms in the neutral posture, in degrees (see
+## [method PoseMeasure.bend]), and how much more per picture unit of going
+## down (a negative [member rise]).
+const NEUTRAL_BEND := 12.0
+const DEGREES_PER_RISE := 400.0
 ## The size of the picture in pixels.
 const SIZE := Vector2(640.0, 480.0)
 
@@ -18,11 +18,12 @@ var time := 0.0
 ## How far the shoulders are shifted to the right of the hands (picture units).
 var shift := 0.0
 ## How far the shoulders are raised above neutral (picture units, up is +);
-## going down (negative) bends the elbows.
+## going down splays the elbows out.
 var rise := 0.0
 ## How far the hands (and with them the elbows) moved sideways, normalized.
 var hands_shift := 0.0
-## How far each elbow is lifted above its resting place (picture units).
+## How far each elbow (and its wrist) is lifted above its resting place
+## (picture units).
 var lift_left := 0.0
 var lift_right := 0.0
 ## The confidence of every key point; set low to lose the tracking.
@@ -68,15 +69,15 @@ func latest_frame() -> Dictionary:
     points[RIGHT_SHOULDER] = Vector2(cx - 0.1, shoulder_y)
     # NOTE (mristin):
     # As in the pose logs: the elbows stay above the hands while the shoulders
-    # lean, sink less than the shoulders, and a lifted arm lifts its elbow.
-    points[LEFT_ELBOW] = Vector2(0.6 + hands_shift, (shoulder_y + 0.7) / 2.0 - lift_left)
-    points[RIGHT_ELBOW] = Vector2(0.4 + hands_shift, (shoulder_y + 0.7) / 2.0 - lift_right)
-    # NOTE (mristin):
-    # The forearm goes on from the elbow like the upper arm, as long, turned
-    # inwards by the bend of the elbow.
-    var bend := clampf(-minf(rise, 0.0) * DEGREES_PER_RISE, 0.0, 180.0 - MIN_ANGLE)
-    points[LEFT_WRIST] = _wrist(points[LEFT_SHOULDER], points[LEFT_ELBOW], bend)
-    points[RIGHT_WRIST] = _wrist(points[RIGHT_SHOULDER], points[RIGHT_ELBOW], -bend)
+    # lean, sink less than the shoulders, splay out when the body goes down,
+    # and a lifted arm lifts its elbow.
+    var elbow_y := (shoulder_y + 0.7) / 2.0
+    var bend := clampf(NEUTRAL_BEND - rise * DEGREES_PER_RISE, -45.0, 85.0)
+    var out := tan(deg_to_rad(bend)) * (elbow_y - shoulder_y) * SIZE.y / SIZE.x
+    points[LEFT_ELBOW] = Vector2(0.6 + hands_shift + out, elbow_y - lift_left)
+    points[RIGHT_ELBOW] = Vector2(0.4 + hands_shift - out, elbow_y - lift_right)
+    points[LEFT_WRIST] = Vector2(0.6, 0.7 - lift_left)
+    points[RIGHT_WRIST] = Vector2(0.4, 0.7 - lift_right)
     points[LEFT_HIP] = Vector2(cx + 0.08, shoulder_y + 0.05)
     points[RIGHT_HIP] = Vector2(cx - 0.08, shoulder_y + 0.05)
     return {
@@ -87,10 +88,3 @@ func latest_frame() -> Dictionary:
         "scores": scores,
         "mirrored": mirrored,
     }
-
-
-## The wrist of an arm whose elbow is bent by [param bend] degrees (turned in
-## pixels, since the picture is not square).
-static func _wrist(shoulder: Vector2, elbow: Vector2, bend: float) -> Vector2:
-    var upper := (elbow - shoulder) * SIZE
-    return elbow + upper.rotated(deg_to_rad(bend)) / SIZE

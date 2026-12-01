@@ -8,7 +8,7 @@ The game is made with [Godot] 4.6 (.NET), in GDScript and C#, like the other Din
 * **The missions** (`scenes/missions/`): `Objectives` (validation and the predicates), `SiteAnalysis` (support, rooms and reachability once per edit), `MissionEvaluator` and `MissionText`.
 * **The progress** (`scenes/progression/`): `Progress` (the completed missions and wishes), `Progression` (missions open in order, completions count once) and `Recognition` (the residents' gratitude, their gifts and the journeyman's book, all derived from the progress; DESIGN.md, 4.1).
 * **The saves** (`scenes/session/`): `SaveRepository` (atomic JSON with backup and migration), `GameSession` (the progress and every mission's site), and the `Game` autoload, which holds them for the screens.
-* **The input** (`scenes/input/`): `InputDispatcher` (the semantic commands and the input states), `InputActions` (the keys: pause and Escape), and the body controls: `PoseProvider` (with `VisionPoseProvider` and `SyntheticPoseProvider`), `PoseMeasure`, `PoseCalibration`, `PoseController` (smoothing, dead zone, velocity, the height of the body, dips, hand lifts, which the build site switches off) and `DwellSelector`.
+* **The input** (`scenes/input/`): `InputDispatcher` (the semantic commands and the input states), `InputActions` (the keys: pause and Escape), and the body controls: `PoseProvider` (with `VisionPoseProvider` and `SyntheticPoseProvider`), `PoseMeasure`, `PoseController` (smoothing, dead zone, velocity, the height of the body, dips, hand lifts, which the build site switches off) and `DwellSelector`.
 * **The vision** (`scenes/vision/`, C#), taken over from Drunken Vikings: `VisionService` runs the camera and `PoseFollower` (RTMO finds the builder, RTMPose-t follows them) on a background thread. The core (`scenes/vision/core/`) does not depend on Godot and is unit-tested with plain .NET in `tests/Baugenossen.Tests/`.
 * **The content** is data: `data/parts.json`, `sites.json`, `residents.json`, `missions.json` and `gifts.json` (the residents' gifts and the titles of the book), with their texts in English, loaded and validated by `ContentDb` (`scenes/content/`).
 * **The screens**: `main_menu/`, `city_map/`, `book/` (the journeyman's book), `build_site/` (`SiteView` draws, `BuildHud` and `BuildOverlays` show, `build_site.gd` decides) and `settings/` (the settings store, no screen). `scenes/art/part_art.gd` draws every part as placeholder vector art; `scenes/ui/ui.gd` builds the interface.
@@ -49,17 +49,17 @@ $GODOT --path .
 ## The pose log
 
 To find the bugs of the body controls without recording any pictures (a recording is too heavy for the disk), start the game with `-- --log-pose`.
-On the build site (also while the crane learns the posture), the game then writes lines starting with `POSE ` with one JSON object each: the key points (as the camera sees them, normalized, with their confidence), the measures (`h`, `v`, the lifts, the shoulder width), the smoothed signal, the velocity of the hook, the phases of the hand gestures, the input state and the events (gestures, calibration steps), the events always at once.
+On the build site, the game then writes lines starting with `POSE ` with one JSON object each: the key points (as the camera sees them, normalized, with their confidence), the measures (`h`, `bend`, the lifts, the shoulder width), the smoothed signal, the velocity of the hook, the dip, the neutral lean, the phases of the hand gestures, the input state and the events (gestures, dips), the events always at once.
 They go to the standard output and to Godot's log file (`~/.local/share/godot/app_userdata/Baugenossen/logs/godot.log` on Linux). Then:
 
 ```
 python3 dev/pose/analyze_pose_log.py godot.log --csv pose.csv
 ```
 
-prints, for each screen, the sample rate, the stale frames, the joints with low confidence, the time frozen and lost, the gestures started, completed and cancelled (many cancelled ones hint at false triggers), any hook movement while a gesture pends (a bug), the range of each measure against the calibration and the jumps of key points; the CSV has every sample for a plot.
+prints, for each screen, the sample rate, the stale frames, the joints with low confidence, the time frozen and lost, the gestures started, completed and cancelled (many cancelled ones hint at false triggers), any hook movement while a gesture pends (a bug), the range of each measure and the jumps of key points; the CSV has every sample for a plot.
 Log only with the player's consent; the log has no pictures, but it is a record of their movements.
 
-The camera starts with the game (not in headless runs). The hook moves only with the body, which calibrates itself on every build site (`AutoCalibration`): the player holds still in the push-up position for a moment. The keyboard and the mouse help with everything else, never with the hook. In the menus, the hand cursor (`scenes/hand_cursor/`, the autoload `HandCursor`, from Steppe Rescue) follows a raised hand, found by the hand detector (YOLOX) of the vision, sticks to the buttons and clicks them after two seconds; it works with every ordinary Godot button, and the screens use big ◀/▶ choosers (`Chooser`) instead of drop-down lists, which a hand can not open.
+The camera starts with the game (not in headless runs). The hook moves only with the body, without any calibration: the measures mean the same for every player. The keyboard and the mouse help with everything else, never with the hook. In the menus, the hand cursor (`scenes/hand_cursor/`, the autoload `HandCursor`, from Steppe Rescue) follows a raised hand, found by the hand detector (YOLOX) of the vision, sticks to the buttons and clicks them after two seconds; it works with every ordinary Godot button, and the screens use big ◀/▶ choosers (`Chooser`) instead of drop-down lists, which a hand can not open.
 
 ## Checks before a pull request
 
@@ -75,7 +75,7 @@ The Godot tests:
 * `test_missions.gd`: rooms and doors, roof gaps, stairs, green area, distinct-room matching, unknown objective types, and every initial mission with several valid layouts (`sample_builds.gd`) and the failures of DESIGN.md, 11, M2;
 * `test_progression.gd`: missions open in order, every mission solvable, completions once, the parts of the levels (take, give back, every level gives enough for its sample solutions), the gratitude, the gifts and the titles of the book;
 * `test_persistence.gd`: roundtrip, incomplete sites, backup after corruption, unknown versions, migration, invalid values, a completion counts once after a restart;
-* `test_input.gd`: synthetic pose sequences: calibration, neutral, the lean, dips, tracking loss, reacquisition, the catalogue, concurrent confirms, dwell;
+* `test_input.gd`: synthetic pose sequences: neutral, the lean, dips, tracking loss, reacquisition, the catalogue, concurrent confirms, dwell;
 * `test_body_loop.gd`: plays the tutorial with a synthetic body (leaning, going down and up: grabbing in the yard, putting down, lifting up again, giving back, solving the puzzle), and checks that neither the keys nor the mouse move the hook; `test_hand_cursor.gd`: the dwell clicks, toggles, disabled and scrolled-away buttons, and scrolling;
 * `test_screens.gd`: starts every screen; `test_localization.gd`: the translation coverage.
 

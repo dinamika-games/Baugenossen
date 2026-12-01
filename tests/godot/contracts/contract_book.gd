@@ -14,7 +14,7 @@ extends RefCounted
 ##   site, and every taken slot belongs to a part;
 ## * the hook stays between the yard and the right of the site, above what is
 ##   under it and below the top; it never sinks faster than it may; it moves
-##   only while building (it waits while calibrating, paused or solved);
+##   only while building (it waits while paused or solved);
 ## * the hook touches only what it may: it gives back only what it carries,
 ##   and grabs only from a place of the yard which has parts left;
 ## * the checklist is the evaluation of the site as it is;

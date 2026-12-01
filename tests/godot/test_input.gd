@@ -1,12 +1,16 @@
 extends "res://tests/godot/godot_test.gd"
 ## Check the input with synthetic pose sequences, without a camera (DESIGN.md,
-## 3 and 11, M4): the calibration, holding neutral, the lean, one full dip is
-## one placement and a short dip one level lower, a hand lift opens the
+## 3 and 11, M4): without any calibration, holding neutral, the lean, one full
+## dip is one placement and a short dip one level lower, a hand lift opens the
 ## catalogue, the loss of the tracking freezes, the reacquisition never places,
 ## the catalogue never places, and the keyboard and a gesture confirming at
 ## once place only once.
 
 const STEP := 1.0 / 30.0
+## The shift of the synthetic body when the player leans to their right: the
+## camera faces them, so their shoulders go to the left of its picture (the
+## player sees it mirrored).
+const RIGHT := -0.06
 
 var pose: SyntheticPoseProvider
 var controller: PoseController
@@ -15,7 +19,6 @@ var commands: Array[String] = []
 
 
 func _run() -> void:
-    _test_calibration()
     _test_neutral_and_axes()
     _test_gesture_places_once()
     _test_brief_lift_is_ignored()
@@ -26,6 +29,7 @@ func _run() -> void:
     _test_dispatcher_states()
     _test_dwell()
     _test_hands_moved()
+    _test_lean_without_elbow()
 
 
 func _setup() -> void:
@@ -34,28 +38,6 @@ func _setup() -> void:
     dispatcher = InputDispatcher.new()
     commands.clear()
     dispatcher.command.connect(func(action: String, _arg: Variant) -> void: commands.append(action))
-    controller.calibration = _calibrate(pose)
-
-
-## Calibrate with the synthetic body; leaning is a shift, rising is a rise.
-func _calibrate(body: SyntheticPoseProvider) -> Dictionary:
-    var calibration := PoseCalibration.new()
-    var postures := {
-        "neutral": [0.0, 0.0], "left": [-0.06, 0.0], "right": [0.06, 0.0], "down": [0.0, -0.12]
-    }
-    for attempt in range(20):
-        if calibration.done():
-            break
-        var posture: Array = postures[calibration.current_step()]
-        body.shift = posture[0]
-        body.rise = posture[1]
-        for i in range(60):
-            body.advance(STEP)
-            if calibration.feed(PoseMeasure.measure(body.latest_frame()), body.time):
-                break
-    body.shift = 0.0
-    body.rise = 0.0
-    return calibration.values
 
 
 ## Run the controller for the seconds; return the hook's total movement.
@@ -96,57 +78,14 @@ func _count(action: String) -> int:
     return commands.count(action)
 
 
-func _test_calibration() -> void:
-    var body := SyntheticPoseProvider.new()
-    var values := _calibrate(body)
-    check(values.has("h") and values.has("left") and values.has("down"), "every step calibrated")
-    check(
-        (
-            (
-                (float(values["left"]) - float(values["h"]))
-                * (float(values["right"]) - float(values["h"]))
-            )
-            < 0.0
-        ),
-        "the left and the right lean lie on both sides of neutral"
-    )
-    var skipping := PoseCalibration.new()
-    for i in range(40):
-        body.advance(STEP)
-        if skipping.feed(PoseMeasure.measure(body.latest_frame()), body.time):
-            break
-    skipping.skip()
-    body.shift = 0.06
-    for i in range(60):
-        body.advance(STEP)
-        if skipping.feed(PoseMeasure.measure(body.latest_frame()), body.time):
-            break
-    skipping.skip()
-    skipping.skip()
-    check(skipping.done() and skipping.usable(), "the steps can be skipped")
-    check(skipping.values.has("left"), "a skipped side mirrors the other")
-    check(not skipping.values.has("down"), "the skipped axis stays off")
-    var none := PoseCalibration.new()
-    none.skip()
-    check(none.done() and not none.usable(), "without the neutral posture, no body controls")
-    var still := PoseCalibration.new()
-    body.shift = 0.0
-    for i in range(40):
-        body.advance(STEP)
-        body.rise = 0.05 * sin(body.time * 40.0)
-        still.feed(PoseMeasure.measure(body.latest_frame()), body.time)
-    check_equal(still.feedback, "hold_still", "a wobbling player is asked to hold still")
-    body.rise = 0.0
-
-
 func _test_neutral_and_axes() -> void:
     _setup()
     var moved := _play(2.0)
     check(moved.length() < 0.001, "holding neutral moves nothing: %s" % moved)
-    pose.shift = 0.06
+    pose.shift = RIGHT
     moved = _play(1.0)
     check(moved.x > 2.0 and absf(moved.y) < 0.5, "leaning right moves right: %s" % moved)
-    pose.shift = -0.06
+    pose.shift = -RIGHT
     moved = _play(1.5)
     check(moved.x < -2.0, "leaning left moves left: %s" % moved)
     pose.shift = 0.0
@@ -156,12 +95,11 @@ func _test_neutral_and_axes() -> void:
     check(moved.length() < 0.001, "the hook never moves vertically, and stands during a dip")
     pose.rise = 0.0
     _play(1.0)
-    pose.shift = 0.06 * 0.1
+    pose.shift = RIGHT * 0.1
     moved = _play(1.0)
     check(moved.length() < 0.001, "a small lean stays in the dead zone")
     pose.shift = 0.0
     var fast := PoseController.new()
-    fast.calibration = controller.calibration
     check(fast._curve(1.0) == 1.0 and fast._curve(0.15) == 0.0, "the velocity curve")
 
 
@@ -228,11 +166,11 @@ func _test_both_hands_do_nothing() -> void:
 func _test_tracking_loss() -> void:
     _setup()
     _play(1.0)
-    pose.shift = 0.06
+    pose.shift = RIGHT
     _play(0.5)
     pose.rise = -0.06
     _play(0.3)
-    pose.confidence = 0.3
+    pose.confidence = 0.2
     var moved := _play(0.1)
     check(moved.length() < 0.001, "a low confidence freezes the hook at once")
     check_equal(controller.tracking, "frozen", "the tracking freezes")
@@ -272,13 +210,13 @@ func _test_catalogue_cannot_place() -> void:
     dispatcher.dispatch("select_part", "bench_basic")
     controller.rearm()
     check_equal(dispatcher.state, InputDispatcher.BUILD, "selecting returns to building")
-    pose.shift = 0.06
+    pose.shift = RIGHT
     var moved := _play(0.3)
     check(moved.length() < 0.001, "the hook waits for the neutral posture")
     _lift("left", 0.0)
     pose.shift = 0.0
     _play(1.0)
-    pose.shift = 0.06
+    pose.shift = RIGHT
     moved = _play(0.5)
     check(moved.x > 0.5, "and then moves again")
 
@@ -321,30 +259,48 @@ func _test_dwell() -> void:
     check_equal(dwell.selected(), "table_basic", "selected after 650 ms")
 
 
-## With the height control, hands moved far away (the elbows more than 0.6
-## shoulder widths off for 1.5 s) ask for a new calibration; a lean does not.
+## The hands may move anywhere on the floor: there is no calibration to lose.
 func _test_hands_moved() -> void:
     var body := SyntheticPoseProvider.new()
     body.start()
     var crane := PoseController.new()
     crane.height_control = true
-    var auto := AutoCalibration.new()
-    for i in range(120):
-        body.advance(1.0 / 30.0)
-        if crane.calibration.is_empty():
-            crane.calibration = auto.feed(PoseMeasure.measure(body.latest_frame()), body.now())
-    check(crane.calibration.has("elbows"), "the calibration knows where the elbows were")
-    var events := _events_while(crane, body, 3.0)
-    check(not "recalibrate" in events, "holding still keeps the calibration")
-    body.shift = 0.06
-    events = _events_while(crane, body, 3.0)
-    check(not "recalibrate" in events, "nor does a lean")
-    body.shift = 0.0
+    crane.needs_neutral = false
+    _events_while(crane, body, 1.0)
     body.hands_shift = 0.15
-    events = _events_while(crane, body, 1.0)
-    check(not "recalibrate" in events, "moved hands wait a moment")
-    events = _events_while(crane, body, 1.0)
-    check("recalibrate" in events, "then the crane calibrates anew")
+    body.shift = 0.15
+    var events := _events_while(crane, body, 3.0)
+    check_equal(crane.tracking, "ok", "moved hands are tracked on")
+    check(events.is_empty(), "and ask for nothing: %s" % [events])
+    check(crane.height > 0.99, "the hook stays at the top with straight arms")
+    body.rise = -0.12
+    _events_while(crane, body, 2.0)
+    check(crane.height < 0.01, "and a push-up takes it to the ground there, too")
+
+
+## Without the hand gestures (the build site), a lean lifts one elbow over the
+## other, and the hook still moves.
+func _test_lean_without_elbow() -> void:
+    var body := SyntheticPoseProvider.new()
+    body.start()
+    var crane := PoseController.new()
+    crane.height_control = true
+    crane.hand_gestures = false
+    crane.needs_neutral = false
+    body.shift = RIGHT
+    body.lift_left = 0.05
+    var moved := 0.0
+    for i in range(30):
+        body.advance(STEP)
+        var output := crane.update(body.latest_frame(), body.now(), InputDispatcher.BUILD)
+        moved += Vector2(output["velocity"]).x * STEP
+    check(moved > 2.0, "the hook moves with the lean: %f" % moved)
+    var frame := body.latest_frame()
+    frame["scores"][PoseProvider.RIGHT_ELBOW] = 0.1
+    body.advance(STEP)
+    frame["timestamp"] = body.now()
+    crane.update(frame, body.now(), InputDispatcher.BUILD)
+    check_equal(crane.tracking, "ok", "one unsure elbow keeps the tracking")
 
 
 func _events_while(crane: PoseController, body: SyntheticPoseProvider, seconds: float) -> Array:

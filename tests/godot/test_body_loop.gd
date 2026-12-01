@@ -1,13 +1,12 @@
 extends "res://tests/godot/godot_test.gd"
-## Play the tutorial with the body, as a player does (DESIGN.md, 12): the
-## crane calibrates itself while the body holds still, then a synthetic body
-## leans to move the hook and goes down and up to lower and raise it: it grabs
-## parts in the yard, puts them down, lifts one up again, gives parts back to
-## the yard, and solves the puzzle, which completes by itself. Check that
-## neither the keys nor the mouse move the hook, that
-## the level is completed and saved, and that a push-up goes on to the next
-## level. The contracts of the build site are checked on every frame (see
-## contracts/contract_book.gd).
+## Play the tutorial with the body, as a player does (DESIGN.md, 12): without
+## any calibration, a synthetic body leans to move the hook and goes down and
+## up to lower and raise it: it grabs parts in the yard, puts them down, lifts
+## one up again, gives parts back to the yard, and solves the puzzle, which
+## completes by itself. Check that neither the keys nor the mouse move the
+## hook, that the level is completed and saved, and that a push-up goes on to
+## the next level. The contracts of the build site are checked on every frame
+## (see contracts/contract_book.gd).
 
 const ContractBook := preload("res://tests/godot/contracts/contract_book.gd")
 const GameFixture := preload("res://tests/godot/game_fixture.gd")
@@ -28,7 +27,8 @@ func _run() -> void:
     root.add_child(site)
     await _frames(180)
     check_equal(site.dispatcher.state, InputDispatcher.BUILD, "the site is ready to build")
-    check(site.pose.calibration.has("h"), "the crane learned the posture by itself")
+    check_equal(site.pose.tracking, "ok", "the crane follows the body at once")
+    check(not site.pose.needs_neutral, "without waiting for a posture")
 
     var start: Vector2 = site.hook
     await _key(KEY_RIGHT, 0.5)
@@ -118,7 +118,6 @@ func _run() -> void:
         game.SCREENS["build_site"],
         "which opens at once"
     )
-    check(current_scene.pose.calibration.has("h"), "without learning the posture again")
     check_equal(game.session.next_mission("first_home"), "", "no other level is open yet")
     game.session.replay("place_to_sit")
     check(game.session.open_site("place_to_sit").instances.is_empty(), "a replay starts empty")

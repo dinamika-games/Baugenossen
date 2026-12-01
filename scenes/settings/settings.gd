@@ -1,6 +1,6 @@
 extends Node
 ## Keep the settings of the game apart from the saves. There is no settings
-## screen and no calibration screen (the body controls calibrate themselves):
+## screen and no calibration (the body controls need none):
 ## the camera starts with the game, the sound and the music switch with S and
 ## M, and the rest is chosen on the command line.
 ##

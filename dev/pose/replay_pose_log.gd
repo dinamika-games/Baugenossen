@@ -1,7 +1,6 @@
 extends SceneTree
 ## Replay a pose log (--log-pose) through the body controls of the game, as if
-## the logged player played again: the auto-calibration, the measures, the
-## smoothed signal, the hook velocity and the gestures, one line per logged
+## the logged player played again: the measures, the smoothed signal, the hook velocity and the gestures, one line per logged
 ## frame. Use it to tune the controls on real movements without a camera.
 ##
 ## $GODOT --headless --path . --script dev/pose/replay_pose_log.gd -- <log> [--every=5]
@@ -29,10 +28,10 @@ func _initialize() -> void:
     for arg in args:
         if arg.begins_with("--every="):
             every = int(arg.trim_prefix("--every="))
-    var auto := AutoCalibration.new()
     var controller := PoseController.new()
     controller.height_control = true
     controller.hand_gestures = false
+    controller.needs_neutral = false
     var line_number := 0
     var printed := 0
     var hook := Vector2.ZERO
@@ -48,20 +47,9 @@ func _initialize() -> void:
         var frame := _frame(record)
         var now := float(record["t"])
         var events: Array = []
-        var velocity := Vector2.ZERO
-        if not controller.calibration.has("h"):
-            var measures := {}
-            if PoseMeasure.confident(frame, controller.min_confidence):
-                measures = PoseMeasure.measure(frame)
-            var calibration := auto.feed(measures, now)
-            if not calibration.is_empty():
-                controller.calibration = calibration
-                controller.rearm()
-                events.append("auto_calibrated %s" % [_rounded(calibration)])
-        else:
-            var output := controller.update(frame, now, InputDispatcher.BUILD)
-            velocity = output["velocity"]
-            events.append_array(output["events"])
+        var output := controller.update(frame, now, InputDispatcher.BUILD)
+        var velocity: Vector2 = output["velocity"]
+        events.append_array(output["events"])
         if last_t >= 0.0:
             hook += velocity * (now - last_t)
         last_t = now
@@ -70,11 +58,11 @@ func _initialize() -> void:
             var m := PoseMeasure.measure(frame) if PoseMeasure.confident(frame, 0.3) else {}
             print(
                 (
-                    "t=%7.2f h=%+.2f angle=%5.1f s=(%+.2f, height %.2f) vel=(%+5.1f, %+5.1f) hook=(%+6.1f, %+6.1f) %s %s"
+                    "t=%7.2f h=%+.2f bend=%5.1f s=(%+.2f, height %.2f) vel=(%+5.1f, %+5.1f) hook=(%+6.1f, %+6.1f) %s %s"
                     % [
                         now,
                         float(m.get("h", NAN)),
-                        float(m.get("angle", NAN)),
+                        float(m.get("bend", NAN)),
                         controller.smoothed.x,
                         controller.height,
                         velocity.x,
@@ -88,13 +76,6 @@ func _initialize() -> void:
             )
     print("%d frames replayed." % line_number)
     quit(0)
-
-
-func _rounded(values: Dictionary) -> Dictionary:
-    var result := {}
-    for key in values:
-        result[key] = snappedf(float(values[key]), 0.01) if values[key] is float else values[key]
-    return result
 
 
 ## Rebuild the frame of a logged sample (the key points which are not logged

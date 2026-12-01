@@ -13,12 +13,6 @@ const MESSAGES := {
     "PAUSE_BODY_RESUME_HINT": "To go on, hold your posture, then do a push-up, or press P.",
     "CREDITS_TEXT":
     "Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n\nMade with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n\nThe pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses.",
-    "AUTO_CALIBRATING":
-    "Go into your push-up position (or on your knees, hands on the floor) and hold still for a moment: the crane learns your posture.",
-    "AUTO_RECALIBRATING":
-    "Your elbows moved away: hold still in your push-up position, and the crane learns your posture anew.",
-    "AUTO_CALIBRATING_NOT_SEEN":
-    "Move into the camera picture, so that it sees your shoulders, elbows and hands.",
     "CITY_CONTINUE": "Continue building",
     "CITY_REPLAY": "Play again",
     "CITY_START": "Start",
@@ -51,7 +45,6 @@ const MESSAGES := {
     "NEEDS_BODY_TITLE": "The crane listens to your body",
     "NEEDS_CAMERA":
     "The hook moves only when you move, and the camera does not work. Connect a camera and allow it.",
-    "PAUSE_RECENTRE": "Learn my posture again",
     "PAUSE_RESUME": "Resume",
     "PAUSE_SAVE_AND_LEAVE": "Save and go to the projects",
     "PAUSE_SAVE_AND_QUIT": "Save and quit",

@@ -58,10 +58,6 @@ msgstr ""
 msgid "Wishes"
 msgstr ""
 
-#: scenes/build_site/build_hud.gd
-msgid "Calibrating…"
-msgstr ""
-
 #: scenes/build_site/build_overlays.gd
 msgid "Paused"
 msgstr ""
@@ -128,10 +124,6 @@ msgstr ""
 
 #: scenes/build_site/build_site.gd
 msgid "No camera"
-msgstr ""
-
-#: scenes/build_site/build_site.gd
-msgid "Body: hold still…"
 msgstr ""
 
 #: scenes/build_site/build_site.gd
@@ -237,25 +229,6 @@ msgid ""
 "Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
 "\n"
 "The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses."
-msgstr ""
-
-#. message AUTO_CALIBRATING
-#: scenes/languages/texts.gd
-msgid ""
-"Go into your push-up position (or on your knees, hands on the floor) and hold still for a moment: "
-"the crane learns your posture."
-msgstr ""
-
-#. message AUTO_RECALIBRATING
-#: scenes/languages/texts.gd
-msgid ""
-"Your elbows moved away: hold still in your push-up position, and the crane learns your posture "
-"anew."
-msgstr ""
-
-#. message AUTO_CALIBRATING_NOT_SEEN
-#: scenes/languages/texts.gd
-msgid "Move into the camera picture, so that it sees your shoulders, elbows and hands."
 msgstr ""
 
 #. message CITY_CONTINUE
@@ -412,11 +385,6 @@ msgstr ""
 #: scenes/languages/texts.gd
 msgid ""
 "The hook moves only when you move, and the camera does not work. Connect a camera and allow it."
-msgstr ""
-
-#. message PAUSE_RECENTRE
-#: scenes/languages/texts.gd
-msgid "Learn my posture again"
 msgstr ""
 
 #. message PAUSE_RESUME

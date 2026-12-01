@@ -25,9 +25,6 @@ var content: ContentDb
 var session: GameSession
 var mission_id := ""
 var pose_provider: PoseProvider = null
-## The calibration of the body controls, kept from level to level (see the
-## build site); {} until the crane learned the posture.
-var pose_calibration: Dictionary = {}
 
 var _quit_left := 0.0
 var _quit_dialog: Control

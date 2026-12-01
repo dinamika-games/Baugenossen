@@ -20,7 +20,7 @@ The first vertical slice is implemented with placeholder vector art:
 * puzzle levels, each with its own set of parts in the yard (enough for many solutions),
 * English and a first German translation (gettext, with plural and gender forms),
 * saving and resuming, with backups and migration,
-* the body controls (auto-calibration, smoothing, the lean from the shoulders and the elbows, the dips from the angle at the elbows) on the RTMO and RTMPose models, and a hand cursor for the menus on the YOLOX hand detector.
+* the body controls (no calibration: the lean from the shoulders over the elbows, the dips from how far the upper arms splay out; smoothing) on the RTMO and RTMPose models, and a hand cursor for the menus on the YOLOX hand detector.
 
 The sound effects are cut from CC0 recordings, and the music is work songs and the old songs of the journeymen on their Wanderschaft.
 
@@ -29,7 +29,7 @@ The sprites will replace the vector drawings later.
 
 ## Controls
 
-The game runs full screen and is played with the body: **the hook moves only when you move.** Go into your push-up position (or on your knees, hands on the floor) and hold still for a moment: the crane learns your posture by itself. Then:
+The game runs full screen and is played with the body: **the hook moves only when you move.** Go into your push-up position (or on your knees, hands on the floor) where the camera sees your shoulders and elbows; there is nothing to calibrate. Then:
 
 * lean left and right to move the hook;
 * go down and up to lower and raise the hook: straight arms hold it high, the bottom of a push-up brings it to the ground;
@@ -37,8 +37,6 @@ The game runs full screen and is played with the body: **the hook moves only whe
 * carry it over the site and go down until it sits: it is put there (a ghost shows where it lands);
 * lower the empty hook onto a placed part to lift it up again, and put it elsewhere, or lower it onto the yard to give it back;
 * when all the conditions hold, the puzzle is solved and the residents move in.
-
-While the crane learns your posture, a turning spanner shows in the middle (the hook waits); it learns anew by itself when you move your hands.
 
 Your hands stay on the floor while you build. There is no helper and no keyboard control: the keyboard only pauses (**P**), and **Esc** twice quits.
 

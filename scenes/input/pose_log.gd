@@ -6,8 +6,8 @@ extends RefCounted
 ##
 ## Start the game with `-- --log-pose` (10 lines a second) or
 ## `-- --log-pose=<lines a second>`. Every line starts with "POSE " followed by
-## one JSON object; the events (gestures, tracking changes, steps of the
-## calibration) are always logged at once, whatever the rate. The lines go to
+## one JSON object; the events (gestures, dips, tracking changes) are always
+## logged at once, whatever the rate. The lines go to
 ## the standard output and to Godot's log file (user://logs/godot.log).
 ## dev/pose/analyze_pose_log.py turns them into a CSV file and a summary.
 ##
@@ -53,7 +53,7 @@ func _init(lines_a_second := DEFAULT_RATE) -> void:
     rate = lines_a_second
 
 
-## Log the start of a screen with its settings and calibration.
+## Log the start of a screen with its settings.
 func start(screen: String, settings: Dictionary) -> void:
     _emit(
         {
@@ -101,10 +101,11 @@ static func frame_fields(frame: Dictionary, now: float) -> Dictionary:
     }
 
 
-## The fields of the controller: its measures, signal, velocity and gestures.
+## The fields of the controller: its measures, signal, velocity, dip, neutral
+## lean and gestures.
 static func controller_fields(controller: PoseController, velocity: Vector2) -> Dictionary:
     var measures := {}
-    for key in ["unit", "h", "angle", "lift_left", "lift_right"]:
+    for key in ["unit", "h", "bend", "lift_left", "lift_right"]:
         if controller.last_measures.has(key) and not is_nan(float(controller.last_measures[key])):
             measures[key] = snappedf(float(controller.last_measures[key]), 0.001)
     return {
@@ -112,6 +113,8 @@ static func controller_fields(controller: PoseController, velocity: Vector2) -> 
         "m": measures,
         "s": [snappedf(controller.smoothed.x, 0.001), snappedf(controller.smoothed.y, 0.001)],
         "vel": [snappedf(velocity.x, 0.01), snappedf(velocity.y, 0.01)],
+        "dip": snappedf(controller.dip, 0.001),
+        "neutral_lean": snappedf(controller.neutral_lean, 0.001),
         "hands": controller.hand_phases(),
         "needs_neutral": controller.needs_neutral,
         "cursor": [snappedf(controller.cursor.x, 0.001), snappedf(controller.cursor.y, 0.001)],

@@ -80,14 +80,10 @@ var _pause_reason := ""
 var _completed_at := 0.0
 ## Whether the site goes on to the next level (once).
 var _leaving := false
-## Whether the crane calibrates anew since the elbows moved away.
-var _recalibrating := false
 ## Whether the body was tracked in this visit: only then a loss pauses.
 var _body_seen := false
 ## What the site waits for before the hook can move: "" or "camera".
 var _waiting := ""
-## Calibrates the body controls by itself while the player holds still.
-var _auto_calibration := AutoCalibration.new()
 var _pose_log: PoseLog = PoseLog.from_args(OS.get_cmdline_user_args())
 @onready var _game: Node = get_node("/root/Game")
 @onready var _settings: Node = get_node("/root/Settings")
@@ -109,14 +105,13 @@ func _ready() -> void:
 
     dispatcher.command.connect(_on_command)
     dispatcher.state_changed.connect(func(_state: String) -> void: _refresh_status())
-    # NOTE (mristin):
-    # The calibration carries over from level to level (it is learned anew
-    # when the elbows move away, or on request in the pause).
-    pose.calibration = _game.pose_calibration.duplicate()
     pose.dead_zone = float(_settings.get_value("dead_zone"))
     pose.sensitivity = float(_settings.get_value("sensitivity"))
     pose.hand_gestures = false
     pose.height_control = true
+    # NOTE (mristin):
+    # There is no calibration: the hook follows the body at once.
+    pose.needs_neutral = false
 
     RenderingServer.set_default_clear_color(Color("bfe3f2"))
     _add_sky()
@@ -259,9 +254,6 @@ func _process_pose() -> void:
         return
     var provider: PoseProvider = _game.pose_provider
     var frame := provider.latest_frame()
-    if not pose.calibration.has("h"):
-        _auto_calibrate(provider, frame)
-        return
     var state_before := dispatcher.state
     var output := pose.update(frame, provider.now(), dispatcher.state)
     for event in output["events"]:
@@ -315,9 +307,6 @@ func _on_pose_event(event: String) -> void:
             _go_next()
     elif event == "resume":
         dispatcher.dispatch("resume")
-    elif event == "recalibrate":
-        _recentre()
-        _recalibrating = true
 
 
 ## The keyboard only pauses (P or Escape): the body plays.
@@ -677,11 +666,6 @@ func _sound_loop(name: String, on: bool) -> void:
 
 
 func _exit_tree() -> void:
-    # NOTE (mristin):
-    # The neutral lean followed the player's posture while they played; the
-    # next level starts from there.
-    if pose.calibration.has("h"):
-        _game.pose_calibration = pose.calibration.duplicate()
     _sound_loop("crane", false)
     var hand_cursor := get_node_or_null("/root/HandCursor")
     if hand_cursor != null:
@@ -774,62 +758,13 @@ func _refresh_status() -> void:
             source = tr("Starting the camera…")
         "off", "failed":
             source = tr("No camera")
-    if not pose.calibration.has("h") and _game.pose_provider.status() == "running":
-        source = tr("Body: hold still…")
     hud.set_status("%s · %s" % [source, Texts.of("STATE_" + dispatcher.state)])
-
-
-## Calibrate anew: the next posture the player holds still becomes neutral.
-func _recentre() -> void:
-    pose.calibration = {}
-    _game.pose_calibration = {}
-    _auto_calibration.reset()
-    _body_seen = false
-    pose.rearm()
-
-
-## Learn the neutral posture while the player holds still; the hook waits.
-func _auto_calibrate(provider: PoseProvider, frame: Dictionary) -> void:
-    var measures := {}
-    var fresh := not frame.is_empty() and provider.now() - float(frame["timestamp"]) <= 0.25
-    if fresh and PoseMeasure.confident(frame, pose.min_confidence):
-        measures = PoseMeasure.measure(frame)
-    var calibration := _auto_calibration.feed(measures, provider.now())
-    var asked := "AUTO_RECALIBRATING" if _recalibrating else "AUTO_CALIBRATING"
-    hud.set_calibrating(Texts.of(asked if not measures.is_empty() else "AUTO_CALIBRATING_NOT_SEEN"))
-    var events: Array = []
-    if not calibration.is_empty():
-        pose.calibration = calibration
-        _game.pose_calibration = calibration.duplicate()
-        hud.set_calibrating("")
-        _recalibrating = false
-        pose.rearm()
-        # NOTE (mristin):
-        # The player has just held still in the posture: that was the
-        # neutral, so the hook follows at once (the pose logs showed players
-        # leaning right away, and the hook waiting for 20 s).
-        pose.needs_neutral = false
-        events.append("auto_calibrated")
-        _refresh_status()
-    if _pose_log != null:
-        var fields := {"screen": "build_site", "state": dispatcher.state, "tracking": "calibrating"}
-        fields["feedback"] = _auto_calibration.feedback
-        var logged := {}
-        for key in ["unit", "h", "angle", "lift_left", "lift_right"]:
-            if measures.has(key) and not is_nan(float(measures[key])):
-                logged[key] = snappedf(float(measures[key]), 0.001)
-        fields["m"] = logged
-        if not calibration.is_empty():
-            fields["calibration"] = calibration
-        _pose_log.sample(provider.now(), frame, fields, events)
 
 
 func _on_overlay_action(action: String) -> void:
     match action:
         "resume":
             dispatcher.dispatch("resume")
-        "recentre":
-            _recentre()
         "leave":
             _game.session.store_site(mission_id, grid)
             _game.session.save()

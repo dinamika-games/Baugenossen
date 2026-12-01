@@ -69,8 +69,6 @@ func show_pause(reason_key: String, body_controls: bool) -> void:
     if body_controls:
         _box.add_child(Ui.label(Texts.of("PAUSE_BODY_RESUME_HINT"), 18, true))
     var resume := _add_button("PAUSE_RESUME", "resume")
-    if body_controls:
-        _add_button("PAUSE_RECENTRE", "recentre")
     _add_button("PAUSE_SAVE_AND_LEAVE", "leave")
     _add_button("PAUSE_SAVE_AND_QUIT", "quit")
     resume.grab_focus.call_deferred()

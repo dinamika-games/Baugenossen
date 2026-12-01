@@ -13,19 +13,9 @@ func _run() -> void:
 
     var body := SyntheticPoseProvider.new()
     var controller := PoseController.new()
-    var calibration := PoseCalibration.new()
-    for i in range(60):
-        body.advance(STEP)
-        if calibration.feed(PoseMeasure.measure(body.latest_frame()), body.time):
-            break
-    calibration.skip()
-    calibration.skip()
-    calibration.skip()
-    calibration.skip()
-    controller.calibration = calibration.values
     var log := PoseLog.new(2.0)
     log.keep_lines = true
-    log.start("test", {"calibration": controller.calibration})
+    log.start("test", {"context": "test"})
     var events_seen := 0
     for i in range(90):
         body.advance(STEP)

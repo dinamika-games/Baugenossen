@@ -24,8 +24,6 @@ var _tool: Label
 var _status: Label
 var _message: Label
 var _checklist: VBoxContainer
-var _calibrating: PanelContainer
-var _calibrating_text: Label
 
 
 func build(db: ContentDb, high_contrast: bool) -> void:
@@ -37,7 +35,6 @@ func build(db: ContentDb, high_contrast: bool) -> void:
     _build_checklist()
     _build_camera()
     _build_row()
-    _build_calibrating()
 
 
 func _build_top_bar() -> void:
@@ -193,32 +190,3 @@ func _process(delta: float) -> void:
         camera_frame.position = camera_frame.position.lerp(
             _camera_target, 1.0 - exp(-delta * CAMERA_GLIDE)
         )
-
-
-## The sign that the crane is calibrating: a turning spanner and what to do,
-## in the middle of the site, since the hook does not move meanwhile.
-func _build_calibrating() -> void:
-    var row := Ui.hbox(16)
-    _calibrating = Ui.panel(row)
-    _calibrating.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-    _calibrating.custom_minimum_size = Vector2(560, 0)
-    _calibrating.position = Vector2(-280, -90)
-    _calibrating.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    var icon := SpannerIcon.new()
-    icon.custom_minimum_size = Vector2(96, 96)
-    row.add_child(icon)
-    var column := Ui.vbox(6)
-    column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    column.add_child(Ui.label(tr("Calibrating…"), 30))
-    _calibrating_text = Ui.label("", 18, true)
-    _calibrating_text.custom_minimum_size.x = 420
-    column.add_child(_calibrating_text)
-    row.add_child(column)
-    _calibrating.visible = false
-    add_child(_calibrating)
-
-
-## Show the calibrating sign with what to do, or hide it (empty text).
-func set_calibrating(text: String) -> void:
-    _calibrating.visible = text != ""
-    _calibrating_text.text = text
