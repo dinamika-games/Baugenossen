@@ -104,8 +104,8 @@ static func frame_fields(frame: Dictionary, now: float) -> Dictionary:
 ## The fields of the controller: its measures, signal, velocity and gestures.
 static func controller_fields(controller: PoseController, velocity: Vector2) -> Dictionary:
     var measures := {}
-    for key in ["unit", "h", "v", "lift_left", "lift_right"]:
-        if controller.last_measures.has(key):
+    for key in ["unit", "h", "angle", "lift_left", "lift_right"]:
+        if controller.last_measures.has(key) and not is_nan(float(controller.last_measures[key])):
             measures[key] = snappedf(float(controller.last_measures[key]), 0.001)
     return {
         "tracking": controller.tracking,

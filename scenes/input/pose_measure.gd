@@ -2,14 +2,14 @@ class_name PoseMeasure
 extends RefCounted
 ## Measure the raw body signals of one pose frame (DESIGN.md, 3.3), in the
 ## builder's own unit, the width of the shoulders, so that they do not depend
-## on the distance to the camera. In the push-up position the camera does not
-## see the hands (they are at the bottom edge of the picture or below it, as
-## the pose logs showed), so everything rests on the shoulders and the elbows:
+## on the distance to the camera:
 ## * "h": the shoulder midpoint relative to the elbow midpoint, horizontally
 ##   (leaning the torso sideways over the arms),
-## * "v": how far the lower elbow is below the shoulders (about 0.8 shoulder
-##   widths with straight arms, down to 0.2 when the player lowers the body;
-##   the lower elbow, so that lifting one arm does not look like a dip),
+## * "angle": the angle at the elbows, between the shoulder and the wrist, in
+##   degrees (about 180 with straight arms, about 90 at the bottom of a
+##   push-up; the mean of the arms whose elbow and wrist the camera sees), so
+##   the camera must see the hands on the floor; it does not depend on the
+##   distance to the camera nor on where the body is in the picture,
 ## * "lift_left", "lift_right": how high each elbow is above its shoulder (a
 ##   lifted arm lifts its elbow),
 ## * "left_hand", "right_hand": where the hand points, from its shoulder: the wrist
@@ -19,7 +19,8 @@ extends RefCounted
 ## The picture's vertical never stands for the body's height directly: the
 ## calibration maps each signal around the player's neutral posture.
 
-## The key points every measure needs: the shoulders and the elbows.
+## The key points every measure needs: the shoulders and the elbows (and the
+## wrist of at least one arm, see [method confident]).
 const REQUIRED := [
     PoseProvider.LEFT_SHOULDER,
     PoseProvider.RIGHT_SHOULDER,
@@ -30,12 +31,19 @@ const REQUIRED := [
 ## A wrist counts for pointing when the model is this sure of it.
 const WRIST_THRESHOLD := 0.5
 ## An elbow counts when the model is this sure of it; else it is mirrored.
+## A wrist counts for the angle at the elbow from the same confidence.
 const ELBOW_THRESHOLD := 0.4
+## The shoulder, the elbow and the wrist of each arm.
+const ARMS := [
+    [PoseProvider.LEFT_SHOULDER, PoseProvider.LEFT_ELBOW, PoseProvider.LEFT_WRIST],
+    [PoseProvider.RIGHT_SHOULDER, PoseProvider.RIGHT_ELBOW, PoseProvider.RIGHT_WRIST],
+]
 
 
-## Whether the shoulders and at least one elbow are at least as confident as
-## the threshold (a missing elbow is mirrored from the other, see [method
-## measure]: lowered deep, an elbow may leave the bottom of the picture).
+## Whether the shoulders and at least one whole arm (its elbow and its wrist)
+## are at least as confident as the threshold (a missing elbow is mirrored
+## from the other for the lean, see [method measure]; the angle at the elbows
+## needs a wrist).
 static func confident(frame: Dictionary, threshold: float) -> bool:
     if frame.is_empty():
         return false
@@ -44,10 +52,10 @@ static func confident(frame: Dictionary, threshold: float) -> bool:
         return false
     if float(scores[PoseProvider.RIGHT_SHOULDER]) < threshold:
         return false
-    return (
-        float(scores[PoseProvider.LEFT_ELBOW]) >= threshold
-        or float(scores[PoseProvider.RIGHT_ELBOW]) >= threshold
-    )
+    for arm in ARMS:
+        if float(scores[arm[1]]) >= threshold and float(scores[arm[2]]) >= threshold:
+            return true
+    return false
 
 
 ## Whether every key point of [constant REQUIRED] is confident (both elbows).
@@ -70,6 +78,7 @@ static func point(frame: Dictionary, index: int) -> Vector2:
 
 
 ## The raw signals of the frame, or {} if the shoulders can not be measured.
+## The angle is NAN if the camera sees no wrist (with its elbow).
 static func measure(frame: Dictionary) -> Dictionary:
     var left_shoulder := point(frame, PoseProvider.LEFT_SHOULDER)
     var right_shoulder := point(frame, PoseProvider.RIGHT_SHOULDER)
@@ -99,7 +108,7 @@ static func measure(frame: Dictionary) -> Dictionary:
     return {
         "unit": unit,
         "h": (shoulders.x - elbows.x) / unit,
-        "v": (maxf(left_elbow.y, right_elbow.y) - shoulders.y) / unit,
+        "angle": elbow_angle(frame, ELBOW_THRESHOLD),
         "lift_left": (left_shoulder.y - left_elbow.y) / unit,
         "lift_right": (right_shoulder.y - right_elbow.y) / unit,
         "left_hand": (left_pointer - left_shoulder) / unit,
@@ -111,6 +120,26 @@ static func measure(frame: Dictionary) -> Dictionary:
         "lower_elbow_y": maxf(left_elbow.y, right_elbow.y),
         "shoulders": shoulders,
     }
+
+
+## The angle at the elbows in degrees, between the shoulder and the wrist: the
+## mean of the arms whose elbow and wrist are at least as confident as the
+## threshold, or NAN without such an arm. 180 is a straight arm.
+static func elbow_angle(frame: Dictionary, threshold: float) -> float:
+    var scores: Array = frame["scores"]
+    var total := 0.0
+    var count := 0
+    for arm in ARMS:
+        if float(scores[arm[1]]) < threshold or float(scores[arm[2]]) < threshold:
+            continue
+        var elbow := point(frame, arm[1])
+        var to_shoulder := point(frame, arm[0]) - elbow
+        var to_wrist := point(frame, arm[2]) - elbow
+        if to_shoulder.length() < 1.0 or to_wrist.length() < 1.0:
+            continue
+        total += rad_to_deg(absf(to_shoulder.angle_to(to_wrist)))
+        count += 1
+    return total / count if count > 0 else NAN
 
 
 ## The offset from a shoulder to its elbow, as on the other side of the body.

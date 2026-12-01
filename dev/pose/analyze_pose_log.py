@@ -118,7 +118,7 @@ def summarize(session: Dict[str, Any]) -> List[str]:
         lines.append(f"   BUG? the hook moved while a gesture was pending at t={moved_pending[:5]}")
 
     calibration = settings.get("calibration", {}) if isinstance(settings, dict) else {}
-    for key in ("h", "v", "lift_left", "lift_right"):
+    for key in ("h", "angle", "lift_left", "lift_right"):
         values = [s["m"][key] for s in samples if key in s.get("m", {})]
         if values:
             reference = calibration.get(key)
@@ -153,7 +153,7 @@ def write_csv(all_sessions: List[Dict[str, Any]], path: pathlib.Path) -> None:
         "r_hip",
     ]
     header = ["session", "screen", "t", "age", "state", "state_after", "tracking", "step"]
-    header += ["h", "v", "lift_left", "lift_right", "unit", "sx", "sy", "vx", "vy"]
+    header += ["h", "angle", "lift_left", "lift_right", "unit", "sx", "sy", "vx", "vy"]
     header += ["hand_left", "hand_right", "needs_neutral", "events"]
     for name in names:
         header += [f"{name}_x", f"{name}_y", f"{name}_score"]
@@ -165,7 +165,7 @@ def write_csv(all_sessions: List[Dict[str, Any]], path: pathlib.Path) -> None:
                 m = s.get("m", {})
                 row = [index, s.get("screen", ""), s["t"], s.get("age", ""), s.get("state", "")]
                 row += [s.get("state_after", ""), s.get("tracking", ""), s.get("step", "")]
-                row += [m.get(k, "") for k in ("h", "v", "lift_left", "lift_right", "unit")]
+                row += [m.get(k, "") for k in ("h", "angle", "lift_left", "lift_right", "unit")]
                 row += list(s.get("s", ["", ""])) + list(s.get("vel", ["", ""]))
                 hands = s.get("hands", {})
                 row += [hands.get("left", ""), hands.get("right", ""), s.get("needs_neutral", "")]

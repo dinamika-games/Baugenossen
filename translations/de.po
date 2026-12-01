@@ -327,8 +327,8 @@ msgstr ""
 #. message AUTO_CALIBRATING_NOT_SEEN
 #: scenes/languages/texts.gd
 #, fuzzy
-msgid "Move into the camera picture, so that it sees your shoulders and elbows."
-msgstr "Geh ins Kamerabild, damit sie deine Schultern und Ellbogen sieht."
+msgid "Move into the camera picture, so that it sees your shoulders, elbows and hands."
+msgstr "Geh ins Kamerabild, damit sie deine Schultern, Ellbogen und Hände sieht."
 
 #. message CITY_CONTINUE
 #: scenes/languages/texts.gd
@@ -1533,3 +1533,7 @@ msgstr "Die Wiese"
 #, fuzzy
 msgid "The flat plot"
 msgstr "Das flache Grundstück"
+
+#, fuzzy
+#~ msgid "Move into the camera picture, so that it sees your shoulders and elbows."
+#~ msgstr "Geh ins Kamerabild, damit sie deine Schultern und Ellbogen sieht."

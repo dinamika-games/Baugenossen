@@ -1,15 +1,16 @@
 extends "res://tests/godot/godot_test.gd"
-## Check the raw body signals of one frame (DESIGN.md, 3.3): the lean, the dip
-## of the lower elbow and the lifts in shoulder widths, the mirrored picture,
-## an unsure elbow mirrored across the shoulders, the confidence threshold of
-## 0.4, the pointing hand; the 1€ filter which smooths them; and the frames of
-## the synthetic body which drives the tests.
+## Check the raw body signals of one frame (DESIGN.md, 3.3): the lean and the
+## lifts in shoulder widths, the angle at the elbows, the mirrored picture, an
+## unsure elbow mirrored across the shoulders, the confidence threshold of 0.4
+## (with a wrist), the pointing hand; the 1€ filter which smooths them; and the
+## frames of the synthetic body which drives the tests.
 
 const EPSILON := 0.0001
 
 
 func _run() -> void:
     _test_measures()
+    _test_elbow_angle()
     _test_mirrored()
     _test_lower_elbow()
     _test_unsure_elbow()
@@ -20,7 +21,8 @@ func _run() -> void:
 
 
 ## A frame of 200 by 100 pixels with the shoulders and the elbows where given
-## (normalized, as the camera sees them), every key point at the confidence.
+## (normalized, as the camera sees them), every key point at the confidence;
+## the straight forearms are half as long as the upper arms.
 static func _frame(
     shoulders: Array, elbows: Array, confidence := 0.9, mirrored := false
 ) -> Dictionary:
@@ -34,10 +36,8 @@ static func _frame(
     points[PoseProvider.RIGHT_SHOULDER] = shoulders[1]
     points[PoseProvider.LEFT_ELBOW] = elbows[0]
     points[PoseProvider.RIGHT_ELBOW] = elbows[1]
-    # NOTE (mristin):
-    # The wrists are not seen (below the picture), as in the push-up position.
-    scores[PoseProvider.LEFT_WRIST] = 0.0
-    scores[PoseProvider.RIGHT_WRIST] = 0.0
+    points[PoseProvider.LEFT_WRIST] = elbows[0] + (elbows[0] - shoulders[0]) / 2.0
+    points[PoseProvider.RIGHT_WRIST] = elbows[1] + (elbows[1] - shoulders[1]) / 2.0
     return {
         "timestamp": 0.0,
         "width": 200,
@@ -69,7 +69,7 @@ func _test_measures() -> void:
     var measures := PoseMeasure.measure(_leaning_frame())
     _near(float(measures["unit"]), 40.0, "the unit is the shoulder width in pixels")
     _near(float(measures["h"]), -0.1, "the lean is the shoulders over the elbows")
-    _near(float(measures["v"]), 0.75, "the dip is the elbows below the shoulders")
+    _near(float(measures["angle"]), 180.0, "straight arms have an angle of 180 degrees")
     _near(float(measures["lift_left"]), -0.75, "the left elbow is below its shoulder")
     _near(float(measures["lift_right"]), -0.75, "and the right one alike")
     check_equal(measures["size"], Vector2(200, 100), "the size of the picture")
@@ -89,9 +89,9 @@ func _test_measures() -> void:
         "the lean does not depend on the distance to the camera"
     )
     _near(
-        float(PoseMeasure.measure(far)["v"]),
-        float(PoseMeasure.measure(near)["v"]),
-        "nor does the dip"
+        float(PoseMeasure.measure(far)["angle"]),
+        float(PoseMeasure.measure(near)["angle"]),
+        "nor does the angle at the elbows"
     )
     var together := _frame(
         [Vector2(0.5, 0.4), Vector2(0.5, 0.4)], [Vector2(0.5, 0.7), Vector2(0.5, 0.7)]
@@ -99,11 +99,37 @@ func _test_measures() -> void:
     check(PoseMeasure.measure(together).is_empty(), "shoulders on one point measure nothing")
 
 
+func _test_elbow_angle() -> void:
+    # NOTE (mristin):
+    # In pixels: the shoulders at (120, 40) and (80, 40), the elbows 30 pixels
+    # below them, the left wrist 30 pixels inwards of its elbow (90 degrees),
+    # the right one 30 pixels further down (straight).
+    var frame := _frame(
+        [Vector2(0.6, 0.4), Vector2(0.4, 0.4)], [Vector2(0.6, 0.7), Vector2(0.4, 0.7)]
+    )
+    frame["keypoints"][PoseProvider.LEFT_WRIST] = Vector2(0.45, 0.7)
+    frame["keypoints"][PoseProvider.RIGHT_WRIST] = Vector2(0.4, 1.0)
+    _near(PoseMeasure.elbow_angle(frame, 0.4), 135.0, "the mean of both arms")
+    frame["scores"][PoseProvider.RIGHT_WRIST] = 0.39
+    _near(PoseMeasure.elbow_angle(frame, 0.4), 90.0, "only the arms with a seen wrist")
+    frame["scores"][PoseProvider.RIGHT_WRIST] = 0.9
+    frame["scores"][PoseProvider.LEFT_ELBOW] = 0.39
+    _near(PoseMeasure.elbow_angle(frame, 0.4), 180.0, "and with a seen elbow")
+    frame["scores"][PoseProvider.RIGHT_WRIST] = 0.0
+    check(is_nan(PoseMeasure.elbow_angle(frame, 0.4)), "without a whole arm, no angle")
+    check(is_nan(float(PoseMeasure.measure(frame)["angle"])), "nor in the measures")
+    frame["scores"][PoseProvider.LEFT_ELBOW] = 0.9
+    frame["keypoints"][PoseProvider.LEFT_WRIST] = Vector2(0.6, 0.7)
+    check(is_nan(PoseMeasure.elbow_angle(frame, 0.4)), "a wrist on its elbow has no angle")
+    frame["keypoints"][PoseProvider.LEFT_WRIST] = Vector2(0.75, 0.7)
+    _near(PoseMeasure.elbow_angle(frame, 0.4), 90.0, "bent outwards, the same angle")
+
+
 func _test_mirrored() -> void:
     var plain := PoseMeasure.measure(_leaning_frame(false))
     var mirrored := PoseMeasure.measure(_leaning_frame(true))
     _near(float(mirrored["h"]), -float(plain["h"]), "the mirrored picture turns the lean")
-    _near(float(mirrored["v"]), float(plain["v"]), "but not the dip")
+    _near(float(mirrored["angle"]), float(plain["angle"]), "but not the angle at the elbows")
     _near(float(mirrored["lift_left"]), float(plain["lift_left"]), "nor the lifts")
     var frame := _leaning_frame(true)
     check(
@@ -119,7 +145,6 @@ func _test_lower_elbow() -> void:
         [Vector2(0.6, 0.4), Vector2(0.4, 0.4)], [Vector2(0.6, 0.7), Vector2(0.4, 0.5)]
     )
     var measures := PoseMeasure.measure(frame)
-    _near(float(measures["v"]), 0.75, "the dip follows the lower elbow")
     _near(float(measures["lift_right"]), -0.25, "the lifted elbow is higher")
     _near(float(measures["lift_left"]), -0.75, "the other one stays")
     _near(float(measures["lower_elbow_y"]), 70.0, "the lower elbow is the one further down")
@@ -136,12 +161,11 @@ func _test_unsure_elbow() -> void:
     # one is 4 pixels outside of the right shoulder: the elbows' middle is
     # under the shoulders' middle.
     _near(float(measures["h"]), 0.0, "an unsure elbow is mirrored across the shoulders")
-    _near(float(measures["v"]), 0.75, "at the height of the sure one")
+    _near(float(measures["angle"]), 180.0, "the angle is the sure arm's")
     _near(float(measures["lift_right"]), float(measures["lift_left"]), "with the same lift")
     frame["scores"][PoseProvider.RIGHT_ELBOW] = 0.4
     var sure := PoseMeasure.measure(frame)
-    _near(float(sure["v"]), 0.75, "an elbow of confidence 0.4 counts as it is")
-    _near(float(sure["lift_right"]), 0.5, "and its own lift is measured")
+    _near(float(sure["lift_right"]), 0.5, "an elbow of confidence 0.4 counts as it is")
 
     var left_unsure := _frame(
         [Vector2(0.6, 0.4), Vector2(0.4, 0.4)], [Vector2(0.9, 0.1), Vector2(0.36, 0.6)]
@@ -149,7 +173,7 @@ func _test_unsure_elbow() -> void:
     left_unsure["scores"][PoseProvider.LEFT_ELBOW] = 0.1
     var mirrored := PoseMeasure.measure(left_unsure)
     _near(float(mirrored["h"]), 0.0, "the left elbow is mirrored from the right one, too")
-    _near(float(mirrored["v"]), 0.5, "at the height of the right one")
+    _near(float(mirrored["lift_left"]), float(mirrored["lift_right"]), "at its height")
 
     var both := _frame(
         [Vector2(0.6, 0.4), Vector2(0.4, 0.4)], [Vector2(0.62, 0.7), Vector2(0.42, 0.7)]
@@ -182,11 +206,23 @@ func _test_confidence() -> void:
     one_elbow["scores"][PoseProvider.RIGHT_ELBOW] = 0.39
     check(not PoseMeasure.confident(one_elbow, 0.4), "two unsure elbows are not")
     var wrists_unseen := _leaning_frame()
-    check(PoseMeasure.all_confident(wrists_unseen, 0.4), "the unseen wrists are not required")
+    wrists_unseen["scores"][PoseProvider.LEFT_WRIST] = 0.0
+    check(PoseMeasure.confident(wrists_unseen, 0.4), "one seen wrist is enough")
+    wrists_unseen["scores"][PoseProvider.RIGHT_WRIST] = 0.39
+    check(not PoseMeasure.confident(wrists_unseen, 0.4), "without a seen wrist, no angle")
+    check(PoseMeasure.all_confident(wrists_unseen, 0.4), "all key points are the arms' without")
+    var wrist_without_elbow := _leaning_frame()
+    wrist_without_elbow["scores"][PoseProvider.LEFT_WRIST] = 0.0
+    wrist_without_elbow["scores"][PoseProvider.RIGHT_ELBOW] = 0.0
+    check(
+        not PoseMeasure.confident(wrist_without_elbow, 0.4),
+        "a wrist counts only with the elbow of its arm"
+    )
 
 
 func _test_pointing_hand() -> void:
     var frame := _leaning_frame()
+    frame["scores"][PoseProvider.RIGHT_WRIST] = 0.0
     frame["keypoints"][PoseProvider.LEFT_WRIST] = Vector2(0.8, 0.2)
     frame["scores"][PoseProvider.LEFT_WRIST] = 0.49
     var measures := PoseMeasure.measure(frame)
@@ -256,7 +292,7 @@ func _test_synthetic_body() -> void:
     check(PoseMeasure.all_confident(frame, 0.4), "the synthetic body is seen well")
     var neutral := PoseMeasure.measure(frame)
     _near(float(neutral["h"]), 0.0, "it does not lean in neutral")
-    _near(float(neutral["v"]), 0.125 * 480.0 / 128.0, "its elbows are below the shoulders")
+    _near(float(neutral["angle"]), 180.0, "its arms are straight")
 
     body.shift = 0.06
     var shifted := PoseMeasure.measure(body.latest_frame())
@@ -270,9 +306,25 @@ func _test_synthetic_body() -> void:
     body.mirrored = true
     body.shift = 0.0
     body.rise = 0.05
-    check(
-        float(PoseMeasure.measure(body.latest_frame())["v"]) > float(neutral["v"]),
-        "rising lifts the shoulders away from the elbows"
+    _near(float(PoseMeasure.measure(body.latest_frame())["angle"]), 180.0, "rising keeps them so")
+    body.rise = -0.05
+    _near(
+        float(PoseMeasure.measure(body.latest_frame())["angle"]),
+        180.0 - 0.05 * SyntheticPoseProvider.DEGREES_PER_RISE,
+        "going down bends the elbows"
+    )
+    body.shift = 0.06
+    _near(
+        float(PoseMeasure.measure(body.latest_frame())["angle"]),
+        180.0 - 0.05 * SyntheticPoseProvider.DEGREES_PER_RISE,
+        "also while leaning"
+    )
+    body.shift = 0.0
+    body.rise = -1.0
+    _near(
+        float(PoseMeasure.measure(body.latest_frame())["angle"]),
+        SyntheticPoseProvider.MIN_ANGLE,
+        "down to the least angle"
     )
     body.rise = 0.0
     body.lift_left = 0.1

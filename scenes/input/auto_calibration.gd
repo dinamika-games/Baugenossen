@@ -2,24 +2,26 @@ class_name AutoCalibration
 extends RefCounted
 ## Calibrate the body controls by themselves, without a calibration screen: as
 ## soon as the camera sees the player holding still for [constant HOLD_SECONDS],
-## that posture becomes the neutral one, and the ranges of the lean and the
-## rise are the defaults below (DESIGN.md, 3.3).
+## that posture becomes the neutral one, and the ranges of the lean and of the
+## bend of the elbows are the defaults below (DESIGN.md, 3.3).
 ##
 ## This is the first try: the default ranges are guesses, to be tuned with the
 ## pose logs of real players (--log-pose), or learned while they play.
 
 const HOLD_SECONDS := 2.0
-## The most a signal may wobble (standard deviation, in shoulder widths) while
+## The most the lean may wobble (standard deviation, in shoulder widths) while
 ## the player holds still.
 const STILLNESS := 0.06
-## How far, in shoulder widths, the lean (h) and the rise (v) go from neutral
-## to the full speed of the hook. From the first pose log of a player in the
-## push-up position: the shoulders lean about ±0.25 over the elbows; lowering
-## the body brings the elbows from about 0.8 to 0.2–0.5 below the shoulders,
-## but with straight arms the body rises only about 0.1 more.
+## The most the angle at the elbows may wobble (standard deviation, degrees).
+const ANGLE_STILLNESS := 8.0
+## How far, in shoulder widths, the lean (h) goes from neutral to the full
+## speed of the hook. From the first pose log of a player in the push-up
+## position: the shoulders lean about ±0.25 over the elbows.
 const LEAN_RANGE := 0.25
-const DOWN_RANGE := 0.3
-const UP_RANGE := 0.15
+## How far, in degrees, the elbows bend from the straight arms down to the
+## full dip: about 180 degrees with straight arms, about 90 at the bottom of a
+## push-up, and the hook reaches the ground at 0.7 of the range already.
+const ANGLE_RANGE := 70.0
 
 ## "", "hold_still" while the player moves.
 var feedback := ""
@@ -29,7 +31,7 @@ var _samples: Array[Dictionary] = []
 ## Feed the measures of a frame (see [PoseMeasure]); return the calibration
 ## once the player held still, else {}.
 func feed(measures: Dictionary, now: float) -> Dictionary:
-    if measures.is_empty():
+    if measures.is_empty() or is_nan(float(measures.get("angle", NAN))):
         _samples.clear()
         return {}
     _samples.append({"t": now, "m": measures})
@@ -38,26 +40,25 @@ func feed(measures: Dictionary, now: float) -> Dictionary:
     if now - float(_samples[0]["t"]) < HOLD_SECONDS * 0.9:
         feedback = ""
         return {}
-    if _spread("h") > STILLNESS or _spread("v") > STILLNESS:
+    if _spread("h") > STILLNESS or _spread("angle") > ANGLE_STILLNESS:
         feedback = "hold_still"
         return {}
     # NOTE (mristin):
     # The median, so that the last moment of settling in does not count.
     var h := _median("h")
-    var v := _median("v")
+    var angle := _median("angle")
     # NOTE (mristin):
     # In the mirrored picture, leaning to the player's left moves the shoulders
-    # to the left of the elbows (h goes down); rising lifts the shoulders
-    # away from the elbows (v goes up).
+    # to the left of the elbows (h goes down); going down bends the elbows
+    # (the angle goes down).
     var result := {
         "h": h,
-        "v": v,
+        "angle": angle,
         "lift_left": _mean("lift_left"),
         "lift_right": _mean("lift_right"),
         "left": h - LEAN_RANGE,
         "right": h + LEAN_RANGE,
-        "down": v - DOWN_RANGE,
-        "up": v + UP_RANGE,
+        "down": angle - ANGLE_RANGE,
         "auto": true,
     }
     # NOTE (mristin):

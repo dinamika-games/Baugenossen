@@ -70,11 +70,11 @@ func _initialize() -> void:
             var m := PoseMeasure.measure(frame) if PoseMeasure.confident(frame, 0.3) else {}
             print(
                 (
-                    "t=%7.2f h=%+.2f v=%+.2f s=(%+.2f, height %.2f) vel=(%+5.1f, %+5.1f) hook=(%+6.1f, %+6.1f) %s %s"
+                    "t=%7.2f h=%+.2f angle=%5.1f s=(%+.2f, height %.2f) vel=(%+5.1f, %+5.1f) hook=(%+6.1f, %+6.1f) %s %s"
                     % [
                         now,
                         float(m.get("h", NAN)),
-                        float(m.get("v", NAN)),
+                        float(m.get("angle", NAN)),
                         controller.smoothed.x,
                         controller.height,
                         velocity.x,

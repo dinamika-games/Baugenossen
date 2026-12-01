@@ -18,7 +18,7 @@ const MESSAGES := {
     "AUTO_RECALIBRATING":
     "Your elbows moved away: hold still in your push-up position, and the crane learns your posture anew.",
     "AUTO_CALIBRATING_NOT_SEEN":
-    "Move into the camera picture, so that it sees your shoulders and elbows.",
+    "Move into the camera picture, so that it sees your shoulders, elbows and hands.",
     "CITY_CONTINUE": "Continue building",
     "CITY_REPLAY": "Play again",
     "CITY_START": "Start",

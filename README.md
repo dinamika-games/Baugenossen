@@ -20,7 +20,7 @@ The first vertical slice is implemented with placeholder vector art:
 * puzzle levels, each with its own set of parts in the yard (enough for many solutions),
 * English and a first German translation (gettext, with plural and gender forms),
 * saving and resuming, with backups and migration,
-* the body controls (auto-calibration, smoothing, lean and dips from the shoulders and the elbows) on the RTMO and RTMPose models, and a hand cursor for the menus on the YOLOX hand detector.
+* the body controls (auto-calibration, smoothing, the lean from the shoulders and the elbows, the dips from the angle at the elbows) on the RTMO and RTMPose models, and a hand cursor for the menus on the YOLOX hand detector.
 
 The sound effects are cut from CC0 recordings, and the music is work songs and the old songs of the journeymen on their Wanderschaft.
 

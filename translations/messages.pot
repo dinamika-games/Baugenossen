@@ -255,7 +255,7 @@ msgstr ""
 
 #. message AUTO_CALIBRATING_NOT_SEEN
 #: scenes/languages/texts.gd
-msgid "Move into the camera picture, so that it sees your shoulders and elbows."
+msgid "Move into the camera picture, so that it sees your shoulders, elbows and hands."
 msgstr ""
 
 #. message CITY_CONTINUE

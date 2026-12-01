@@ -8,12 +8,13 @@ extends RefCounted
 ##   of 0.15 and the velocity sign(s) * max(0, (|s| - 0.15) / 0.85)^1.5 *
 ##   max_speed. The hook does not move vertically: the part drops onto the
 ##   first support below it.
-## * A dip (lowering the body, as in a push-up) is measured against the
-##   baseline of the straight arms, which follows the player's posture slowly
-##   (it drifts while they play). A short dip ([constant DIP_SHORT] of the
-##   range, and back up) lowers the landing of the part by one level
-##   ("level"); a full dip ([constant DIP_FULL]) places the part ("confirm"),
-##   or resumes after a pause. The hook stands still while the player dips.
+## * A dip (lowering the body, as in a push-up) is the bend of the elbows (the
+##   angle at the elbows, see [PoseMeasure]), measured against the baseline of
+##   the straight arms, which follows the player's posture slowly. A short dip
+##   ([constant DIP_SHORT] of the range, and back up) lowers the landing of the
+##   part by one level ("level"); a full dip ([constant DIP_FULL]) places the
+##   part ("confirm"), or resumes after a pause. Without the height control,
+##   the hook stands still while the player dips.
 ## * A deliberate lift and return of a hand opens the catalogue. A lift must
 ##   hold [member qualify_seconds],
 ##   the return [member return_seconds]; then a cooldown follows. One lift is
@@ -31,13 +32,13 @@ extends RefCounted
 ## These are debounce values, not exercise targets.
 
 ## The dips, as shares of the range from the baseline down (the calibration's
-## "down"): a short dip, a full dip, and back up. From the pose logs: a lean
-## lowers the shoulders a little, too (a dip of 0.2 to 0.3), while a push-up
-## reaches 0.8 to 1.0.
+## "down", [constant AutoCalibration.ANGLE_RANGE] degrees of bending): a short
+## dip, a full dip, and back up.
 const DIP_SHORT := 0.45
 const DIP_FULL := 0.75
 const DIP_RELEASE := 0.15
-## How fast the baseline of the straight arms follows the posture, in seconds:
+## How fast the baseline of the straight arms (the angle at the elbows)
+## follows the posture, in seconds:
 ## up at once, down slowly (and not at all during a dip).
 const BASELINE_UP_SECONDS := 0.5
 const BASELINE_DOWN_SECONDS := 4.0
@@ -196,7 +197,12 @@ func update(frame: Dictionary, now: float, input_state: String) -> Dictionary:
     # While a hand is lifted, the body moves, too: no dip counts then.
     var lifting: bool = both_up or _hands["left"]["phase"] in ["rising", "qualified", "returning"]
     lifting = lifting or _hands["right"]["phase"] in ["rising", "qualified", "returning"]
-    _update_dip(float(measures["v"]), dt, input_state, [] as Array[String] if lifting else events)
+    var angle := float(measures["angle"])
+    # NOTE (mristin):
+    # Without a wrist (with its elbow) at the measure's threshold, the dip
+    # stays as it was.
+    if not is_nan(angle):
+        _update_dip(angle, dt, input_state, [] as Array[String] if lifting else events)
     height = clampf(height_filter.filter(1.0 - minf(dip / GROUND_DIP, 1.0), now), 0.0, 1.0)
 
     var resting: bool = (
@@ -220,26 +226,28 @@ func update(frame: Dictionary, now: float, input_state: String) -> Dictionary:
     return output
 
 
-## Follow the baseline of the straight arms and recognize the dips.
-func _update_dip(v: float, dt: float, input_state: String, events: Array[String]) -> void:
+## Follow the baseline of the straight arms and recognize the dips, from the
+## angle at the elbows in degrees.
+func _update_dip(angle: float, dt: float, input_state: String, events: Array[String]) -> void:
+    var straight := float(calibration.get("angle", angle))
     var depth_range := maxf(
-        0.05, float(calibration.get("v", v)) - float(calibration.get("down", v - 0.4))
+        1.0, straight - float(calibration.get("down", straight - AutoCalibration.ANGLE_RANGE))
     )
     if is_nan(_baseline):
-        _baseline = float(calibration.get("v", v))
-    if v > _baseline:
+        _baseline = straight
+    if angle > _baseline:
         var up := HEIGHT_BASELINE_UP_SECONDS if height_control else BASELINE_UP_SECONDS
-        _baseline += (v - _baseline) * minf(1.0, dt / up)
+        _baseline += (angle - _baseline) * minf(1.0, dt / up)
     elif height_control:
-        var near_top := (_baseline - v) / depth_range < HEIGHT_BASELINE_NEAR_TOP
+        var near_top := (_baseline - angle) / depth_range < HEIGHT_BASELINE_NEAR_TOP
         if near_top:
-            _baseline += (v - _baseline) * minf(1.0, dt / HEIGHT_BASELINE_DOWN_SECONDS)
+            _baseline += (angle - _baseline) * minf(1.0, dt / HEIGHT_BASELINE_DOWN_SECONDS)
     elif _dip_phase == "":
         # NOTE (mristin):
-        # The posture sinks while playing (0.93 to 0.78 in the pose logs);
-        # the baseline follows it slowly, so that a quick dip still counts.
-        _baseline += (v - _baseline) * minf(1.0, dt / BASELINE_DOWN_SECONDS)
-    dip = clampf((_baseline - v) / depth_range, 0.0, 1.0)
+        # The arms may relax a little while playing; the baseline follows
+        # slowly, so that a quick dip still counts.
+        _baseline += (angle - _baseline) * minf(1.0, dt / BASELINE_DOWN_SECONDS)
+    dip = clampf((_baseline - angle) / depth_range, 0.0, 1.0)
     match _dip_phase:
         "":
             if dip >= DIP_SHORT:
@@ -383,24 +391,16 @@ func _event_for(input_state: String) -> String:
             return "open_catalogue"
 
 
-## The guide lines of the camera picture, where the limits are, as the player
-## sees them (mirrored like the picture, normalized to [0, 1]): "y", where the
-## shoulders hold the hook at the top and bring it to the ground; "shoulders",
-## the middle of the shoulders now. Empty without measures
-## or a calibration.
+## The guides of the camera picture, as the player sees them (mirrored like
+## the picture, normalized to [0, 1]): "shoulders", the middle of the
+## shoulders now. Empty without measures or a calibration.
 func guides() -> Dictionary:
     var m := last_measures
     if m.is_empty() or not calibration.has("h") or not m.has("size"):
         return {}
     var size: Vector2 = m["size"]
-    var unit := float(m["unit"])
-    var depth_range := float(calibration["v"]) - float(calibration.get("down", 0.0))
-    var top := _baseline if not is_nan(_baseline) else float(calibration["v"])
-    var ys: Array[float] = []
-    for v in [top, top - depth_range * GROUND_DIP]:
-        ys.append((float(m["lower_elbow_y"]) - v * unit) / size.y)
     var shoulders: Vector2 = m["shoulders"]
-    return {"y": ys, "shoulders": Vector2(shoulders.x / size.x, shoulders.y / size.y)}
+    return {"shoulders": Vector2(shoulders.x / size.x, shoulders.y / size.y)}
 
 
 func _check_elbows(measures: Dictionary, now: float, events: Array[String]) -> void:

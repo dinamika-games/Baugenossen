@@ -41,11 +41,7 @@ func _setup() -> void:
 func _calibrate(body: SyntheticPoseProvider) -> Dictionary:
     var calibration := PoseCalibration.new()
     var postures := {
-        "neutral": [0.0, 0.0],
-        "left": [-0.06, 0.0],
-        "right": [0.06, 0.0],
-        "up": [0.0, 0.12],
-        "down": [0.0, -0.12]
+        "neutral": [0.0, 0.0], "left": [-0.06, 0.0], "right": [0.06, 0.0], "down": [0.0, -0.12]
     }
     for attempt in range(20):
         if calibration.done():
@@ -103,7 +99,7 @@ func _count(action: String) -> int:
 func _test_calibration() -> void:
     var body := SyntheticPoseProvider.new()
     var values := _calibrate(body)
-    check(values.has("h") and values.has("left") and values.has("up"), "every step calibrated")
+    check(values.has("h") and values.has("left") and values.has("down"), "every step calibrated")
     check(
         (
             (
@@ -129,7 +125,7 @@ func _test_calibration() -> void:
     skipping.skip()
     check(skipping.done() and skipping.usable(), "the steps can be skipped")
     check(skipping.values.has("left"), "a skipped side mirrors the other")
-    check(not skipping.values.has("up"), "the skipped axis stays off")
+    check(not skipping.values.has("down"), "the skipped axis stays off")
     var none := PoseCalibration.new()
     none.skip()
     check(none.done() and not none.usable(), "without the neutral posture, no body controls")

@@ -815,8 +815,8 @@ func _auto_calibrate(provider: PoseProvider, frame: Dictionary) -> void:
         var fields := {"screen": "build_site", "state": dispatcher.state, "tracking": "calibrating"}
         fields["feedback"] = _auto_calibration.feedback
         var logged := {}
-        for key in ["unit", "h", "v", "lift_left", "lift_right"]:
-            if measures.has(key):
+        for key in ["unit", "h", "angle", "lift_left", "lift_right"]:
+            if measures.has(key) and not is_nan(float(measures[key])):
                 logged[key] = snappedf(float(measures[key]), 0.001)
         fields["m"] = logged
         if not calibration.is_empty():
