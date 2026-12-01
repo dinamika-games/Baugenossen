@@ -127,6 +127,15 @@ $GODOT --headless --path . --export-release macOS build/macos/Baugenossen.zip
 
 The data files (`data/*.json`) are not resources, so the presets include them explicitly. Godot writes the icon into the Windows executable itself (no rcedit needed). The macOS app is signed ad hoc, not notarized, and asks for the camera with `privacy/camera_usage_description`.
 
+On Linux, install an export for yourself with its launcher in the applications menu (`dev/packaging/linux/baugenossen.desktop`, with the paths filled in) and the icon in the icon theme:
+
+```
+dev/packaging/linux/install.sh [<folder of the export>]   # default: build/linux; into ~/.local/share
+dev/packaging/linux/install.sh --uninstall
+```
+
+The launcher groups the game's window by its class, `Baugenossen` (Godot sets it to the project's name).
+
 ## Sprites
 
 The sprites are painted by ChatGPT (image generation) from our prompts, and cut into the game's sprites by scripts in `dev/sprites/` (numpy, OpenCV and Pillow from `dev/requirements.txt`; inkscape renders the SVG references of the prompts):

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.4
+Name=Baugenossen
+GenericName=Construction game
+GenericName[de]=Baustellenspiel
+Comment=Build a city together with push-ups in front of the camera
+Comment[de]=Baue mit Liegestützen vor der Kamera gemeinsam eine Stadt
+Exec=@EXEC@
+Path=@PATH@
+Icon=baugenossen
+Terminal=false
+Categories=Game;Simulation;
+Keywords=crane;building;push-ups;exercise;city;
+StartupWMClass=Baugenossen
+StartupNotify=true
