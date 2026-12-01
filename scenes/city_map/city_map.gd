@@ -1,11 +1,11 @@
 extends Control
 ## Show the cooperative's projects on one screen (DESIGN.md, 6 and 7): a card
 ## for every request with its title, its state (locked, available, in
-## progress, completed or needs repair), the residents who ask, their problem,
-## and the button. The details of the needs and the wishes are on
-## the checklist of the build site; the office (the thank-you notes, the
-## gifts, and the journeyman's book with the title and the stamps) is one
-## button away. Nothing starts on its own: the player picks a project, or
+## progress, completed or needs repair), the residents who ask, and the button;
+## the open projects also tell the residents' problem. The details of the
+## needs and the wishes are on the checklist of the build site; the office
+## (the thank-you notes, the gifts, and the journeyman's book with the title
+## and the stamps) is one button away. Nothing starts on its own: the player picks a project, or
 ## saves and stops.
 
 const STATUS_KEYS := {
@@ -19,6 +19,9 @@ const ACTION_KEYS := {
     "in_progress": "CITY_CONTINUE",
     "completed": "CITY_REPLAY",
 }
+## The width of a card: three cards side by side.
+const CARD_WIDTH := 360
+
 @onready var _game: Node = get_node("/root/Game")
 @onready var _settings: Node = get_node("/root/Settings")
 
@@ -37,9 +40,9 @@ func _ready() -> void:
     header.add_child(Ui.button(tr("Save and exit"), _on_save_and_exit))
     column.add_child(header)
     var grid := GridContainer.new()
-    grid.columns = 2
+    grid.columns = 3
     grid.add_theme_constant_override("h_separation", Ui.BUTTON_GAP / 2)
-    grid.add_theme_constant_override("v_separation", Ui.BUTTON_GAP)
+    grid.add_theme_constant_override("v_separation", Ui.BUTTON_GAP / 4)
     column.add_child(grid)
     var first_button: Button = null
     for id in content.mission_order:
@@ -56,15 +59,19 @@ func _mission_card(content: ContentDb, id: String) -> Array:
     var mission := content.mission(id)
     var status: String = _game.session.mission_status(id)
     var box := Ui.vbox(4)
-    box.custom_minimum_size = Vector2(550, 0)
-    box.add_child(Ui.label(tr(mission["title"]), 24))
+    box.custom_minimum_size = Vector2(CARD_WIDTH, 0)
+    box.add_child(Ui.label(tr(mission["title"]), 20, true))
     var asked := Grammar.format(
         tr("Asked by {names}"), {"names": MissionText.requesters(mission, content)}
     )
     box.add_child(Ui.label("%s · %s" % [Texts.of(STATUS_KEYS[status]), asked], 16))
-    var brief := Ui.label(tr(mission["brief"]), 16, true)
-    brief.custom_minimum_size.x = 550
-    box.add_child(brief)
+    # NOTE (mristin):
+    # Only the open projects tell their problem, so that all the projects fit
+    # on one screen.
+    if status in ["available", "in_progress"]:
+        var brief := Ui.label(tr(mission["brief"]), 16, true)
+        brief.custom_minimum_size.x = CARD_WIDTH
+        box.add_child(brief)
     var action: Button = null
     if status == "locked":
         var titles: Array[String] = []

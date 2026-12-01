@@ -14,7 +14,7 @@ class Seal:
     extends Control
 
     func _init() -> void:
-        custom_minimum_size = Vector2(34, 34)
+        custom_minimum_size = Vector2(24, 24)
         mouse_filter = Control.MOUSE_FILTER_IGNORE
 
     func _draw() -> void:
@@ -22,7 +22,7 @@ class Seal:
         var middle := size / 2.0
         var radius := minf(size.x, size.y) / 2.0 - 2.0
         draw_arc(middle, radius, 0.0, TAU, 32, ink, 2.5)
-        draw_arc(middle, radius - 4.0, 0.0, TAU, 32, ink, 1.0)
+        draw_arc(middle, radius - 3.0, 0.0, TAU, 32, ink, 1.0)
         var r := radius * 0.5
         var house := PackedVector2Array(
             [
@@ -64,7 +64,7 @@ func _ready() -> void:
 ## The title, the stamps and the solved projects.
 func _stamps_panel(content: ContentDb, progress: Progress) -> Control:
     var box := Ui.vbox(8)
-    box.custom_minimum_size.x = 360
+    box.custom_minimum_size.x = 430
     var current := Recognition.title(progress, content)
     box.add_child(
         Ui.label(Grammar.format(tr("Your title: {title}"), {"title": tr(current["name"])}), 22)
@@ -91,9 +91,14 @@ func _stamps_panel(content: ContentDb, progress: Progress) -> Control:
     )
     if progress.completed_missions.is_empty():
         box.add_child(Ui.label(tr("There are no stamps in your book yet."), 16, true))
+    # NOTE (mristin):
+    # The stamps stand close, so that the stamps of every project fit on the
+    # screen.
+    var stamps := Ui.vbox(0)
+    box.add_child(stamps)
     for mission_id in content.mission_order:
         if progress.has_completed(mission_id):
-            box.add_child(_stamp_line(content, progress, mission_id))
+            stamps.add_child(_stamp_line(content, progress, mission_id))
     var panel := Ui.panel(box)
     # NOTE (mristin):
     # The paper card has a ribbon at its top right: the text keeps below it.
@@ -118,7 +123,7 @@ func _stamp_line(content: ContentDb, progress: Progress, mission_id: String) -> 
             tr("{project}: {fulfilled} of {wishes} {wishes|wish|wishes}"),
             {"project": tr(mission["title"]), "fulfilled": fulfilled, "wishes": wishes.size()}
         ),
-        16,
+        15,
         true
     )
     text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -132,7 +137,7 @@ func _residents_grid(content: ContentDb, progress: Progress) -> Control:
     grid.columns = 2
     grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     grid.add_theme_constant_override("h_separation", 12)
-    grid.add_theme_constant_override("v_separation", 12)
+    grid.add_theme_constant_override("v_separation", 8)
     var thanks := Recognition.gratitude(progress, content)
     var given := Recognition.received_gifts(progress, content)
     for resident_id in Recognition.met_residents(progress, content):
@@ -144,7 +149,7 @@ func _resident_card(
     content: ContentDb, resident_id: String, thanks: Dictionary, given: Array[Dictionary]
 ) -> Control:
     var box := Ui.vbox(2)
-    box.custom_minimum_size.x = 360
+    box.custom_minimum_size.x = 330
     var amount := int(thanks.get(resident_id, 0))
     box.add_child(
         Ui.label(

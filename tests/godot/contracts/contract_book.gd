@@ -26,7 +26,13 @@ extends RefCounted
 ##
 ## Every screen (DESIGN.md, 7 and 8): no text keeps a placeholder, no text is
 ## left in English in another language, no two buttons are closer than 24
-## pixels, and nothing scrolls.
+## pixels, nothing scrolls, and (but on the build site, whose world reaches
+## beyond the screen) no visible control reaches beyond the screen.
+##
+## The screen and the build site are measured on the screen the game is
+## designed for (the viewport size of project.godot, 1280 x 720): a headless
+## window is 64 x 64, which the stretch "expand" turns into 1280 x 1280, where
+## a screen too tall for 1280 x 720 still fits (see game_fixture.gd).
 ##
 ## Not a test itself (its name does not start with test_).
 
@@ -62,10 +68,28 @@ func _expect(condition: bool, message: String) -> void:
         _violations.append(message)
 
 
+## The size of the screen the game is designed for (project.godot).
+static func design_size() -> Vector2:
+    return Vector2(
+        ProjectSettings.get_setting("display/window/size/viewport_width"),
+        ProjectSettings.get_setting("display/window/size/viewport_height")
+    )
+
+
+## The screen of the node is the screen the game is designed for.
+func _check_screen_size(node: Node, where: String) -> void:
+    var size := node.get_viewport().get_visible_rect().size
+    _expect(
+        size.is_equal_approx(design_size()),
+        "%s: measured on a screen of %s, not of %s" % [where, size, design_size()]
+    )
+
+
 ## Check the contracts of the build site after a frame it played.
 func check_site(site: Node, label: String) -> void:
     if site == null or not site.is_inside_tree() or site.grid == null:
         return
+    _check_screen_size(site, label)
     var key := site.get_instance_id()
     if not _sites.has(key):
         _sites[key] = {
@@ -320,9 +344,14 @@ func _check_hud(site: Node, seen: Dictionary, where: String) -> void:
     )
 
 
-## Check the contracts of a screen as it shows now.
-func check_screen(scene: Node, label: String) -> void:
+## Check the contracts of a screen as it shows now; [param fits]: whether all
+## of it must be on the screen (not the build site, whose world reaches
+## beyond it).
+func check_screen(scene: Node, label: String, fits := true) -> void:
     var where := "%s (%s)" % [label, TranslationServer.get_locale()]
+    _check_screen_size(scene, where)
+    var bounds := Rect2(Vector2.ZERO, scene.get_viewport().get_visible_rect().size).grow(1.0)
+    var outside: Array[String] = []
     var placeholder := RegEx.create_from_string("\\{[a-z_|]+")
     var buttons: Array[Control] = []
     for node in scene.find_children("*", "Control", true, false):
@@ -330,6 +359,8 @@ func check_screen(scene: Node, label: String) -> void:
         if not control.is_visible_in_tree():
             continue
         _expect(not control is ScrollContainer, "%s: nothing scrolls" % where)
+        if fits and not bounds.encloses(control.get_global_rect()):
+            outside.append("%s %s" % [control.get_class(), control.get_global_rect()])
         var text := ""
         if control is Label:
             text = (control as Label).text
@@ -346,6 +377,7 @@ func check_screen(scene: Node, label: String) -> void:
                 TranslationServer.translate(text) == text,
                 '%s: "%s" is shown in the language of the game' % [where, text]
             )
+    _expect(outside.is_empty(), "%s: fits on one screen: %s" % [where, outside.slice(0, 3)])
     for i in range(buttons.size()):
         for j in range(i + 1, buttons.size()):
             var a := buttons[i].get_global_rect()

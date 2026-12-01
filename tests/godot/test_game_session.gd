@@ -61,13 +61,13 @@ func _test_status() -> void:
     check_equal(session.mission_status("place_to_sit"), "in_progress", "a part starts it")
     session.progress.completed_missions.append("place_to_sit")
     check_equal(session.mission_status("place_to_sit"), "completed", "a solved level")
-    check_equal(session.mission_status("first_home"), "available", "opens the next one")
-    var home := session.open_site("first_home")
-    builds.place(home, "wall_wood", 4, 0)
-    session.store_site("first_home", home)
+    check_equal(session.mission_status("lunch_outside"), "available", "opens the next one")
+    var lunch := session.open_site("lunch_outside")
+    builds.place(lunch, "wall_wood", 4, 0)
+    session.store_site("lunch_outside", lunch)
     session.progress.completed_missions.erase("place_to_sit")
     check_equal(
-        session.mission_status("first_home"),
+        session.mission_status("lunch_outside"),
         "locked",
         "a level is locked without its prerequisites, even with parts"
     )

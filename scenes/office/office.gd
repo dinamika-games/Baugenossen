@@ -1,15 +1,26 @@
 extends Control
 ## Show the builder's office (DESIGN.md, 4.1): the thank-you notes of the
 ## residents pinned to the board, one for every solved project, each written in
-## the hand of the resident who asked for it and signed by everyone who did;
-## and the shelf with every gift the residents gave, with who gave it. Nothing
+## the hand of the resident who asked for it and signed by everyone who did
+## (four at a time: the newest first, the older ones a button away); and the
+## shelf with every gift the residents gave, with who gave it. Nothing
 ## is bought here either: it only shows what the residents gave (see
 ## [Recognition]). The journeyman's book lies on the desk: one button away.
 
 const CORK := Color("c9a06f")
 const NOTE_PAPER := Color("fffbef")
+## The notes on the board at a time, so that the board fits on one screen.
+const NOTES_PER_PAGE := 4
 
 var _high_contrast := false
+## The solved projects in the order of their completion, and the page of their
+## notes on the board (0: the oldest notes).
+var _solved: Array[String] = []
+var _page := 0
+var _notes: GridContainer
+var _older: Button
+var _newer: Button
+var _page_label: Label
 
 @onready var _game: Node = get_node("/root/Game")
 @onready var _settings: Node = get_node("/root/Settings")
@@ -73,16 +84,30 @@ func _ready() -> void:
 func _pinboard(content: ContentDb, progress: Progress) -> Control:
     var box := Ui.vbox(10)
     box.add_child(Ui.label(tr("The thank-you notes on your board"), 22))
-    var grid := GridContainer.new()
-    grid.columns = 2
-    grid.add_theme_constant_override("h_separation", 12)
-    grid.add_theme_constant_override("v_separation", 12)
-    box.add_child(grid)
-    for mission_id in content.mission_order:
-        if progress.has_completed(mission_id):
-            grid.add_child(_note(content, content.mission(mission_id)))
-    if grid.get_child_count() == 0:
+    _notes = GridContainer.new()
+    _notes.columns = 2
+    _notes.add_theme_constant_override("h_separation", 12)
+    _notes.add_theme_constant_override("v_separation", 12)
+    _notes.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    box.add_child(_notes)
+    for mission_id in progress.completed_missions:
+        if content.missions.has(mission_id):
+            _solved.append(mission_id)
+    if _solved.is_empty():
         box.add_child(Ui.label(tr("Your board is still empty: there are no cards yet."), 18, true))
+    _page = _page_count() - 1
+    var page_row := Ui.hbox(12)
+    page_row.visible = _page_count() > 1
+    _older = Ui.button(tr("Older notes"), _turn.bind(-1), 180)
+    page_row.add_child(_older)
+    _page_label = Ui.label("", 18)
+    _page_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    page_row.add_child(_page_label)
+    _newer = Ui.button(tr("Newer notes"), _turn.bind(1), 180)
+    page_row.add_child(_newer)
+    box.add_child(page_row)
+    _show_page(content)
     var panel := Ui.panel(box)
     panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     panel.size_flags_stretch_ratio = 1.1
@@ -92,6 +117,37 @@ func _pinboard(content: ContentDb, progress: Progress) -> Control:
             board = _paper(CORK, Ui.INK.lightened(0.2), 0)
         panel.add_theme_stylebox_override("panel", board)
     return panel
+
+
+func _page_count() -> int:
+    return maxi(1, ceili(_solved.size() / float(NOTES_PER_PAGE)))
+
+
+## Pin the notes of the current page; the buttons lead to the older and the
+## newer ones, if any.
+func _show_page(content: ContentDb) -> void:
+    for child in _notes.get_children():
+        _notes.remove_child(child)
+        child.queue_free()
+    var first := _page * NOTES_PER_PAGE
+    for mission_id in _solved.slice(first, first + NOTES_PER_PAGE):
+        _notes.add_child(_note(content, content.mission(mission_id)))
+    var where := {"page": _page + 1, "pages": _page_count()}
+    _page_label.text = Grammar.format(tr("Page {page} of {pages}"), where)
+    _older.disabled = _page == 0
+    _newer.disabled = _page == _page_count() - 1
+
+
+func _turn(step: int) -> void:
+    _page = clampi(_page + step, 0, _page_count() - 1)
+    _show_page(_game.content)
+    # NOTE (mristin):
+    # The focus stays on the buttons: on the other one at the first or the
+    # last page.
+    if _older.disabled and _older.has_focus():
+        _newer.grab_focus()
+    elif _newer.disabled and _newer.has_focus():
+        _older.grab_focus()
 
 
 ## The painted office behind everything, if painted (else the paper of every

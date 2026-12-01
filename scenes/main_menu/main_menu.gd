@@ -11,15 +11,24 @@ func _ready() -> void:
     var column := Ui.screen(self, _settings.get_value("high_contrast"))
     column.alignment = BoxContainer.ALIGNMENT_CENTER
     column.add_theme_constant_override("separation", Ui.BUTTON_GAP / 2)
+    # NOTE (mristin):
+    # The title, the motto and the message stand close together, so that the
+    # menu fits on the screen with the buttons far enough apart.
+    var heading := Ui.vbox(4)
+    column.add_child(heading)
     for title in [Ui.label("Baugenossen", 60), Ui.label(tr("A City Built Together"), 26)]:
         title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        column.add_child(title)
+        heading.add_child(title)
     # NOTE (mristin):
     # The motto of the game: nothing in it is bought (see Recognition).
     var motto := Ui.label(tr("Money can't buy you love. Your neighbours give it."), 20)
     motto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     motto.add_theme_color_override("font_color", Ui.ACCENT.darkened(0.25))
-    column.add_child(motto)
+    heading.add_child(motto)
+    _message = Ui.label("", Ui.FONT_SIZE, true)
+    _message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _message.visible = false
+    heading.add_child(_message)
     var has_save: bool = _game.session.has_save()
     var continue_button := BoardButton.create(tr("Continue"), _on_continue, has_save)
     continue_button.disabled = not has_save
@@ -36,20 +45,29 @@ func _ready() -> void:
         chooser.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
         chooser.changed.connect(_on_language)
         column.add_child(chooser)
-    _message = Ui.label("", Ui.FONT_SIZE, true)
-    column.add_child(_message)
     (continue_button if has_save else new_game).grab_focus.call_deferred()
 
 
 func _on_continue() -> void:
     if _game.session.continue_game():
         if _game.session.load_message != "":
-            _message.text = Texts.of(_game.session.load_message)
+            _show_message(Texts.of(_game.session.load_message))
         _game.go("city_map")
     else:
-        _message.text = Texts.of(
-            _game.session.load_message if _game.session.load_message != "" else "SAVE_ERROR_CORRUPT"
+        _show_message(
+            Texts.of(
+                (
+                    _game.session.load_message
+                    if _game.session.load_message != ""
+                    else "SAVE_ERROR_CORRUPT"
+                )
+            )
         )
+
+
+func _show_message(text: String) -> void:
+    _message.text = text
+    _message.visible = text != ""
 
 
 ## Switch the language and show the menu again in it.

@@ -190,6 +190,18 @@ msgstr ""
 msgid "Your board is still empty: there are no cards yet."
 msgstr ""
 
+#: scenes/office/office.gd
+msgid "Older notes"
+msgstr ""
+
+#: scenes/office/office.gd
+msgid "Newer notes"
+msgstr ""
+
+#: scenes/office/office.gd
+msgid "Page {page} of {pages}"
+msgstr ""
+
 #. the signature of a resident under their thank-you note or on their gift
 #: scenes/office/office.gd
 msgid "— {name}"
@@ -691,6 +703,208 @@ msgstr ""
 
 #. the title of a project, a few words
 #: data/missions.json
+msgid "Lunch in the Open"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and"
+" a lamp for the dark winter days."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "Lunch tastes twice as good in the fresh air. Thank you!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A table ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A lamp ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A tree for shade ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "A Wall Against the Wind"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Mei loves to read on the meadow, but the wind blows the pages about. A wall with a bench in front "
+"of it, on the side of the path, would keep the wind off."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "Not a single page blew away today. Thank you!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A wall ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "A Shed for the Tools"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Sam keeps the street's garden tools under an old tarp, and the rain gets in. Two walls with a roof"
+" across their tops would make a dry shed."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "The tools stay dry now, even in a storm. Thank you!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A closed shed of at least 12 cells ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "A Hut with a Door"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Maya would like a little hut to paint in, with a chair and a lamp inside and a door to walk in. A "
+"short wall goes on top of the door, and the chair and the lamp go in before the roof."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "A hut of my own to paint in. I could not be happier!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A closed hut of at least 12 cells with a door ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A seat inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A lamp inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A window to the hut ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "A Room for the Night"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and"
+" a lamp, behind a door."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "For the first time in years, I slept through the whole day. Thank you!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A closed room of at least 18 cells with a door ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A bed inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A window to the room ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A tree outside ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "A Small Home with a Kitchen"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+"and a sink, all in one room."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "Come over tonight: the first dinner from my new kitchen is for all of us!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A closed room of at least 24 cells with a door ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A table inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A stove inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A sink inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "{required} windows to the room ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A bench and green outside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A bench outside ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
 msgid "The First Home"
 msgstr ""
 
@@ -749,16 +963,6 @@ msgstr ""
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 msgid "{required} windows to the rooms ({current} of {required})"
-msgstr ""
-
-#. an objective; {current} and {required} are numbers
-#: data/missions.json
-msgid "A bench and green outside ({current} of {required})"
-msgstr ""
-
-#. an objective; {current} and {required} are numbers
-#: data/missions.json
-msgid "A bench outside ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words

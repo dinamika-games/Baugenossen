@@ -4,14 +4,17 @@ extends "res://tests/godot/godot_test.gd"
 ## (DESIGN.md, 5 and 11, M2).
 
 const SampleBuilds := preload("res://tests/godot/sample_builds.gd")
+const FirstStepBuilds := preload("res://tests/godot/first_step_builds.gd")
 
 var content: ContentDb
 var builds: SampleBuilds
+var steps: FirstStepBuilds
 
 
 func _run() -> void:
     content = ContentDb.get_default()
     builds = SampleBuilds.new(content)
+    steps = FirstStepBuilds.new(content)
     _test_rooms_and_doors()
     _test_roof_gap_and_regions()
     _test_stairs_link()
@@ -19,6 +22,8 @@ func _run() -> void:
     _test_distinct_room_matching()
     _test_unknown_objective_type()
     _test_place_to_sit()
+    _test_first_steps()
+    _test_first_steps_failures()
     _test_first_home_layouts()
     _test_first_home_failures()
     _test_garden_and_workshop()
@@ -184,6 +189,66 @@ func _test_place_to_sit() -> void:
     check_equal(
         _failed_ids(empty), ["seats", "tree", "green"] as Array[String], "an empty site fails"
     )
+
+
+## Every first step after the tutorial has two valid designs; the second one
+## also fulfils the wishes, and an empty site fails all but the support.
+func _test_first_steps() -> void:
+    var previous := "place_to_sit"
+    for id in FirstStepBuilds.FIRST_STEPS:
+        var mission := content.mission(id)
+        check_equal(mission["prerequisite_ids"], [previous], "%s comes after %s" % [id, previous])
+        previous = id
+        var solutions := steps.solutions(id)
+        check_equal(solutions.size(), 2, "%s has two sample solutions" % id)
+        for grid in solutions:
+            var report := MissionEvaluator.evaluate(mission, grid)
+            check(report.can_submit(), "%s is solved: %s" % [id, _failed_ids(report)])
+        var wishes := MissionEvaluator.evaluate(mission, solutions[1])
+        for result in wishes.optional:
+            check(result["satisfied"], "%s: the second design fulfils %s" % [id, result["id"]])
+        var empty := MissionEvaluator.evaluate(mission, builds.new_site(str(mission["site_id"])))
+        check_equal(
+            _failed_ids(empty).size(),
+            mission["mandatory_objectives"].size() - 1,
+            "%s: an empty site fails all but the support" % id
+        )
+    check_equal(
+        content.mission("first_home")["prerequisite_ids"], [previous], "then comes the home"
+    )
+
+
+func _test_first_steps_failures() -> void:
+    var lunch := builds.new_site("meadow_20_12")
+    steps.lunch_with_bench(lunch)
+    lunch.remove_instance(lunch.at(WorldGrid.SLOT_CELLS, Vector2i(7, 0)))
+    var report := MissionEvaluator.evaluate(content.mission("lunch_outside"), lunch)
+    check_equal(_failed_ids(report), ["table"] as Array[String], "lunch without a table fails")
+
+    var open_shed := builds.new_site("meadow_20_12")
+    steps.narrow_shed(open_shed)
+    open_shed.remove_instance(open_shed.at(WorldGrid.SLOT_EDGE_H, Vector2i(6, 6)))
+    report = MissionEvaluator.evaluate(content.mission("tool_shed"), open_shed)
+    check_equal(_result(report, "room")["hint_key"], "HINT_NO_ROOM", "a shed without a roof")
+
+    var hut := content.mission("painting_hut")
+    var shut := builds.new_site("meadow_20_12")
+    builds.place(shut, "wall_wood", 4, 0)
+    builds.place(shut, "chair_basic", 5, 0)
+    builds.place(shut, "lamp_basic", 6, 0)
+    builds.place(shut, "wall_wood", 8, 0)
+    builds.place_row(shut, "roof_flat", 4, 8, 6)
+    report = MissionEvaluator.evaluate(hut, shut)
+    check_equal(_result(report, "room")["hint_key"], "HINT_ROOM_NO_ENTRANCE", "a hut needs a door")
+    check_equal(_result(report, "seat")["hint_key"], "HINT_UNREACHABLE", "to reach the chair")
+
+    var lamp_outside := builds.new_site("meadow_20_12")
+    steps.hut(lamp_outside)
+    lamp_outside.remove_instance(lamp_outside.at(WorldGrid.SLOT_CELLS, Vector2i(6, 0)))
+    builds.place(lamp_outside, "lamp_basic", 2, 0)
+    report = MissionEvaluator.evaluate(hut, lamp_outside)
+    check_equal(_failed_ids(report), ["lamp"] as Array[String], "a lamp outside the hut fails")
+    check_equal(_result(report, "lamp")["hint_key"], "HINT_NOT_INDOORS", "as it is outdoors")
 
 
 func _test_first_home_layouts() -> void:

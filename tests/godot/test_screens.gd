@@ -42,10 +42,36 @@ func _all_screens() -> void:
     await _show(game, "city_map")
     await _show(game, "book")
     await _show(game, "office")
+    await _office_pages(game)
     for id in game.content.mission_order:
         game.mission_id = id
         await _show(game, "build_site")
     check(fixture.directory != "", "the fixture has its own directory")
+
+
+## The board shows the newest notes first, four at a time, and turns to the
+## older ones and back.
+func _office_pages(game: Node) -> void:
+    var solved: Array[String] = game.session.progress.completed_missions
+    var scene: Node = load(game.SCREENS["office"]).instantiate()
+    root.add_child(scene)
+    await process_frame
+    var pages := ceili(solved.size() / 4.0)
+    check(pages > 1, "the notes of every project need more than one page")
+    check_equal(scene._page, pages - 1, "the board opens on the newest notes")
+    check(scene._newer.disabled and not scene._older.disabled, "there are only older ones")
+    var notes := func() -> int: return scene._notes.get_child_count()
+    check_equal(notes.call(), solved.size() - 4 * (pages - 1), "the newest notes are pinned")
+    scene._older.pressed.emit()
+    check_equal(scene._page, pages - 2, "a button turns to the older notes")
+    check_equal(notes.call(), 4, "four at a time")
+    check(not scene._newer.disabled, "and back to the newer ones")
+    for i in range(pages):
+        scene._older.pressed.emit()
+    check_equal(scene._page, 0, "the oldest notes are the last page")
+    check(scene._older.disabled, "nothing is older")
+    scene.queue_free()
+    await process_frame
 
 
 func _complete_everything(game: Node) -> void:
@@ -67,29 +93,6 @@ func _show(game: Node, screen: String) -> void:
     for i in range(3):
         await process_frame
     check(scene.is_inside_tree(), "the screen %s runs" % screen)
-    book.check_screen(scene, screen)
-    if screen != "build_site":
-        _check_fits(scene, screen)
+    book.check_screen(scene, screen, screen != "build_site")
     scene.queue_free()
     await process_frame
-
-
-## Check that no visible control of the screen reaches beyond it, and that
-## nothing scrolls.
-func _check_fits(scene: Node, screen: String) -> void:
-    var bounds := Rect2(Vector2.ZERO, root.get_visible_rect().size).grow(1.0)
-    var outside: Array[String] = []
-    for node in scene.find_children("*", "Control", true, false):
-        var control := node as Control
-        if not control.is_visible_in_tree():
-            continue
-        check(not control is ScrollContainer, "%s does not scroll" % screen)
-        if not bounds.encloses(control.get_global_rect()):
-            outside.append("%s %s" % [control.get_class(), control.get_global_rect()])
-    check(
-        outside.is_empty(),
-        (
-            "%s fits on one screen (%s): %s"
-            % [screen, TranslationServer.get_locale(), outside.slice(0, 3)]
-        )
-    )

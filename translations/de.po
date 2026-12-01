@@ -240,6 +240,21 @@ msgstr "Die Dankeskarten an deiner Pinnwand"
 msgid "Your board is still empty: there are no cards yet."
 msgstr "Deine Pinnwand ist noch leer: Es hängen noch keine Karten daran."
 
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Older notes"
+msgstr "Ältere Karten"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Newer notes"
+msgstr "Neuere Karten"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Page {page} of {pages}"
+msgstr "Seite {page} von {pages}"
+
 #. the signature of a resident under their thank-you note or on their gift
 #: scenes/office/office.gd
 #, fuzzy
@@ -862,6 +877,259 @@ msgstr "{required} Blumenbeete ({current} von {required})"
 #. the title of a project, a few words
 #: data/missions.json
 #, fuzzy
+msgid "Lunch in the Open"
+msgstr "Mittagessen im Freien"
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and"
+" a lamp for the dark winter days."
+msgstr ""
+"Priya backt den ganzen Morgen Brot und würde gern draußen zu Mittag essen: ein Tisch mit Plätzen "
+"für zwei und eine Lampe für die dunklen Wintertage."
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+#, fuzzy
+msgid "Lunch tastes twice as good in the fresh air. Thank you!"
+msgstr "An der frischen Luft schmeckt das Mittagessen doppelt so gut. Danke!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table ({current} of {required})"
+msgstr "Ein Tisch ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp ({current} of {required})"
+msgstr "Eine Lampe ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree for shade ({current} of {required})"
+msgstr "Ein Baum für Schatten ({current} von {required})"
+
+#. the title of a project, a few words
+#: data/missions.json
+#, fuzzy
+msgid "A Wall Against the Wind"
+msgstr "Eine Mauer gegen den Wind"
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Mei loves to read on the meadow, but the wind blows the pages about. A wall with a bench in front "
+"of it, on the side of the path, would keep the wind off."
+msgstr ""
+"Mei liest gern auf der Wiese, aber der Wind blättert die Seiten durcheinander. Eine Wand mit einer"
+" Bank davor, auf der Seite des Weges, würde den Wind abhalten."
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+#, fuzzy
+msgid "Not a single page blew away today. Thank you!"
+msgstr "Heute ist keine einzige Seite davongeflogen. Danke!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A wall ({current} of {required})"
+msgstr "Eine Wand ({current} von {required})"
+
+#. the title of a project, a few words
+#: data/missions.json
+#, fuzzy
+msgid "A Shed for the Tools"
+msgstr "Ein Schuppen für das Werkzeug"
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Sam keeps the street's garden tools under an old tarp, and the rain gets in. Two walls with a roof"
+" across their tops would make a dry shed."
+msgstr ""
+"Sam bewahrt die Gartengeräte der Straße unter einer alten Plane auf, und der Regen dringt ein. "
+"Zwei Wände mit einem Dach darüber ergäben einen trockenen Schuppen."
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+#, fuzzy
+msgid "The tools stay dry now, even in a storm. Thank you!"
+msgstr "Jetzt bleibt das Werkzeug trocken, sogar im Sturm. Danke!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed shed of at least 12 cells ({current} of {required})"
+msgstr "Ein geschlossener Schuppen mit mindestens 12 Feldern ({current} von {required})"
+
+#. the title of a project, a few words
+#: data/missions.json
+#, fuzzy
+msgid "A Hut with a Door"
+msgstr "Eine Hütte mit Tür"
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Maya would like a little hut to paint in, with a chair and a lamp inside and a door to walk in. A "
+"short wall goes on top of the door, and the chair and the lamp go in before the roof."
+msgstr ""
+"Maya hätte gern eine kleine Hütte zum Malen, mit einem Stuhl und einer Lampe darin und einer Tür "
+"zum Hineingehen. Auf die Tür kommt eine kurze Wand, und Stuhl und Lampe kommen vor dem Dach "
+"hinein."
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+#, fuzzy
+msgid "A hut of my own to paint in. I could not be happier!"
+msgstr "Eine eigene Hütte zum Malen. Glücklicher könnte ich nicht sein!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed hut of at least 12 cells with a door ({current} of {required})"
+msgstr "Eine geschlossene Hütte mit mindestens 12 Feldern und Tür ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A seat inside ({current} of {required})"
+msgstr "Ein Sitzplatz drinnen ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp inside ({current} of {required})"
+msgstr "Eine Lampe drinnen ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the hut ({current} of {required})"
+msgstr "Ein Fenster zur Hütte ({current} von {required})"
+
+#. the title of a project, a few words
+#: data/missions.json
+#, fuzzy
+msgid "A Room for the Night"
+msgstr "Ein Zimmer für die Nacht"
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and"
+" a lamp, behind a door."
+msgstr ""
+"Fatima arbeitet in der Nachtschicht und braucht ein ruhiges Zimmer, um tagsüber zu schlafen: ein "
+"Bett, einen Stuhl und eine Lampe, hinter einer Tür."
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+#, fuzzy
+msgid "For the first time in years, I slept through the whole day. Thank you!"
+msgstr "Zum ersten Mal seit Jahren habe ich den ganzen Tag durchgeschlafen. Danke!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room of at least 18 cells with a door ({current} of {required})"
+msgstr "Ein geschlossener Raum mit mindestens 18 Feldern und Tür ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bed inside ({current} of {required})"
+msgstr "Ein Bett drinnen ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the room ({current} of {required})"
+msgstr "Ein Fenster zum Raum ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree outside ({current} of {required})"
+msgstr "Ein Baum draußen ({current} von {required})"
+
+#. the title of a project, a few words
+#: data/missions.json
+#, fuzzy
+msgid "A Small Home with a Kitchen"
+msgstr "Ein kleines Zuhause mit Küche"
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+"and a sink, all in one room."
+msgstr ""
+"Yuki kocht gern für die Nachbarschaft und braucht ein kleines Zuhause: ein Bett, einen Tisch mit "
+"Sitzplatz, einen Herd und ein Waschbecken, alles in einem Raum."
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+#, fuzzy
+msgid "Come over tonight: the first dinner from my new kitchen is for all of us!"
+msgstr "Kommt heute Abend vorbei: Das erste Essen aus meiner neuen Küche ist für uns alle!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room of at least 24 cells with a door ({current} of {required})"
+msgstr "Ein geschlossener Raum mit mindestens 24 Feldern und Tür ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table inside ({current} of {required})"
+msgstr "Ein Tisch drinnen ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A stove inside ({current} of {required})"
+msgstr "Ein Herd drinnen ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A sink inside ({current} of {required})"
+msgstr "Ein Waschbecken drinnen ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} windows to the room ({current} of {required})"
+msgstr "{required} Fenster zum Raum ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench and green outside ({current} of {required})"
+msgstr "Eine Bank und Grün draußen ({current} von {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench outside ({current} of {required})"
+msgstr "Eine Bank draußen ({current} von {required})"
+
+#. the title of a project, a few words
+#: data/missions.json
+#, fuzzy
 msgid "The First Home"
 msgstr "Das erste Zuhause"
 
@@ -934,18 +1202,6 @@ msgstr "Zwei getrennte Schlafzimmer ({current} von {required})"
 #, fuzzy
 msgid "{required} windows to the rooms ({current} of {required})"
 msgstr "{required} Fenster zu den Räumen ({current} von {required})"
-
-#. an objective; {current} and {required} are numbers
-#: data/missions.json
-#, fuzzy
-msgid "A bench and green outside ({current} of {required})"
-msgstr "Eine Bank und Grün draußen ({current} von {required})"
-
-#. an objective; {current} and {required} are numbers
-#: data/missions.json
-#, fuzzy
-msgid "A bench outside ({current} of {required})"
-msgstr "Eine Bank draußen ({current} von {required})"
 
 #. the title of a project, a few words
 #: data/missions.json

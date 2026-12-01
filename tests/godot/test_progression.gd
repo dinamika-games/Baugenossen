@@ -7,6 +7,7 @@ extends "res://tests/godot/godot_test.gd"
 ## progress.
 
 const SampleBuilds := preload("res://tests/godot/sample_builds.gd")
+const FirstStepBuilds := preload("res://tests/godot/first_step_builds.gd")
 
 var content: ContentDb
 
@@ -35,21 +36,37 @@ func _test_missions_open_in_order() -> void:
 
 
 func _test_missions_solvable() -> void:
+    var solutions := _sample_solutions()
+    for id in content.mission_order:
+        check(solutions.has(id), "%s has a sample solution" % id)
+        for grid in solutions.get(id, []):
+            check(
+                MissionEvaluator.evaluate(content.mission(id), grid).can_submit(),
+                "%s can be completed" % id
+            )
+
+
+## The sample solutions of every mission: mission ID -> the grids.
+func _sample_solutions() -> Dictionary:
     var builds := SampleBuilds.new(content)
-    var sit := builds.place_to_sit()
-    var home := builds.new_site("flat_40_24")
-    builds.first_home_single(home)
+    var home_single := builds.new_site("flat_40_24")
+    builds.first_home_single(home_single)
+    var home_two := builds.new_site("flat_40_24")
+    builds.first_home_two_storeys(home_two)
     var garden := builds.new_site("flat_40_24")
     builds.garden(garden)
     var workshop := builds.new_site("flat_40_24")
     builds.workshop(workshop)
-    var grids := [sit, home, garden, workshop]
-    for i in range(4):
-        var mission := content.mission(content.mission_order[i])
-        check(
-            MissionEvaluator.evaluate(mission, grids[i]).can_submit(),
-            "%s can be completed" % mission["id"]
-        )
+    var solutions := {
+        "place_to_sit": [builds.place_to_sit()],
+        "first_home": [home_single, home_two],
+        "garden_for_everyone": [garden],
+        "neighbourhood_workshop": [workshop],
+    }
+    var steps := FirstStepBuilds.new(content)
+    for id in FirstStepBuilds.FIRST_STEPS:
+        solutions[id] = steps.solutions(id)
+    return solutions
 
 
 func _test_completion() -> void:
@@ -87,23 +104,9 @@ func _test_supply() -> void:
 
 
 ## Every level gives the parts of its sample solutions (both designs of the
-## home), so that many solutions are possible.
+## home and of every first step), so that many solutions are possible.
 func _test_levels_give_enough() -> void:
-    var builds := SampleBuilds.new(content)
-    var home_single := builds.new_site("flat_40_24")
-    builds.first_home_single(home_single)
-    var home_two := builds.new_site("flat_40_24")
-    builds.first_home_two_storeys(home_two)
-    var garden := builds.new_site("flat_40_24")
-    builds.garden(garden)
-    var workshop := builds.new_site("flat_40_24")
-    builds.workshop(workshop)
-    var solutions := {
-        "place_to_sit": [builds.place_to_sit()],
-        "first_home": [home_single, home_two],
-        "garden_for_everyone": [garden],
-        "neighbourhood_workshop": [workshop],
-    }
+    var solutions := _sample_solutions()
     for id in solutions:
         var parts: Dictionary = content.mission(id)["parts"]
         for grid in solutions[id]:
@@ -140,7 +143,8 @@ func _test_gratitude() -> void:
     check_equal(thanks["tomas"], 3, "Tomás thanks for the home")
     check_equal(thanks["amina"], 3, "and Amina")
     check_equal(Recognition.reachable_gratitude("tomas", content), 9, "the home and its wishes")
-    check_equal(Recognition.reachable_gratitude("sam", content), 0, "Sam asks for nothing yet")
+    check_equal(Recognition.reachable_gratitude("sam", content), 5, "Sam's shed and its wish")
+    check_equal(Recognition.reachable_gratitude("nobody", content), 0, "a stranger asks nothing")
 
 
 func _test_gifts() -> void:
@@ -192,12 +196,8 @@ func _test_book() -> void:
     check_equal(Recognition.next_title(progress, content)["missing"], 3, "three stamps ahead")
     check_equal(Recognition.met_residents(progress, content), ["vera"], "Vera asks first")
     progress.completed_missions.append("place_to_sit")
+    check_equal(Recognition.met_residents(progress, content), ["vera", "priya"], "Priya asks next")
     progress.completed_missions.append("first_home")
-    check_equal(
-        Recognition.met_residents(progress, content),
-        ["vera", "tomas", "amina", "leo", "ida"],
-        "the garden's residents ask next"
-    )
     var before := progress.copy()
     progress.fulfilled_wishes["first_home:windows"] = true
     check_equal(Recognition.stamps(progress), 3, "a stamp for every project and every wish")

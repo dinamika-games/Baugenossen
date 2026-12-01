@@ -111,14 +111,14 @@ func _run() -> void:
     var saved := GameSession.new(game.content, game.session.repository)
     check(saved.continue_game() and saved.progress.has_completed("place_to_sit"), "and saved")
     await _down_and_up()
-    check_equal(game.mission_id, "first_home", "a push-up goes on to the next level")
+    check_equal(game.mission_id, "lunch_outside", "a push-up goes on to the next level")
     await _frames(3)
     check_equal(
         current_scene.scene_file_path if current_scene != null else "",
         game.SCREENS["build_site"],
         "which opens at once"
     )
-    check_equal(game.session.next_mission("first_home"), "", "no other level is open yet")
+    check_equal(game.session.next_mission("lunch_outside"), "", "no other level is open yet")
     game.session.replay("place_to_sit")
     check(game.session.open_site("place_to_sit").instances.is_empty(), "a replay starts empty")
     check_equal(game.session.mission_status("place_to_sit"), "completed", "and stays solved")

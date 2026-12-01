@@ -28,21 +28,27 @@ func _test_roundtrip_and_no_duplicate_rewards() -> void:
     var builds := SampleBuilds.new(content)
     var session := _session("roundtrip")
     session.new_game()
-    check_equal(session.mission_status("first_home"), "locked", "the home waits for the tutorial")
+    check_equal(
+        session.mission_status("lunch_outside"), "locked", "the next level waits for the tutorial"
+    )
     var sit := builds.place_to_sit()
     var summary := session.submit("place_to_sit", sit)
     check(summary["submitted"] and summary["saved"], "the tutorial is submitted and saved")
-    check_equal(session.mission_status("first_home"), "available", "which unlocks the home")
-    var home := session.open_site("first_home")
-    builds.place(home, "wall_wood", 4, 0)
-    session.store_site("first_home", home)
+    check_equal(
+        session.mission_status("lunch_outside"), "available", "which unlocks the next level"
+    )
+    var lunch := session.open_site("lunch_outside")
+    builds.place(lunch, "wall_wood", 4, 0)
+    session.store_site("lunch_outside", lunch)
     check(session.save(), "an incomplete site is saved")
 
     var restarted := _session("roundtrip")
     check(restarted.continue_game(), "the game continues after a restart")
     check(restarted.progress.has_completed("place_to_sit"), "with the tutorial completed")
-    check_equal(restarted.mission_status("first_home"), "in_progress", "the home is in progress")
-    check_equal(restarted.open_site("first_home").instances.size(), 1, "with its wall")
+    check_equal(
+        restarted.mission_status("lunch_outside"), "in_progress", "the next level is in progress"
+    )
+    check_equal(restarted.open_site("lunch_outside").instances.size(), 1, "with its wall")
     var again := restarted.submit("place_to_sit", restarted.open_site("place_to_sit"))
     check(again["submitted"], "the tutorial can be resubmitted")
     check(not again["first"], "but counts once")

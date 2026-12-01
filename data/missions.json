@@ -68,6 +68,483 @@
       }
     },
     {
+      "id": "lunch_outside",
+      "title": "Lunch in the Open",
+      "brief": "Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and a lamp for the dark winter days.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "priya"
+      ],
+      "prerequisite_ids": [
+        "place_to_sit"
+      ],
+      "estimated_placements": 4,
+      "thanks": "Lunch tastes twice as good in the fresh air. Thank you!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "priya"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "table",
+          "type": "usable_tag_count",
+          "text": "A table ({current} of {required})",
+          "tag": "table",
+          "minimum": 1
+        },
+        {
+          "id": "seats",
+          "type": "usable_tag_count",
+          "text": "Seats for {required} people ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 2
+        },
+        {
+          "id": "lamp",
+          "type": "usable_tag_count",
+          "text": "A lamp ({current} of {required})",
+          "tag": "lighting",
+          "minimum": 1
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "tree",
+          "type": "usable_tag_count",
+          "text": "A tree for shade ({current} of {required})",
+          "tag": "tree",
+          "minimum": 1,
+          "reachable": false,
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "table_basic": 1,
+        "chair_basic": 2,
+        "bench_basic": 1,
+        "lamp_basic": 2,
+        "tree_small": 1,
+        "grass_patch": 2
+      }
+    },
+    {
+      "id": "wind_wall",
+      "title": "A Wall Against the Wind",
+      "brief": "Mei loves to read on the meadow, but the wind blows the pages about. A wall with a bench in front of it, on the side of the path, would keep the wind off.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "mei"
+      ],
+      "prerequisite_ids": [
+        "lunch_outside"
+      ],
+      "estimated_placements": 3,
+      "thanks": "Not a single page blew away today. Thank you!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "mei"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "wall",
+          "type": "usable_tag_count",
+          "text": "A wall ({current} of {required})",
+          "tag": "wall",
+          "minimum": 1,
+          "reachable": false,
+          "count_instances": true
+        },
+        {
+          "id": "seats",
+          "type": "usable_tag_count",
+          "text": "Seats for {required} people ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 2
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "flower_beds",
+          "type": "usable_tag_count",
+          "text": "{required} flower beds ({current} of {required})",
+          "tag": "planted_area",
+          "minimum": 2,
+          "reachable": false,
+          "count_instances": true,
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "wall_wood": 1,
+        "wall_short": 1,
+        "bench_basic": 1,
+        "chair_basic": 2,
+        "flower_bed": 2,
+        "grass_patch": 2
+      }
+    },
+    {
+      "id": "tool_shed",
+      "title": "A Shed for the Tools",
+      "brief": "Sam keeps the street's garden tools under an old tarp, and the rain gets in. Two walls with a roof across their tops would make a dry shed.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "sam"
+      ],
+      "prerequisite_ids": [
+        "wind_wall"
+      ],
+      "estimated_placements": 4,
+      "thanks": "The tools stay dry now, even in a storm. Thank you!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "sam"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "room",
+          "type": "enclosed_room_count",
+          "text": "A closed shed of at least 12 cells ({current} of {required})",
+          "minimum": 1,
+          "minimum_area": 12,
+          "accessible": false
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "green",
+          "type": "green_area",
+          "text": "{required} cells of green ({current} of {required})",
+          "minimum_cells": 2,
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "wall_wood": 3,
+        "roof_flat": 3,
+        "grass_patch": 2
+      }
+    },
+    {
+      "id": "painting_hut",
+      "title": "A Hut with a Door",
+      "brief": "Maya would like a little hut to paint in, with a chair and a lamp inside and a door to walk in. A short wall goes on top of the door, and the chair and the lamp go in before the roof.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "maya"
+      ],
+      "prerequisite_ids": [
+        "tool_shed"
+      ],
+      "estimated_placements": 7,
+      "thanks": "A hut of my own to paint in. I could not be happier!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "maya"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "room",
+          "type": "enclosed_room_count",
+          "text": "A closed hut of at least 12 cells with a door ({current} of {required})",
+          "minimum": 1,
+          "minimum_area": 12,
+          "accessible": true
+        },
+        {
+          "id": "seat",
+          "type": "usable_tag_count",
+          "text": "A seat inside ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "lamp",
+          "type": "usable_tag_count",
+          "text": "A lamp inside ({current} of {required})",
+          "tag": "lighting",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "window",
+          "type": "usable_tag_count",
+          "text": "A window to the hut ({current} of {required})",
+          "tag": "daylight",
+          "minimum": 1,
+          "indoors": true,
+          "reachable": false,
+          "count_instances": true,
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "door_wood": 1,
+        "wall_short": 1,
+        "wall_wood": 2,
+        "roof_flat": 4,
+        "chair_basic": 2,
+        "table_basic": 1,
+        "lamp_basic": 1,
+        "window_basic": 1
+      }
+    },
+    {
+      "id": "night_room",
+      "title": "A Room for the Night",
+      "brief": "Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and a lamp, behind a door.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "fatima"
+      ],
+      "prerequisite_ids": [
+        "painting_hut"
+      ],
+      "estimated_placements": 9,
+      "thanks": "For the first time in years, I slept through the whole day. Thank you!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "fatima"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "room",
+          "type": "enclosed_room_count",
+          "text": "A closed room of at least 18 cells with a door ({current} of {required})",
+          "minimum": 1,
+          "minimum_area": 18,
+          "accessible": true
+        },
+        {
+          "id": "bed",
+          "type": "usable_tag_count",
+          "text": "A bed inside ({current} of {required})",
+          "tag": "sleep_capacity",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "seat",
+          "type": "usable_tag_count",
+          "text": "A seat inside ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "lamp",
+          "type": "usable_tag_count",
+          "text": "A lamp inside ({current} of {required})",
+          "tag": "lighting",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "window",
+          "type": "usable_tag_count",
+          "text": "A window to the room ({current} of {required})",
+          "tag": "daylight",
+          "minimum": 1,
+          "indoors": true,
+          "reachable": false,
+          "count_instances": true,
+          "gratitude": 2
+        },
+        {
+          "id": "tree",
+          "type": "usable_tag_count",
+          "text": "A tree outside ({current} of {required})",
+          "tag": "tree",
+          "minimum": 1,
+          "reachable": false,
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "door_wood": 1,
+        "wall_short": 1,
+        "wall_wood": 2,
+        "roof_flat": 5,
+        "bed_single": 1,
+        "chair_basic": 2,
+        "lamp_basic": 1,
+        "window_basic": 1,
+        "tree_small": 1,
+        "grass_patch": 2
+      }
+    },
+    {
+      "id": "little_kitchen",
+      "title": "A Small Home with a Kitchen",
+      "brief": "Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove and a sink, all in one room.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "yuki"
+      ],
+      "prerequisite_ids": [
+        "night_room"
+      ],
+      "estimated_placements": 14,
+      "thanks": "Come over tonight: the first dinner from my new kitchen is for all of us!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "yuki"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "room",
+          "type": "enclosed_room_count",
+          "text": "A closed room of at least 24 cells with a door ({current} of {required})",
+          "minimum": 1,
+          "minimum_area": 24,
+          "accessible": true
+        },
+        {
+          "id": "bed",
+          "type": "usable_tag_count",
+          "text": "A bed inside ({current} of {required})",
+          "tag": "sleep_capacity",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "table",
+          "type": "usable_tag_count",
+          "text": "A table inside ({current} of {required})",
+          "tag": "table",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "seat",
+          "type": "usable_tag_count",
+          "text": "A seat inside ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "stove",
+          "type": "usable_tag_count",
+          "text": "A stove inside ({current} of {required})",
+          "tag": "cooking",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "sink",
+          "type": "usable_tag_count",
+          "text": "A sink inside ({current} of {required})",
+          "tag": "hygiene",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "window",
+          "type": "usable_tag_count",
+          "text": "{required} windows to the room ({current} of {required})",
+          "tag": "daylight",
+          "minimum": 2,
+          "indoors": true,
+          "reachable": false,
+          "count_instances": true,
+          "gratitude": 2
+        },
+        {
+          "id": "garden",
+          "type": "all_of",
+          "text": "A bench and green outside ({current} of {required})",
+          "objectives": [
+            {
+              "id": "garden_bench",
+              "type": "usable_tag_count",
+              "text": "A bench outside ({current} of {required})",
+              "tag": "bench",
+              "minimum": 1,
+              "outdoors": true,
+              "count_instances": true
+            },
+            {
+              "id": "garden_green",
+              "type": "green_area",
+              "text": "{required} cells of green ({current} of {required})",
+              "minimum_cells": 2
+            }
+          ],
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "door_wood": 1,
+        "wall_short": 1,
+        "wall_wood": 2,
+        "roof_flat": 7,
+        "bed_single": 1,
+        "table_basic": 1,
+        "chair_basic": 2,
+        "stove_basic": 1,
+        "sink_basic": 1,
+        "window_basic": 2,
+        "bench_basic": 1,
+        "grass_patch": 2
+      }
+    },
+    {
       "id": "first_home",
       "title": "The First Home",
       "brief": "Tomás and Amina need a weatherproof home: somewhere to sleep, cook, eat, wash and use the toilet, all under one roof. One storey or two: it is up to you.",
@@ -77,7 +554,7 @@
         "amina"
       ],
       "prerequisite_ids": [
-        "place_to_sit"
+        "little_kitchen"
       ],
       "estimated_placements": 45,
       "thanks": "A home of our own, and it is dry and warm. Thank you!",
