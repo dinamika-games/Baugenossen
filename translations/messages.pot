@@ -743,6 +743,50 @@ msgid ""
 "wherever stoves are given."
 msgstr ""
 
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+msgid "A bathtub"
+msgstr ""
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+msgid ""
+"Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+"sinks are given."
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+msgid "A birdhouse on the crane"
+msgstr ""
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+msgid "Kofi hung a birdhouse on the mast of your crane: a pair of sparrows already lives in it."
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+msgid "A bell on the crane"
+msgstr ""
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+msgid "Lucía hung a little brass bell under the cab of your crane. It rings in tune."
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+msgid "A bunk bed"
+msgstr ""
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+msgid ""
+"Nikola built a bunk bed like the one his grandchildren love: from now on, it waits in the yard "
+"wherever beds are given."
+msgstr ""
+
 #. the title of a project, a few words
 #: data/missions.json
 msgid "A Place to Sit"
@@ -1610,6 +1654,26 @@ msgstr ""
 #. what a part, an attribute or a perk does, one short sentence
 #: data/parts.json
 msgid "A stove and a sink in one."
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+msgid "Bathtub"
+msgstr ""
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+msgid "A bathtub to wash in."
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+msgid "Bunk bed"
+msgstr ""
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+msgid "Two beds, one above the other."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)

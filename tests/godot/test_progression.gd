@@ -22,6 +22,7 @@ func _run() -> void:
     _test_gratitude()
     _test_gifts()
     _test_first_steps_gifts()
+    _test_next_steps_gifts()
     _test_home_with_gifts()
     _test_book()
 
@@ -229,6 +230,31 @@ func _test_first_steps_gifts() -> void:
             "kitchenette"
         ),
         "only where stoves are given"
+    )
+
+
+## The residents of the next steps give too (DESIGN.md, 4.1): Kofi and Lucía
+## a look at their thanks, Olga and Nikola parts with a wish.
+func _test_next_steps_gifts() -> void:
+    var progress := Progress.new()
+    for id in ["washroom", "bird_lookout", "room_upstairs", "summer_bedrooms"]:
+        progress.completed_missions.append(id)
+    var looks := Recognition.looks(progress, content)
+    for look in ["crane_birdhouse", "crane_bell"]:
+        check(looks.has(look), "%s at the first thanks" % look)
+    var home := content.mission("first_home")
+    for part in ["bathtub", "bunk_bed"]:
+        check(not Recognition.yard_parts(home, progress, content).has(part), "%s waits" % part)
+    progress.fulfilled_wishes["washroom:tree"] = true
+    progress.fulfilled_wishes["summer_bedrooms:garden"] = true
+    var yard := Recognition.yard_parts(home, progress, content)
+    check_equal(yard["bathtub"], 1, "the bathtub joins the sinks")
+    check_equal(yard["bunk_bed"], 1, "the bunk bed joins the beds")
+    check(
+        not Recognition.yard_parts(content.mission("place_to_sit"), progress, content).has(
+            "bunk_bed"
+        ),
+        "only where beds are given"
     )
 
 

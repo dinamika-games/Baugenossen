@@ -740,6 +740,52 @@
         "mirror"
       ],
       "colour_variants": 1
+    },
+    {
+      "id": "bathtub",
+      "name": "Bathtub",
+      "description": "A bathtub to wash in.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "hygiene"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bathtub",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "bunk_bed",
+      "name": "Bunk bed",
+      "description": "Two beds, one above the other.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        3,
+        4
+      ],
+      "mass": 2,
+      "tags": [
+        "sleep_capacity:2"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bunk_bed",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
     }
   ]
 }

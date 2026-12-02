@@ -399,6 +399,10 @@ func _draw_crane(size: Vector2) -> void:
         _draw_lantern(Vector2(mast_x - CELL * 4.0, jib.end.y))
     if looks.has("crane_windsock"):
         _draw_windsock(Vector2(mast_x - 8, jib.end.y + 4))
+    if looks.has("crane_birdhouse"):
+        _draw_birdhouse(Vector2(mast_x + 8, jib.end.y + CELL * 2.0))
+    if looks.has("crane_bell"):
+        _draw_bell(Vector2(cab.get_center().x, cab.end.y))
     var hook_screen := to_screen(hook)
     if not carried.is_empty():
         var hanging := hanging_rect()
@@ -499,6 +503,47 @@ func _draw_windsock(pole_top: Vector2) -> void:
         [top, top + Vector2(4 - size.x, 8), top + Vector2(4 - size.x, 16), top + Vector2(0, 24)]
     )
     draw_colored_polygon(sock, Color("e8743b"))
+
+
+## Kofi's birdhouse, fixed to the side of the mast below the cab.
+func _draw_birdhouse(left_middle: Vector2) -> void:
+    var sprite := Sprites.sprite("crane_birdhouse")
+    var size := Vector2(28, 36)
+    var box := Rect2(left_middle - Vector2(0, size.y / 2.0), size)
+    if sprite != null:
+        draw_texture_rect(sprite, box, false)
+        return
+    var body := Rect2(box.position + Vector2(2, size.y * 0.35), Vector2(size.x - 4, size.y * 0.65))
+    draw_rect(body, Color("c79a5b"))
+    var roof := PackedVector2Array(
+        [
+            box.position + Vector2(0, size.y * 0.4),
+            box.position + Vector2(size.x / 2.0, 0),
+            box.position + Vector2(size.x, size.y * 0.4)
+        ]
+    )
+    draw_colored_polygon(roof, Color("9a3b2e"))
+    draw_circle(body.get_center(), size.x * 0.14, Color("3b2a1c"))
+
+
+## Lucía's brass bell, hanging under the cab.
+func _draw_bell(top_middle: Vector2) -> void:
+    var sprite := Sprites.sprite("crane_bell")
+    var size := Vector2(18, 26)
+    if sprite != null:
+        draw_texture_rect(sprite, Rect2(top_middle - Vector2(size.x / 2.0, 0), size), false)
+        return
+    draw_line(top_middle, top_middle + Vector2(0, 6), Color("3b2a1c"), 1.5)
+    var bell := PackedVector2Array(
+        [
+            top_middle + Vector2(-3, 6),
+            top_middle + Vector2(3, 6),
+            top_middle + Vector2(size.x / 2.0, size.y - 4),
+            top_middle + Vector2(-size.x / 2.0, size.y - 4),
+        ]
+    )
+    draw_colored_polygon(bell, Color("d4a23a"))
+    draw_circle(top_middle + Vector2(0, size.y - 3), 2.5, Color("8a6a20"))
 
 
 ## Vera's knitted cover: stripes of wool around the top of the hook.

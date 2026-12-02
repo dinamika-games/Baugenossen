@@ -159,6 +159,8 @@ func _test_part_def_content() -> void:
     check(content.part("workbench").has_tag("table"), "a workbench is a table")
     check(content.part("kitchenette").has_tag("cooking"), "a little kitchen cooks")
     check(content.part("kitchenette").has_tag("hygiene"), "and washes")
+    check(content.part("bathtub").has_tag("hygiene"), "a bathtub washes")
+    check_equal(content.part("bunk_bed").tag_value("sleep_capacity"), 2, "a bunk bed sleeps two")
     check(content.part("door_wood").has_tag("traversable"), "a door is traversable")
     check(not content.part("wall_wood").has_tag("traversable"), "a wall is not")
     check(content.part("floor_wood").has_tag("walkable"), "a floor is walkable")

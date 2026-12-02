@@ -930,6 +930,63 @@ msgstr ""
 "Yuki hat für dich eine kleine Küche mit Herd und Spüle in einem gefunden: Ab jetzt steht sie im "
 "Lager, wo immer es Herde gibt."
 
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A bathtub"
+msgstr "Eine Badewanne"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+"sinks are given."
+msgstr ""
+"Olga hat dir die alte Badewanne aus dem Haus ihrer Mutter geschenkt: Ab jetzt steht sie im Lager, "
+"wo immer es Waschbecken gibt."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A birdhouse on the crane"
+msgstr "Ein Vogelhaus am Kran"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid "Kofi hung a birdhouse on the mast of your crane: a pair of sparrows already lives in it."
+msgstr "Kofi hat ein Vogelhaus an den Mast deines Krans gehängt: Ein Spatzenpaar wohnt schon darin."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A bell on the crane"
+msgstr "Eine Glocke am Kran"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid "Lucía hung a little brass bell under the cab of your crane. It rings in tune."
+msgstr ""
+"Lucía hat eine kleine Messingglocke unter die Kabine deines Krans gehängt. Sie klingt ganz rein."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A bunk bed"
+msgstr "Ein Etagenbett"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Nikola built a bunk bed like the one his grandchildren love: from now on, it waits in the yard "
+"wherever beds are given."
+msgstr ""
+"Nikola hat ein Etagenbett gebaut, wie es seine Enkel lieben: Ab jetzt steht es im Lager, wo immer "
+"es Betten gibt."
+
 #. the title of a project, a few words
 #: data/missions.json
 #, fuzzy
@@ -2003,6 +2060,30 @@ msgstr "Kleine Küche"
 #, fuzzy
 msgid "A stove and a sink in one."
 msgstr "Ein Herd und eine Spüle in einem."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bathtub"
+msgstr "Badewanne"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bathtub to wash in."
+msgstr "Eine Badewanne zum Waschen."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bunk bed"
+msgstr "Etagenbett"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Two beds, one above the other."
+msgstr "Zwei Betten übereinander."
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/residents.json

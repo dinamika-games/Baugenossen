@@ -670,6 +670,52 @@ def d_windsock(w, h):
     return [rect(w * 0.04, 0, w * 0.05, h, STEEL)] + stripes
 
 
+def d_bathtub(w, h):
+    return [
+        rect(w * 0.12, h * 0.85, w * 0.08, h * 0.15, "#c9a050"),
+        rect(w * 0.8, h * 0.85, w * 0.08, h * 0.15, "#c9a050"),
+        rect(w * 0.04, h * 0.42, w * 0.92, h * 0.45, "#f2f4f5", rx=30),
+        rect(w * 0.04, h * 0.42, w * 0.92, h * 0.07, "#ffffff"),
+        path(f"M{w * 0.1},{h * 0.42} V{h * 0.12} H{w * 0.2} V{h * 0.2}", "none", STEEL, 10),
+    ]
+
+
+def d_bunk_bed(w, h):
+    return [
+        rect(0, 0, w * 0.06, h, WOOD_DARK),
+        rect(w * 0.94, 0, w * 0.06, h, WOOD_DARK),
+        rect(0, h * 0.4, w, h * 0.08, WOOD),
+        rect(w * 0.06, h * 0.3, w * 0.88, h * 0.1, "#3f6fb5", rx=8),
+        rect(w * 0.08, h * 0.24, w * 0.2, h * 0.08, "#ffffff", rx=10),
+        rect(0, h * 0.88, w, h * 0.08, WOOD),
+        rect(w * 0.06, h * 0.78, w * 0.88, h * 0.1, "#b5523f", rx=8),
+        rect(w * 0.08, h * 0.72, w * 0.2, h * 0.08, "#ffffff", rx=10),
+        rect(0, h * 0.08, w, h * 0.05, WOOD),
+    ]
+
+
+def d_birdhouse(w, h):
+    return [
+        rect(0, h * 0.3, w * 0.08, h * 0.6, STEEL),
+        rect(w * 0.15, h * 0.35, w * 0.75, h * 0.6, WOOD_LIGHT),
+        poly([(w * 0.08, h * 0.4), (w * 0.52, 0), (w * 0.98, h * 0.4)], "#9a3b2e"),
+        circle(w * 0.52, h * 0.58, w * 0.12, "#3b2a1c"),
+        line(w * 0.52, h * 0.75, w * 0.52, h * 0.85, WOOD_DARK, 5),
+    ]
+
+
+def d_bell(w, h):
+    return [
+        line(w * 0.5, 0, w * 0.5, h * 0.2, OUTLINE, 4),
+        path(
+            f"M{w * 0.35},{h * 0.2} H{w * 0.65} Q{w * 0.75},{h * 0.3} {w * 0.8},{h * 0.75} "
+            f"L{w * 0.95},{h * 0.85} H{w * 0.05} L{w * 0.2},{h * 0.75} Q{w * 0.25},{h * 0.3} {w * 0.35},{h * 0.2} Z",
+            "#d4a23a",
+        ),
+        circle(w * 0.5, h * 0.9, w * 0.1, "#8a6a20"),
+    ]
+
+
 # --- the prompts -----------------------------------------------------------------------------
 
 # (id, final width px, final height px, drawing, description)
@@ -1245,6 +1291,58 @@ PROMPTS = [
                 "image (the game stands it on the jib), and a cone of fabric in orange and white stripes "
                 "hanging from a ring at its top, filled by the wind and blowing to the right, narrowing and "
                 "drooping a little towards its open end.",
+            ),
+        ],
+    },
+    {
+        "dir": "22_gifts_next_steps",
+        "title": "The residents' gifts of the next steps: bathtub, bunk bed, birdhouse, bell",
+        "intro": "Gifts which residents of the next steps give the player: Olga's bathtub and Nikola's "
+        "bunk bed (furniture for a side-view dollhouse cutaway: we look at the side of each piece, and "
+        "each stands on the **bottom edge** of its image; they must look as if they belong with the "
+        "bed and the sink which are already painted), and two decorations for the player's yellow tower "
+        "crane, seen from the side: Kofi's birdhouse, fixed to the side of the mast, and Lucía's little "
+        "brass bell, hanging under the cab. The game draws the decorations small, so they need bold "
+        "simple shapes. Asymmetric pieces face as in the reference (the game mirrors them).",
+        "sprites": [
+            (
+                "bathtub",
+                512,
+                256,
+                d_bathtub,
+                "Olga's old bathtub (4×2 cells): a white enamel clawfoot tub with a rounded rim, "
+                "standing on four little brass feet on the bottom edge, a curved steel tap rising at the "
+                "LEFT end, a hint of light-blue water and a few soap bubbles just below the rim.",
+            ),
+            (
+                "bunk_bed",
+                384,
+                512,
+                d_bunk_bed,
+                "Nikola's homemade bunk bed (3×4 cells): two wooden beds one above the other between "
+                "two tall dark-wood posts, the lower bed with a rust-red blanket, the upper one with a "
+                "blue blanket and a low guard rail, a white pillow at the LEFT of each, and a short "
+                "ladder of three rungs at the right end leading up to the upper bed. Friendly, a "
+                "little handmade.",
+            ),
+            (
+                "crane_birdhouse",
+                112,
+                144,
+                d_birdhouse,
+                "Kofi's wooden birdhouse: a short steel bracket at the very LEFT edge (the game fixes it "
+                "to the mast there), a light-wood box with a red pointed roof, a round dark entrance "
+                "hole with a little perch below it, and a small sparrow peeking out of the hole.",
+            ),
+            (
+                "crane_bell",
+                72,
+                104,
+                d_bell,
+                "Lucía's little brass bell: a short dark cord from the top centre to the top edge of the "
+                "image (the game hangs it there under the cab), a shiny golden-brass bell with a flared "
+                "rim, a soft highlight on its left side, and its round clapper just showing below the "
+                "rim.",
             ),
         ],
     },

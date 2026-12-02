@@ -179,6 +179,44 @@
         "kitchenette": 1
       },
       "joins": "stove_basic"
+    },
+    {
+      "id": "bathtub",
+      "resident_id": "olga",
+      "gratitude": 5,
+      "name": "A bathtub",
+      "given": "Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever sinks are given.",
+      "parts": {
+        "bathtub": 1
+      },
+      "joins": "sink_basic"
+    },
+    {
+      "id": "birdhouse",
+      "resident_id": "kofi",
+      "gratitude": 3,
+      "name": "A birdhouse on the crane",
+      "given": "Kofi hung a birdhouse on the mast of your crane: a pair of sparrows already lives in it.",
+      "look": "crane_birdhouse"
+    },
+    {
+      "id": "bell",
+      "resident_id": "lucia",
+      "gratitude": 3,
+      "name": "A bell on the crane",
+      "given": "Lucía hung a little brass bell under the cab of your crane. It rings in tune.",
+      "look": "crane_bell"
+    },
+    {
+      "id": "bunk_bed",
+      "resident_id": "nikola",
+      "gratitude": 5,
+      "name": "A bunk bed",
+      "given": "Nikola built a bunk bed like the one his grandchildren love: from now on, it waits in the yard wherever beds are given.",
+      "parts": {
+        "bunk_bed": 1
+      },
+      "joins": "bed_single"
     }
   ]
 }

@@ -1222,6 +1222,63 @@
           "dir": "sprites"
         }
       ]
+    },
+    {
+      "file": "Cozy Illustrated Home Essentials.png",
+      "sprites": [
+        {
+          "id": "bathtub",
+          "at": [
+            380,
+            300
+          ],
+          "size": [
+            512,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "bunk_bed",
+          "at": [
+            790,
+            400
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "crane_birdhouse",
+          "at": [
+            1440,
+            200
+          ],
+          "size": [
+            112,
+            144
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        },
+        {
+          "id": "crane_bell",
+          "at": [
+            75,
+            870
+          ],
+          "size": [
+            72,
+            104
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        }
+      ]
     }
   ]
 }
