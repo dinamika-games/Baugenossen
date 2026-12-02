@@ -103,6 +103,38 @@
       "hair": 0,
       "clothing": 5,
       "hand": "caveat"
+    },
+    {
+      "id": "olga",
+      "name": "Olga",
+      "skin": 0,
+      "hair": 2,
+      "clothing": 5,
+      "hand": "caveat"
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi",
+      "skin": 5,
+      "hair": 0,
+      "clothing": 3,
+      "hand": "pangolin"
+    },
+    {
+      "id": "lucia",
+      "name": "Lucía",
+      "skin": 1,
+      "hair": 1,
+      "clothing": 0,
+      "hand": "bad_script"
+    },
+    {
+      "id": "jovan",
+      "name": "Jovan",
+      "skin": 0,
+      "hair": 4,
+      "clothing": 1,
+      "hand": "shantell"
     }
   ]
 }

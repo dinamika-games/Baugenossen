@@ -14,7 +14,7 @@ class Seal:
     extends Control
 
     func _init() -> void:
-        custom_minimum_size = Vector2(24, 24)
+        custom_minimum_size = Vector2(20, 20)
         mouse_filter = Control.MOUSE_FILTER_IGNORE
 
     func _draw() -> void:
@@ -63,7 +63,7 @@ func _ready() -> void:
 
 ## The title, the stamps and the solved projects.
 func _stamps_panel(content: ContentDb, progress: Progress) -> Control:
-    var box := Ui.vbox(8)
+    var box := Ui.vbox(4)
     box.custom_minimum_size.x = 430
     var current := Recognition.title(progress, content)
     box.add_child(
@@ -123,7 +123,7 @@ func _stamp_line(content: ContentDb, progress: Progress, mission_id: String) -> 
             tr("{project}: {fulfilled} of {wishes} {wishes|wish|wishes}"),
             {"project": tr(mission["title"]), "fulfilled": fulfilled, "wishes": wishes.size()}
         ),
-        15,
+        14,
         true
     )
     text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -134,7 +134,7 @@ func _stamp_line(content: ContentDb, progress: Progress, mission_id: String) -> 
 ## A card for every resident the player met.
 func _residents_grid(content: ContentDb, progress: Progress) -> Control:
     var grid := GridContainer.new()
-    grid.columns = 2
+    grid.columns = 3
     grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     grid.add_theme_constant_override("h_separation", 12)
     grid.add_theme_constant_override("v_separation", 4)
@@ -149,7 +149,7 @@ func _resident_card(
     content: ContentDb, resident_id: String, thanks: Dictionary, given: Array[Dictionary]
 ) -> Control:
     var box := Ui.vbox(0)
-    box.custom_minimum_size.x = 330
+    box.custom_minimum_size.x = 200
     var amount := int(thanks.get(resident_id, 0))
     box.add_child(
         Ui.label(
@@ -157,12 +157,14 @@ func _resident_card(
                 tr("{name}: {amount} {amount|thank you|thank-yous}"),
                 {"name": tr(content.residents[resident_id]["name"]), "amount": amount}
             ),
-            20
+            18,
+            true
         )
     )
     # NOTE (mristin):
     # The gifts of a resident share a line (wrapped), and the cards stand
-    # close, so that the cards of everyone met fit on the screen.
+    # close, three in a row, so that the cards of everyone met fit on the
+    # screen.
     var names: Array[String] = []
     for gift in given:
         if str(gift["resident_id"]) == resident_id:

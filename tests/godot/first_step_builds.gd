@@ -1,11 +1,13 @@
 extends RefCounted
-## Build the sample solutions of the first steps after the tutorial, two
-## designs of each (DESIGN.md, 5.3), with the placements of [SampleBuilds].
+## Build the sample solutions of the first steps after the tutorial and of
+## the next steps to the first home (in [NextStepBuilds]), two designs of
+## each (DESIGN.md, 5.3), with the placements of [SampleBuilds].
 
 const SampleBuilds := preload("res://tests/godot/sample_builds.gd")
+const NextStepBuilds := preload("res://tests/godot/next_step_builds.gd")
 
-## The first steps after the tutorial, two designs each (DESIGN.md, 5.3): the
-## mission ID -> the methods which build a solution on a new site.
+## The first and the next steps after the tutorial, two designs each
+## (DESIGN.md, 5.3): the mission ID -> the methods which build a solution on a new site.
 const FIRST_STEPS := {
     "lunch_outside": ["lunch_with_bench", "lunch_with_chairs"],
     "wind_wall": ["wind_wall_with_bench", "wind_wall_with_chairs"],
@@ -13,15 +15,22 @@ const FIRST_STEPS := {
     "painting_hut": ["hut", "hut_with_table"],
     "night_room": ["night_room", "night_room_wide"],
     "little_kitchen": ["little_kitchen", "little_kitchen_reversed"],
+    "washroom": ["washroom", "washroom_first"],
+    "bird_lookout": ["lookout", "lookout_with_chairs"],
+    "room_upstairs": ["room_upstairs", "room_up_the_ladder"],
+    "summer_bedrooms": ["bedrooms_side_by_side", "bedrooms_upstairs"],
 }
 
 var builds: SampleBuilds
 var content: ContentDb
+## The designs of the next steps (M08-M11).
+var next: NextStepBuilds
 
 
 func _init(db: ContentDb) -> void:
     content = db
     builds = SampleBuilds.new(db)
+    next = NextStepBuilds.new(builds)
 
 
 ## Build every sample solution of the mission on its own new site.
@@ -29,7 +38,8 @@ func solutions(mission_id: String) -> Array[WorldGrid]:
     var grids: Array[WorldGrid] = []
     for method in FIRST_STEPS.get(mission_id, []):
         var grid := builds.new_site(str(content.mission(mission_id)["site_id"]))
-        call(method, grid)
+        var target: Object = self if has_method(method) else next
+        target.call(method, grid)
         grids.append(grid)
     return grids
 

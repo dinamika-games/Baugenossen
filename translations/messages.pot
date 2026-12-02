@@ -989,6 +989,164 @@ msgstr ""
 
 #. the title of a project, a few words
 #: data/missions.json
+msgid "A Bedroom and a Washroom"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
+"a door of its own, a little washroom with a toilet and a sink. A wall with a door between them "
+"makes two rooms of one."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "No more crossing the yard in my slippers. Thank you!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid ""
+"A bedroom of at least 18 cells with a bed, and a washroom of at least 12 cells with a toilet and a"
+" sink ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A lamp in each of the two rooms ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "A Lookout for the Birds"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Kofi watches the birds over the meadow and would love a lookout one storey up, with seats for two."
+" A floor laid across the tops of two walls makes the platform, and a ladder leads up to it."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "This morning I saw a kingfisher from up here. Come and look!"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+msgid "the lookout"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "Seats for {required} people up on the lookout ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A lamp up on the lookout ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A tree beside the lookout ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "A Bedroom Upstairs"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Lucía teaches the cello and would love to sleep above her lessons: a house of two storeys with a "
+"seat downstairs and, on a floor across the walls, a bedroom with a bed. Stairs lead up inside the "
+"house."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "My students play downstairs, and upstairs I sleep like a baby. Thank you!"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+msgid "upstairs"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+msgid "downstairs"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A bedroom of at least 18 cells ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A bed upstairs, inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A seat downstairs, inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A window upstairs ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A lamp upstairs, inside ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
+msgid "Two Bedrooms for the Summer"
+msgstr ""
+
+#. the problem of the residents, two short sentences
+#: data/missions.json
+msgid ""
+"Jovan's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
+"table with seats for three, where everyone eats together. The big plot has room for it: side by "
+"side, or one above the other."
+msgstr ""
+
+#. what the residents say after moving in, one or two short sentences
+#: data/missions.json
+msgid "The children have arrived, and everyone has a bed. What a summer this will be!"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "Two bedrooms of at least 18 cells, each with a bed ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "Seats for {required} inside ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A lamp in each bedroom ({current} of {required})"
+msgstr ""
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+msgid "A tree and green outside ({current} of {required})"
+msgstr ""
+
+#. the title of a project, a few words
+#: data/missions.json
 msgid "The First Home"
 msgstr ""
 
@@ -1517,6 +1675,26 @@ msgstr ""
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/residents.json
 msgid "Fatima"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Olga"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Kofi"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Lucía"
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/residents.json
+msgid "Jovan"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)

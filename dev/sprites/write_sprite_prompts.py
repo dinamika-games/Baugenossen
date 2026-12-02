@@ -1248,6 +1248,55 @@ PROMPTS = [
             ),
         ],
     },
+    {
+        "dir": "21_residents_next_steps",
+        "title": "Residents of the next steps: Olga, Kofi, Lucía, Jovan",
+        "intro": "Four more residents of the housing cooperative, who ask for the levels between the small "
+        "home and the first home. They must look as if they belong with the residents already painted: "
+        "**side view, walking to the RIGHT**, standing pose, full body, feet on the bottom edge of the "
+        "image. Each person is about 2.6 cells tall (333 px) in an image of 128×384. Chunky, simple "
+        "proportions (a big head, a simple body), readable at 80 px tall. Each person must be clearly "
+        "different: their own hairstyle, clothing shape and accessories, and the colours given. "
+        "Diverse, warm, respectful; no caricature.",
+        "sprites": [
+            (
+                "resident_olga",
+                128,
+                384,
+                d_person(0, 2, 5),
+                "Olga: a woman in her fifties who swims in the lake every morning; light skin `#f5d0b0`, "
+                "blond hair `#c9a050` in a braid wound around her head, a teal knitted cardigan `#3f8f9a` "
+                "over a long skirt, a rolled striped towel under her arm.",
+            ),
+            (
+                "resident_kofi",
+                128,
+                384,
+                d_person(5, 0, 3),
+                "Kofi: a young man who watches birds; deep brown skin `#5a3520`, short black hair "
+                "`#2b1d14`, an ochre-yellow field jacket `#c79a2b` with many pockets, a pair of "
+                "binoculars on a strap round his neck, sturdy boots.",
+            ),
+            (
+                "resident_lucia",
+                128,
+                384,
+                d_person(1, 1, 0),
+                "Lucía: a cello teacher in her thirties; light-tan skin `#e0ac83`, brown wavy hair "
+                "`#6b4423` to her shoulders, a blue dress `#3f6fb5`, a cello case on her back (its neck "
+                "rising above her shoulder).",
+            ),
+            (
+                "resident_jovan",
+                128,
+                384,
+                d_person(0, 4, 1),
+                "Jovan: a grandfather; light skin `#f5d0b0`, grey-white hair `#d8d8d8` and a short grey "
+                "moustache, a rust-red cardigan `#b5523f` over a shirt, a flat cap, a little paper kite "
+                "for his grandchildren in one hand.",
+            ),
+        ],
+    },
 ]
 
 

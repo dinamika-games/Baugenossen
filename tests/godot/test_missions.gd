@@ -24,6 +24,7 @@ func _run() -> void:
     _test_place_to_sit()
     _test_first_steps()
     _test_first_steps_failures()
+    _test_next_steps_failures()
     _test_first_home_layouts()
     _test_first_home_failures()
     _test_garden_and_workshop()
@@ -249,6 +250,46 @@ func _test_first_steps_failures() -> void:
     report = MissionEvaluator.evaluate(hut, lamp_outside)
     check_equal(_failed_ids(report), ["lamp"] as Array[String], "a lamp outside the hut fails")
     check_equal(_result(report, "lamp")["hint_key"], "HINT_NOT_INDOORS", "as it is outdoors")
+
+
+## The levels between the small home and the first home fail for what they
+## teach: the inner wall, the ladder up and the bed upstairs.
+func _test_next_steps_failures() -> void:
+    var one_room := builds.new_site("meadow_20_12")
+    steps.next.washroom(one_room)
+    one_room.remove_instance(one_room.at(WorldGrid.SLOT_EDGE_V, Vector2i(10, 0)))
+    one_room.remove_instance(one_room.at(WorldGrid.SLOT_EDGE_V, Vector2i(10, 4)))
+    var report := MissionEvaluator.evaluate(content.mission("washroom"), one_room)
+    check_equal(_failed_ids(report), ["rooms"] as Array[String], "one room is not two")
+    check_equal(_result(report, "rooms")["current"], 1, "it counts as one of them")
+
+    var lookout := content.mission("bird_lookout")
+    var no_ladder := builds.new_site("meadow_20_12")
+    steps.next.lookout(no_ladder)
+    no_ladder.remove_instance(no_ladder.at(WorldGrid.SLOT_CELLS, Vector2i(4, 0)))
+    report = MissionEvaluator.evaluate(lookout, no_ladder)
+    check_equal(_failed_ids(report), ["seats"] as Array[String], "a lookout without a ladder")
+    check_equal(_result(report, "seats")["hint_key"], "HINT_UNREACHABLE", "can not be climbed")
+    var on_the_ground := builds.new_site("meadow_20_12")
+    builds.place(on_the_ground, "bench_basic", 4, 0)
+    report = MissionEvaluator.evaluate(lookout, on_the_ground)
+    check_equal(_failed_ids(report), ["seats"] as Array[String], "a bench on the ground fails")
+
+    var downstairs := builds.new_site("meadow_20_12")
+    steps.next.room_upstairs(downstairs)
+    downstairs.remove_instance(downstairs.at(WorldGrid.SLOT_CELLS, Vector2i(5, 6)))
+    downstairs.remove_instance(downstairs.at(WorldGrid.SLOT_CELLS, Vector2i(6, 0)))
+    builds.place(downstairs, "bed_single", 6, 0)
+    report = MissionEvaluator.evaluate(content.mission("room_upstairs"), downstairs)
+    check_equal(_failed_ids(report), ["bed"] as Array[String], "a bed downstairs fails")
+
+    var shared := builds.new_site("flat_40_24")
+    steps.next.bedrooms_side_by_side(shared)
+    shared.remove_instance(shared.at(WorldGrid.SLOT_EDGE_V, Vector2i(12, 0)))
+    shared.remove_instance(shared.at(WorldGrid.SLOT_EDGE_V, Vector2i(12, 4)))
+    report = MissionEvaluator.evaluate(content.mission("summer_bedrooms"), shared)
+    check_equal(_failed_ids(report), ["bedrooms"] as Array[String], "two beds in one room fail")
+    check_equal(_result(report, "bedrooms")["hint_key"], "HINT_DISTINCT_ROOMS", "as one room")
 
 
 func _test_first_home_layouts() -> void:

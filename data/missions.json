@@ -545,6 +545,404 @@
       }
     },
     {
+      "id": "washroom",
+      "title": "A Bedroom and a Washroom",
+      "brief": "Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind a door of its own, a little washroom with a toilet and a sink. A wall with a door between them makes two rooms of one.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "olga"
+      ],
+      "prerequisite_ids": [
+        "little_kitchen"
+      ],
+      "estimated_placements": 13,
+      "thanks": "No more crossing the yard in my slippers. Thank you!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "olga"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "rooms",
+          "type": "distinct_rooms_with_tags",
+          "text": "A bedroom of at least 18 cells with a bed, and a washroom of at least 12 cells with a toilet and a sink ({current} of {required})",
+          "requirements": [
+            {
+              "tags": [
+                "sleep_capacity"
+              ],
+              "minimum_area": 18
+            },
+            {
+              "tags": [
+                "toilet",
+                "hygiene"
+              ],
+              "minimum_area": 12
+            }
+          ]
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "lamps",
+          "type": "distinct_rooms_with_tags",
+          "text": "A lamp in each of the two rooms ({current} of {required})",
+          "requirements": [
+            {
+              "tags": [
+                "lighting"
+              ]
+            },
+            {
+              "tags": [
+                "lighting"
+              ]
+            }
+          ],
+          "gratitude": 2
+        },
+        {
+          "id": "tree",
+          "type": "usable_tag_count",
+          "text": "A tree outside ({current} of {required})",
+          "tag": "tree",
+          "minimum": 1,
+          "reachable": false,
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "door_wood": 2,
+        "wall_short": 2,
+        "wall_wood": 1,
+        "roof_flat": 6,
+        "bed_single": 1,
+        "toilet_basic": 1,
+        "sink_basic": 1,
+        "lamp_basic": 2,
+        "window_basic": 1,
+        "tree_small": 1
+      }
+    },
+    {
+      "id": "bird_lookout",
+      "title": "A Lookout for the Birds",
+      "brief": "Kofi watches the birds over the meadow and would love a lookout one storey up, with seats for two. A floor laid across the tops of two walls makes the platform, and a ladder leads up to it.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "kofi"
+      ],
+      "prerequisite_ids": [
+        "washroom"
+      ],
+      "estimated_placements": 6,
+      "thanks": "This morning I saw a kingfisher from up here. Come and look!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "kofi"
+        }
+      ],
+      "zones": {
+        "up": {
+          "rect": [
+            0,
+            6,
+            20,
+            6
+          ],
+          "name": "the lookout"
+        }
+      },
+      "mandatory_objectives": [
+        {
+          "id": "seats",
+          "type": "usable_tag_count",
+          "text": "Seats for {required} people up on the lookout ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 2,
+          "zone": "up"
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "lamp",
+          "type": "usable_tag_count",
+          "text": "A lamp up on the lookout ({current} of {required})",
+          "tag": "lighting",
+          "minimum": 1,
+          "zone": "up",
+          "gratitude": 2
+        },
+        {
+          "id": "tree",
+          "type": "usable_tag_count",
+          "text": "A tree beside the lookout ({current} of {required})",
+          "tag": "tree",
+          "minimum": 1,
+          "reachable": false,
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "wall_wood": 2,
+        "floor_wood": 4,
+        "ladder_basic": 1,
+        "bench_basic": 1,
+        "chair_basic": 2,
+        "lamp_basic": 1,
+        "tree_small": 1
+      }
+    },
+    {
+      "id": "room_upstairs",
+      "title": "A Bedroom Upstairs",
+      "brief": "Lucía teaches the cello and would love to sleep above her lessons: a house of two storeys with a seat downstairs and, on a floor across the walls, a bedroom with a bed. Stairs lead up inside the house.",
+      "site_id": "meadow_20_12",
+      "requester_ids": [
+        "lucia"
+      ],
+      "prerequisite_ids": [
+        "bird_lookout"
+      ],
+      "estimated_placements": 22,
+      "thanks": "My students play downstairs, and upstairs I sleep like a baby. Thank you!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "lucia"
+        }
+      ],
+      "zones": {
+        "upstairs": {
+          "rect": [
+            0,
+            6,
+            20,
+            6
+          ],
+          "name": "upstairs"
+        },
+        "downstairs": {
+          "rect": [
+            0,
+            0,
+            20,
+            6
+          ],
+          "name": "downstairs"
+        }
+      },
+      "mandatory_objectives": [
+        {
+          "id": "bedroom",
+          "type": "room_with_tags",
+          "text": "A bedroom of at least 18 cells ({current} of {required})",
+          "tags": [
+            "sleep_capacity"
+          ],
+          "minimum_count": 1,
+          "minimum_area": 18
+        },
+        {
+          "id": "bed",
+          "type": "usable_tag_count",
+          "text": "A bed upstairs, inside ({current} of {required})",
+          "tag": "sleep_capacity",
+          "minimum": 1,
+          "indoors": true,
+          "zone": "upstairs"
+        },
+        {
+          "id": "seat",
+          "type": "usable_tag_count",
+          "text": "A seat downstairs, inside ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 1,
+          "indoors": true,
+          "zone": "downstairs"
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "window",
+          "type": "usable_tag_count",
+          "text": "A window upstairs ({current} of {required})",
+          "tag": "daylight",
+          "minimum": 1,
+          "indoors": true,
+          "reachable": false,
+          "count_instances": true,
+          "zone": "upstairs",
+          "gratitude": 2
+        },
+        {
+          "id": "lamp",
+          "type": "usable_tag_count",
+          "text": "A lamp upstairs, inside ({current} of {required})",
+          "tag": "lighting",
+          "minimum": 1,
+          "indoors": true,
+          "zone": "upstairs",
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "door_wood": 1,
+        "wall_short": 1,
+        "wall_wood": 3,
+        "floor_wood": 6,
+        "roof_flat": 6,
+        "stairs_basic": 1,
+        "ladder_basic": 1,
+        "bed_single": 1,
+        "table_basic": 1,
+        "chair_basic": 2,
+        "lamp_basic": 2,
+        "window_basic": 1
+      }
+    },
+    {
+      "id": "summer_bedrooms",
+      "title": "Two Bedrooms for the Summer",
+      "brief": "Jovan's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a table with seats for three, where everyone eats together. The big plot has room for it: side by side, or one above the other.",
+      "site_id": "flat_40_24",
+      "requester_ids": [
+        "jovan"
+      ],
+      "prerequisite_ids": [
+        "room_upstairs"
+      ],
+      "estimated_placements": 26,
+      "thanks": "The children have arrived, and everyone has a bed. What a summer this will be!",
+      "gratitude": 3,
+      "npc_spawn_defs": [
+        {
+          "resident_id": "jovan"
+        }
+      ],
+      "zones": {},
+      "mandatory_objectives": [
+        {
+          "id": "bedrooms",
+          "type": "distinct_rooms_with_tags",
+          "text": "Two bedrooms of at least 18 cells, each with a bed ({current} of {required})",
+          "requirements": [
+            {
+              "tags": [
+                "sleep_capacity"
+              ],
+              "minimum_area": 18
+            },
+            {
+              "tags": [
+                "sleep_capacity"
+              ],
+              "minimum_area": 18
+            }
+          ]
+        },
+        {
+          "id": "table",
+          "type": "usable_tag_count",
+          "text": "A table inside ({current} of {required})",
+          "tag": "table",
+          "minimum": 1,
+          "indoors": true
+        },
+        {
+          "id": "seats",
+          "type": "usable_tag_count",
+          "text": "Seats for {required} inside ({current} of {required})",
+          "tag": "seat_capacity",
+          "minimum": 3,
+          "indoors": true
+        },
+        {
+          "id": "supported",
+          "type": "no_unsupported_parts",
+          "text": "Everything stands safely"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "lamps",
+          "type": "distinct_rooms_with_tags",
+          "text": "A lamp in each bedroom ({current} of {required})",
+          "requirements": [
+            {
+              "tags": [
+                "sleep_capacity",
+                "lighting"
+              ]
+            },
+            {
+              "tags": [
+                "sleep_capacity",
+                "lighting"
+              ]
+            }
+          ],
+          "gratitude": 2
+        },
+        {
+          "id": "garden",
+          "type": "all_of",
+          "text": "A tree and green outside ({current} of {required})",
+          "objectives": [
+            {
+              "id": "garden_tree",
+              "type": "usable_tag_count",
+              "text": "A tree ({current} of {required})",
+              "tag": "tree",
+              "minimum": 1,
+              "reachable": false
+            },
+            {
+              "id": "garden_green",
+              "type": "green_area",
+              "text": "{required} cells of green ({current} of {required})",
+              "minimum_cells": 4
+            }
+          ],
+          "gratitude": 2
+        }
+      ],
+      "parts": {
+        "door_wood": 2,
+        "wall_short": 2,
+        "wall_wood": 3,
+        "floor_wood": 6,
+        "roof_flat": 8,
+        "stairs_basic": 1,
+        "bed_single": 2,
+        "table_basic": 1,
+        "chair_basic": 3,
+        "lamp_basic": 2,
+        "tree_small": 1,
+        "grass_patch": 2
+      }
+    },
+    {
       "id": "first_home",
       "title": "The First Home",
       "brief": "Tomás and Amina need a weatherproof home: somewhere to sleep, cook, eat, wash and use the toilet, all under one roof. One storey or two: it is up to you.",
@@ -554,7 +952,7 @@
         "amina"
       ],
       "prerequisite_ids": [
-        "little_kitchen"
+        "summer_bedrooms"
       ],
       "estimated_placements": 45,
       "thanks": "A home of our own, and it is dry and warm. Thank you!",
