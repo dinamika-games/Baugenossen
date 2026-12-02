@@ -1250,7 +1250,7 @@ PROMPTS = [
     },
     {
         "dir": "21_residents_next_steps",
-        "title": "Residents of the next steps: Olga, Kofi, Lucía, Jovan",
+        "title": "Residents of the next steps: Olga, Kofi, Lucía, Nikola",
         "intro": "Four more residents of the housing cooperative, who ask for the levels between the small "
         "home and the first home. They must look as if they belong with the residents already painted: "
         "**side view, walking to the RIGHT**, standing pose, full body, feet on the bottom edge of the "
@@ -1287,11 +1287,11 @@ PROMPTS = [
                 "rising above her shoulder).",
             ),
             (
-                "resident_jovan",
+                "resident_nikola",
                 128,
                 384,
                 d_person(0, 4, 1),
-                "Jovan: a grandfather; light skin `#f5d0b0`, grey-white hair `#d8d8d8` and a short grey "
+                "Nikola: a grandfather; light skin `#f5d0b0`, grey-white hair `#d8d8d8` and a short grey "
                 "moustache, a rust-red cardigan `#b5523f` over a shirt, a flat cap, a little paper kite "
                 "for his grandchildren in one hand.",
             ),

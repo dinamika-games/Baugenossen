@@ -1115,7 +1115,7 @@ msgstr ""
 #. the problem of the residents, two short sentences
 #: data/missions.json
 msgid ""
-"Jovan's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
+"Nikola's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
 "table with seats for three, where everyone eats together. The big plot has room for it: side by "
 "side, or one above the other."
 msgstr ""
@@ -1694,7 +1694,7 @@ msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/residents.json
-msgid "Jovan"
+msgid "Nikola"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)

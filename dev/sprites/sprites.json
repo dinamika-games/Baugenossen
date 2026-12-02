@@ -1141,6 +1141,87 @@
           "dir": "sprites"
         }
       ]
+    },
+    {
+      "file": "Cozy Character Sprite Sheet.png",
+      "sprites": [
+        {
+          "id": "resident_olga",
+          "at": [
+            190,
+            700
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_kofi",
+          "at": [
+            540,
+            700
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_lucia",
+          "at": [
+            900,
+            700
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        },
+        {
+          "id": "resident_nikola",
+          "at": [
+            1260,
+            700
+          ],
+          "size": [
+            128,
+            384
+          ],
+          "fit": "bottom",
+          "into": [
+            0,
+            0.1328,
+            1,
+            1
+          ],
+          "dir": "sprites"
+        }
+      ]
     }
   ]
 }

@@ -824,10 +824,10 @@
     {
       "id": "summer_bedrooms",
       "title": "Two Bedrooms for the Summer",
-      "brief": "Jovan's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a table with seats for three, where everyone eats together. The big plot has room for it: side by side, or one above the other.",
+      "brief": "Nikola's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a table with seats for three, where everyone eats together. The big plot has room for it: side by side, or one above the other.",
       "site_id": "flat_40_24",
       "requester_ids": [
-        "jovan"
+        "nikola"
       ],
       "prerequisite_ids": [
         "room_upstairs"
@@ -837,7 +837,7 @@
       "gratitude": 3,
       "npc_spawn_defs": [
         {
-          "resident_id": "jovan"
+          "resident_id": "nikola"
         }
       ],
       "zones": {},

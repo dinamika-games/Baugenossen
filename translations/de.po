@@ -1398,11 +1398,11 @@ msgstr "Zwei Schlafzimmer für den Sommer"
 #: data/missions.json
 #, fuzzy
 msgid ""
-"Jovan's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
+"Nikola's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
 "table with seats for three, where everyone eats together. The big plot has room for it: side by "
 "side, or one above the other."
 msgstr ""
-"Jovans Enkel kommen den ganzen Sommer. Er braucht zwei Schlafzimmer mit je einem Bett und einen "
+"Nikolas Enkel kommen den ganzen Sommer. Er braucht zwei Schlafzimmer mit je einem Bett und einen "
 "Tisch mit Sitzplätzen für drei, an dem alle zusammen essen. Das große Grundstück hat Platz dafür: "
 "nebeneinander oder übereinander."
 
@@ -2103,8 +2103,8 @@ msgstr "Lucía"
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/residents.json
 #, fuzzy
-msgid "Jovan"
-msgstr "Jovan"
+msgid "Nikola"
+msgstr "Nikola"
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/sites.json
