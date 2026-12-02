@@ -115,17 +115,22 @@ Both scripts check on the page that each source is still under its license. List
 
 * **A part**: add it to `data/parts.json` (the layer, the footprint, the tags, the support rule, the requirements for advanced parts), its name and description in English (run `dev/translations/extract.py` afterwards), and its sprite `assets/parts/<visual_id>.png` (see "Sprites"; `PartArt.draw_part` draws a placeholder for a part without one).
 * **A mission**: add it to `data/missions.json` with only implemented objective types (see `Objectives.TYPES`), its texts in English (run `dev/translations/extract.py` afterwards), and at least two sample solutions and the failures to `tests/godot/sample_builds.gd` and `test_missions.gd` before making it selectable (DESIGN.md, 5.4).
-## Exports
 
-`export_presets.cfg` exports the game for Linux, Windows and macOS into `build/` (ignored by Git), with the icon; it needs the export templates of Godot 4.6.2 .NET (Editor → Manage Export Templates):
+## Packaging
+
+`export_presets.cfg` exports the game for Linux, Windows and macOS into `build/` (ignored by Git), with the icon; it needs the export templates of Godot 4.6.2 .NET (Editor → Manage Export Templates). Package with:
 
 ```
-$GODOT --headless --path . --export-release Linux build/linux/Baugenossen.x86_64
-$GODOT --headless --path . --export-release Windows build/windows/Baugenossen.exe
-$GODOT --headless --path . --export-release macOS build/macos/Baugenossen.zip
+venv/bin/python dev/package.py
 ```
 
-The data files (`data/*.json`) are not resources, so the presets include them explicitly. Godot writes the icon into the Windows executable itself (no rcedit needed). The macOS app is signed ad hoc, not notarized, and asks for the camera with `privacy/camera_usage_description`.
+Pass `--platforms` to package only some, e.g., `--platforms linux`.
+The script exports the presets, adds `LICENSE`, `THIRD_PARTY_NOTICES.md` and the licenses of Godot and the fonts (`licenses/`), of the models and of ONNX Runtime to every package, and copies the camera extension next to the Windows executable: Godot 4.6 has no camera on Windows, and the game loads the extension from there itself (see `addons/CameraServerExtension/CameraServerExtension.gdextension` and `VisionService.StartCameraExtension`).
+Export with the script rather than from the editor, or the Windows package has no camera.
+It fails if Godot reports an error (Godot exits with zero even if it fails to build the C# part) or a package misses ONNX Runtime.
+It zips every package into `dist/baugenossen-<version>-<platform>.zip` (ignored by Git), with the version from `config/version` of `project.godot`.
+
+The data files (`data/*.json`) are not resources, so the presets include them explicitly. Godot writes the icon into the Windows executable itself (no rcedit needed). The macOS app asks for the camera with `privacy/camera_usage_description`; `dev/package.py` signs it only ad hoc, and the publishing signs and notarizes it (see "Releasing").
 
 On Linux, install an export for yourself with its launcher in the applications menu (`dev/packaging/linux/baugenossen.desktop`, with the paths filled in) and the icon in the icon theme:
 
@@ -135,6 +140,15 @@ dev/packaging/linux/install.sh --uninstall
 ```
 
 The launcher groups the game's window by its class, `Baugenossen` (Godot sets it to the project's name).
+
+## Releasing
+
+1. Bump `config/version` in `project.godot` and `application/short_version` and `application/version` of the macOS preset in `export_presets.cfg`.
+2. Publish a GitHub release with the tag `v<version>` (e.g., `v1.0.0`).
+   The workflow `.github/workflows/publish.yaml` packages the game and attaches the zips to the release (`dev/package.py --upload <tag>`, which fails if the tag does not match the version).
+   Then it signs the macOS app with the Developer ID of Dinamika Games, notarizes it with Apple, staples the ticket and replaces the macOS zip of the release with it, with the shared workflow `notarize-macos.yml` of [dinamika-games/.github](https://github.com/dinamika-games/.github) (the certificate and the API key are secrets of the organization).
+
+Run the workflow by hand (Actions, Publish, Run workflow) without a tag for a dry run: it only uploads the zips as the artifact `packages` of the run, and the notarized macOS zip as `packages-notarized`.
 
 ## Sprites
 
