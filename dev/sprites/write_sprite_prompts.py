@@ -5,8 +5,9 @@ at most 20 attachments). The references are drawn after the placeholder art of t
 (scenes/art/part_art.gd), at the size which the prompts ask for: 128 pixels per grid cell.
 cut_sprites.py cuts the paintings into the game's sprites.
 
-Run: venv/bin/python dev/sprites/write_sprite_prompts.py [<output directory>]
-(default ~/Downloads/baugenossen; needs inkscape to render the SVGs).
+Run: venv/bin/python dev/sprites/write_sprite_prompts.py [<output directory> [<prompt directory>...]]
+(default ~/Downloads/baugenossen; needs inkscape to render the SVGs). With prompt directories, only
+those are written, and the README keeps the index of the others.
 """
 
 import math
@@ -608,6 +609,67 @@ def d_note(w, h):
     ]
 
 
+def d_workbench(w, h):
+    return [
+        rect(w * 0.05, h * 0.45, w * 0.06, h * 0.55, WOOD_DARK),
+        rect(w * 0.89, h * 0.45, w * 0.06, h * 0.55, WOOD_DARK),
+        rect(w * 0.05, h * 0.78, w * 0.9, h * 0.06, WOOD_DARK),
+        rect(0, h * 0.36, w, h * 0.12, WOOD_LIGHT),
+        rect(w * 0.88, h * 0.26, w * 0.1, h * 0.12, STEEL),
+        rect(w * 0.2, h * 0.27, w * 0.25, h * 0.06, "#d9483b", rx=4),
+        rect(w * 0.6, h * 0.31, w * 0.18, h * 0.05, STEEL),
+    ]
+
+
+def d_bed_double(w, h):
+    return [
+        rect(0, h * 0.55, w, h * 0.3, WOOD),
+        rect(0, h * 0.4, w * 0.94, h * 0.2, "#e0a030", rx=8),
+        rect(w * 0.04, h * 0.3, w * 0.16, h * 0.14, "#ffffff", rx=10),
+        rect(w * 0.14, h * 0.27, w * 0.16, h * 0.14, "#ffffff", rx=10),
+        rect(0, h * 0.1, w * 0.05, h * 0.9, WOOD_DARK),
+        rect(w * 0.95, h * 0.4, w * 0.05, h * 0.6, WOOD_DARK),
+    ]
+
+
+def d_kitchenette(w, h):
+    return [
+        rect(w * 0.02, h * 0.45, w * 0.96, h * 0.55, "#efe2c8"),
+        rect(w * 0.06, h * 0.55, w * 0.38, h * 0.38, "#3a3a3a", rx=6),
+        rect(w * 0.56, h * 0.6, w * 0.18, h * 0.32, "none", "#00000044", 2),
+        rect(w * 0.76, h * 0.6, w * 0.18, h * 0.32, "none", "#00000044", 2),
+        rect(0, h * 0.4, w, h * 0.07, WOOD_LIGHT),
+        rect(w * 0.08, h * 0.35, w * 0.14, h * 0.05, "#4a4a4a"),
+        rect(w * 0.26, h * 0.35, w * 0.14, h * 0.05, "#4a4a4a"),
+        rect(w * 0.6, h * 0.4, w * 0.3, h * 0.06, "#b8c6cf", rx=6),
+        path(f"M{w * 0.72},{h * 0.4} V{h * 0.18} H{w * 0.8} V{h * 0.24}", "none", STEEL, 10),
+    ]
+
+
+def d_lantern(w, h):
+    return [
+        line(w * 0.5, 0, w * 0.5, h * 0.18, OUTLINE, 4),
+        rect(w * 0.3, h * 0.15, w * 0.4, h * 0.07, "#3a3a3a", rx=3),
+        f'<ellipse cx="{w * 0.5:.1f}" cy="{h * 0.52:.1f}" rx="{w * 0.46:.1f}" ry="{h * 0.3:.1f}" '
+        f'fill="#e8743b" stroke="{OUTLINE}" stroke-width="3"/>',
+        line(w * 0.06, h * 0.52, w * 0.94, h * 0.52, "#c45a2a", 3),
+        rect(w * 0.3, h * 0.8, w * 0.4, h * 0.07, "#3a3a3a", rx=3),
+        line(w * 0.5, h * 0.87, w * 0.5, h, "#d9483b", 4),
+    ]
+
+
+def d_windsock(w, h):
+    stripes = []
+    for i in range(5):
+        x0 = w * (0.12 + 0.17 * i)
+        x1 = x0 + w * 0.17
+        top0, top1 = h * (0.12 + 0.04 * i), h * (0.12 + 0.04 * (i + 1))
+        bot0, bot1 = h * (0.62 - 0.04 * i), h * (0.62 - 0.04 * (i + 1))
+        colour = "#e8743b" if i % 2 == 0 else "#ffffff"
+        stripes.append(poly([(x0, top0), (x1, top1), (x1, bot1), (x0, bot0)], colour))
+    return [rect(w * 0.04, 0, w * 0.05, h, STEEL)] + stripes
+
+
 # --- the prompts -----------------------------------------------------------------------------
 
 # (id, final width px, final height px, drawing, description)
@@ -1115,6 +1177,77 @@ PROMPTS = [
             ),
         ],
     },
+    {
+        "dir": "18_gift_parts",
+        "title": "The residents' gifts: workbench, double bed, little kitchen",
+        "intro": "Furniture which residents of the first steps give the player (Sam's workbench, Fatima's "
+        "double bed, Yuki's little kitchen), for a side-view dollhouse cutaway (we look at the side of each "
+        "piece). Every piece stands on the **bottom edge** of its image. They must look as if they belong with "
+        "the bed, the table, the stove and the sink which are already painted (the same wood, the same "
+        "outlines). Asymmetric pieces face as in the reference (the game mirrors them for the other side).",
+        "sprites": [
+            (
+                "workbench",
+                384,
+                256,
+                d_workbench,
+                "Sam's carpenter's workbench (3×2 cells), built from leftover planks: a thick light-wood top "
+                "at about half height, sturdy dark legs with a cross rail low down, a small steel vice at the "
+                "right end, a red-handled hand saw and a steel ruler lying on the top. Homemade, a little "
+                "rough, friendly.",
+            ),
+            (
+                "bed_double",
+                512,
+                256,
+                d_bed_double,
+                "Fatima's double bed (4×2 cells): the same wooden style as the single bed, but wider: a tall "
+                "headboard on the LEFT, a low footboard on the right, a warm yellow patchwork quilt, two white "
+                "pillows at the left, one a little behind the other.",
+            ),
+            (
+                "kitchenette",
+                512,
+                256,
+                d_kitchenette,
+                "Yuki's little kitchen (4×2 cells): one cream kitchen cabinet with a light-wood counter on "
+                "top, a stove on the LEFT half (two dark hot plates on the counter, a dark oven door below) "
+                "and a sink on the RIGHT half (a steel basin set into the counter, a curved steel tap, two "
+                "cupboard doors below). It reads at a glance as both a stove and a sink.",
+            ),
+        ],
+    },
+    {
+        "dir": "19_gift_crane_looks",
+        "title": "The residents' gifts: lantern and windsock on the crane",
+        "intro": "Two decorations which residents hang on the player's yellow tower crane (seen from the "
+        "side): Priya's paper lantern, which hangs from the jib on a short cord, and Mei's windsock, which "
+        "stands on a short pole at the outer end of the jib and blows to the right. The game draws them "
+        "small, over the crane which is already painted, so they must read clearly from far away: bold "
+        "simple shapes.",
+        "sprites": [
+            (
+                "crane_lantern",
+                64,
+                128,
+                d_lantern,
+                "Priya's round paper lantern: warm orange paper with thin ribs, dark little caps at the top "
+                "and the bottom, a short dark cord rising from the top centre to the top edge of the image "
+                "(the game hangs it there from the jib), a small red tassel below. It glows softly from "
+                "inside.",
+            ),
+            (
+                "crane_windsock",
+                192,
+                128,
+                d_windsock,
+                "Mei's windsock: a short steel pole at the very LEFT edge, from the top to the bottom of the "
+                "image (the game stands it on the jib), and a cone of fabric in orange and white stripes "
+                "hanging from a ring at its top, filled by the wind and blowing to the right, narrowing and "
+                "drooping a little towards its open end.",
+            ),
+        ],
+    },
 ]
 
 
@@ -1231,7 +1364,10 @@ reference PNG attached.
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     index = []
+    only = sys.argv[2:]
     for p in PROMPTS:
+        if only and p["dir"] not in only:
+            continue
         d = OUT / p["dir"]
         d.mkdir(exist_ok=True)
         for sid, w, h, draw, _ in p["sprites"]:
@@ -1247,7 +1383,16 @@ def main():
         index.append(
             f"* `{p['dir']}/` — {p['title']} ({len(p['sprites'])} sprites, {len(files)} files)"
         )
-    (OUT / "README.md").write_text(
+    readme = OUT / "README.md"
+    if only and readme.exists():
+        # Only some prompts: keep the index of the others.
+        lines = readme.read_text().rstrip("\n").split("\n")
+        kept = [
+            x for x in lines if not any(f"`{p['dir']}/`" in x for p in PROMPTS if p["dir"] in only)
+        ]
+        readme.write_text("\n".join(kept + index) + "\n")
+        return
+    readme.write_text(
         "# Baugenossen sprite prompts for ChatGPT\n\n"
         "One directory per prompt. Each holds `prompt.md` (the sheet prompt, then a prompt per sprite), "
         "`sheet_layout.svg/png` (where each sprite goes, numbered as in the prompt), and a reference "

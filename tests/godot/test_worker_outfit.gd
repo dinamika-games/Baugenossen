@@ -271,6 +271,11 @@ func _test_looks() -> void:
         "without a painted master's helmet, the worker's"
     )
     for id in [
-        "neckerchief_upright", "neckerchief_bottom", "look_helmet_flower", "look_vest_patch"
+        "neckerchief_upright",
+        "neckerchief_bottom",
+        "look_helmet_flower",
+        "look_vest_patch",
+        "look_helmet_lamp",
+        "look_vest_brushes",
     ]:
         check(Sprites.sprite("worker/" + id) != null, "%s is painted" % id)

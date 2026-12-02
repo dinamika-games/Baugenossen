@@ -395,6 +395,10 @@ func _draw_crane(size: Vector2) -> void:
         _draw_bunting(Vector2(jib.position.x, jib.end.y), jib.end.x)
     if looks.has("crane_flowers"):
         _draw_flower_box(Vector2(cab.get_center().x, cab.position.y))
+    if looks.has("crane_lantern"):
+        _draw_lantern(Vector2(mast_x - CELL * 4.0, jib.end.y))
+    if looks.has("crane_windsock"):
+        _draw_windsock(Vector2(mast_x - 8, jib.end.y + 4))
     var hook_screen := to_screen(hook)
     if not carried.is_empty():
         var hanging := hanging_rect()
@@ -461,6 +465,40 @@ func _draw_flower_box(bottom_middle: Vector2) -> void:
         draw_circle(stem + Vector2(0, -10), 1.5, Color("fff3c4"))
     draw_rect(box, Color("8a5a32"))
     draw_rect(box, Color("4e3420"), false, 1.5)
+
+
+## Priya's paper lantern, hanging from the jib by its cord.
+func _draw_lantern(top_middle: Vector2) -> void:
+    var sprite := Sprites.sprite("crane_lantern")
+    var size := Vector2(20, 46)
+    if sprite != null:
+        draw_texture_rect(sprite, Rect2(top_middle - Vector2(size.x / 2.0, 0), size), false)
+        return
+    draw_line(top_middle, top_middle + Vector2(0, 8), Color("3b2a1c"), 1.5)
+    draw_circle(top_middle + Vector2(0, 17), 7.0, Color("e8743b"))
+    draw_line(top_middle + Vector2(0, 24), top_middle + Vector2(0, 31), Color("d9483b"), 2.0)
+
+
+## Mei's windsock, its pole along the mast just under the jib and the sock
+## blowing away from the mast (the jib runs along the top of the view, so
+## nothing stands on it).
+func _draw_windsock(pole_top: Vector2) -> void:
+    var sprite := Sprites.sprite("crane_windsock")
+    var size := Vector2(72, 55)
+    if sprite != null:
+        # NOTE (mristin):
+        # The sock is painted blowing right of its pole: mirrored, it blows
+        # left of the mast, clear of the checklist.
+        draw_set_transform(pole_top, 0.0, Vector2(-1, 1))
+        draw_texture_rect(sprite, Rect2(Vector2.ZERO, size), false)
+        draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+        return
+    draw_line(pole_top, pole_top + Vector2(0, size.y), Color("707b86"), 3.0)
+    var top := pole_top + Vector2(-2, 6)
+    var sock := PackedVector2Array(
+        [top, top + Vector2(4 - size.x, 8), top + Vector2(4 - size.x, 16), top + Vector2(0, 24)]
+    )
+    draw_colored_polygon(sock, Color("e8743b"))
 
 
 ## Vera's knitted cover: stripes of wool around the top of the hook.

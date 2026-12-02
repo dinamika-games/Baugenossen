@@ -670,6 +670,76 @@
       "allowed_transforms": [],
       "colour_variants": 1,
       "interaction_offsets": []
+    },
+    {
+      "id": "workbench",
+      "name": "Workbench",
+      "description": "A sturdy table for work.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        3,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "table"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "workbench",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "bed_double",
+      "name": "Double bed",
+      "description": "A bed for two people.",
+      "category_id": "furniture",
+      "layer": "volume",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "sleep_capacity:2"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "bed_double",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
+    },
+    {
+      "id": "kitchenette",
+      "name": "Little kitchen",
+      "description": "A stove and a sink in one.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        4,
+        2
+      ],
+      "mass": 2,
+      "tags": [
+        "cooking",
+        "hygiene"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "kitchenette",
+      "blocked_cells": [],
+      "allowed_transforms": [
+        "mirror"
+      ],
+      "colour_variants": 1
     }
   ]
 }

@@ -3,7 +3,8 @@ extends Control
 ## residents pinned to the board, one for every solved project, each written in
 ## the hand of the resident who asked for it and signed by everyone who did
 ## (four at a time: the newest first, the older ones a button away); and the
-## shelf with every gift the residents gave, with who gave it. Nothing
+## shelf with every gift the residents gave, with who gave it (eight at a
+## time, the others a button away). Nothing
 ## is bought here either: it only shows what the residents gave (see
 ## [Recognition]). The journeyman's book lies on the desk: one button away.
 
@@ -11,6 +12,8 @@ const CORK := Color("c9a06f")
 const NOTE_PAPER := Color("fffbef")
 ## The notes on the board at a time, so that the board fits on one screen.
 const NOTES_PER_PAGE := 4
+## The gifts on the shelf at a time, so that the shelf fits on one screen.
+const GIFTS_PER_PAGE := 8
 
 var _high_contrast := false
 ## The solved projects in the order of their completion, and the page of their
@@ -21,6 +24,13 @@ var _notes: GridContainer
 var _older: Button
 var _newer: Button
 var _page_label: Label
+## The gifts given, and the page of the shelf (0: the first gifts).
+var _gifts: Array[Dictionary] = []
+var _shelf_page := 0
+var _shelf_grid: GridContainer
+var _previous_gifts: Button
+var _next_gifts: Button
+var _shelf_label: Label
 
 @onready var _game: Node = get_node("/root/Game")
 @onready var _settings: Node = get_node("/root/Settings")
@@ -206,21 +216,60 @@ func _signature(resident: Dictionary, size: int) -> HandwrittenLabel:
 func _shelf(content: ContentDb, progress: Progress) -> Control:
     var box := Ui.vbox(10)
     box.add_child(Ui.label(tr("The gifts on your shelf"), 22))
-    var grid := GridContainer.new()
-    grid.columns = 2
-    grid.add_theme_constant_override("h_separation", 12)
-    grid.add_theme_constant_override("v_separation", 8)
-    box.add_child(grid)
-    for gift in Recognition.received_gifts(progress, content):
-        grid.add_child(_gift_tag(content, gift))
-    if grid.get_child_count() == 0:
+    _shelf_grid = GridContainer.new()
+    _shelf_grid.columns = 2
+    _shelf_grid.add_theme_constant_override("h_separation", 12)
+    _shelf_grid.add_theme_constant_override("v_separation", 8)
+    _shelf_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    box.add_child(_shelf_grid)
+    _gifts = Recognition.received_gifts(progress, content)
+    if _gifts.is_empty():
         box.add_child(Ui.label(tr("Your shelf is still empty."), 18, true))
+    var page_row := Ui.hbox(12)
+    page_row.visible = _shelf_page_count() > 1
+    _previous_gifts = Ui.button(tr("Previous gifts"), _turn_shelf.bind(-1), 180)
+    page_row.add_child(_previous_gifts)
+    _shelf_label = Ui.label("", 18)
+    _shelf_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _shelf_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    page_row.add_child(_shelf_label)
+    _next_gifts = Ui.button(tr("Next gifts"), _turn_shelf.bind(1), 180)
+    page_row.add_child(_next_gifts)
+    box.add_child(page_row)
+    _show_shelf_page(content)
     var panel := Ui.panel(box)
     panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var card := Sprites.box("card_paper", 60.0, Vector2(18, 40))
     if card != null and not _high_contrast:
         panel.add_theme_stylebox_override("panel", card)
     return panel
+
+
+func _shelf_page_count() -> int:
+    return maxi(1, ceili(_gifts.size() / float(GIFTS_PER_PAGE)))
+
+
+## Put the gifts of the current page on the shelf.
+func _show_shelf_page(content: ContentDb) -> void:
+    for child in _shelf_grid.get_children():
+        _shelf_grid.remove_child(child)
+        child.queue_free()
+    var first := _shelf_page * GIFTS_PER_PAGE
+    for gift in _gifts.slice(first, first + GIFTS_PER_PAGE):
+        _shelf_grid.add_child(_gift_tag(content, gift))
+    var where := {"page": _shelf_page + 1, "pages": _shelf_page_count()}
+    _shelf_label.text = Grammar.format(tr("Page {page} of {pages}"), where)
+    _previous_gifts.disabled = _shelf_page == 0
+    _next_gifts.disabled = _shelf_page == _shelf_page_count() - 1
+
+
+func _turn_shelf(step: int) -> void:
+    _shelf_page = clampi(_shelf_page + step, 0, _shelf_page_count() - 1)
+    _show_shelf_page(_game.content)
+    if _previous_gifts.disabled and _previous_gifts.has_focus():
+        _next_gifts.grab_focus()
+    elif _next_gifts.disabled and _next_gifts.has_focus():
+        _previous_gifts.grab_focus()
 
 
 ## A gift: its picture, its name and who gave it, in their hand.
@@ -236,13 +285,15 @@ func _gift_tag(content: ContentDb, gift: Dictionary) -> Control:
     return line
 
 
-## The sprite of the gift: of its first part, or of its look if painted (null
-## draws a present).
+## The sprite of the gift: of its first part, or of its look if painted (the
+## sticker on the clothes, or the sprite on the crane; null draws a present).
 func _gift_texture(content: ContentDb, gift: Dictionary) -> Texture2D:
     if gift.has("parts"):
         for part_id in gift["parts"]:
             return Sprites.part(content.part(str(part_id)).visual_id)
-    return Sprites.sprite("worker/look_" + str(gift.get("look", "")))
+    var look := str(gift.get("look", ""))
+    var sticker := Sprites.sprite("worker/look_" + look)
+    return sticker if sticker != null else Sprites.sprite(look)
 
 
 func _paper(fill: Color, border: Color, shadow: int) -> StyleBoxFlat:

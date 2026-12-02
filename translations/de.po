@@ -271,6 +271,16 @@ msgstr "Die Geschenke in deinem Regal"
 msgid "Your shelf is still empty."
 msgstr "Dein Regal ist noch leer."
 
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Previous gifts"
+msgstr "Vorige"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Next gifts"
+msgstr "Nächste"
+
 #: scenes/session/game.gd
 #, fuzzy
 msgid "Quit the game?"
@@ -821,6 +831,104 @@ msgid ""
 msgstr ""
 "Noor hat zwei Stahlträger aus der alten Fabrik gebracht: Ab jetzt liegen sie im Lager, wo immer es"
 " Wände gibt."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A paper lantern on the crane"
+msgstr "Ein Papierlampion am Kran"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid "Priya hung the paper lantern from her lunch in the open on the jib of your crane."
+msgstr ""
+"Priya hat den Papierlampion von ihrem Mittagessen im Freien an den Ausleger deines Krans gehängt."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A windsock on the crane"
+msgstr "Ein Windsack am Kran"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Mei tied a striped windsock to the end of your crane's jib, so you always see where the wind "
+"blows."
+msgstr ""
+"Mei hat einen gestreiften Windsack an deinen Kran gebunden, damit du immer siehst, woher der Wind "
+"weht."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A workbench"
+msgstr "Eine Werkbank"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Sam built you a workbench from the leftover planks: from now on, it waits in the yard wherever "
+"tables are given."
+msgstr ""
+"Sam hat dir aus den übrigen Brettern eine Werkbank gebaut: Ab jetzt steht sie im Lager, wo immer "
+"es Tische gibt."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Paintbrushes in the vest"
+msgstr "Pinsel in der Weste"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid "Maya tucked two of her paintbrushes into the pocket of your vest."
+msgstr "Maya hat dir zwei ihrer Pinsel in die Westentasche gesteckt."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A headlamp on the helmet"
+msgstr "Eine Stirnlampe am Helm"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid "Fatima gave you her headlamp for the late shifts."
+msgstr "Fatima hat dir ihre Stirnlampe für die späten Schichten geschenkt."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A double bed"
+msgstr "Ein Doppelbett"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid "Fatima gave you a double bed: from now on, it waits in the yard wherever beds are given."
+msgstr ""
+"Fatima hat dir ein Doppelbett geschenkt: Ab jetzt steht es im Lager, wo immer es Betten gibt."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "A little kitchen"
+msgstr "Eine kleine Küche"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Yuki found you a little kitchen with a stove and a sink in one: from now on, it waits in the yard "
+"wherever stoves are given."
+msgstr ""
+"Yuki hat für dich eine kleine Küche mit Herd und Spüle in einem gefunden: Ab jetzt steht sie im "
+"Lager, wo immer es Herde gibt."
 
 #. the title of a project, a few words
 #: data/missions.json
@@ -1657,6 +1765,42 @@ msgstr "Stahlträger"
 #, fuzzy
 msgid "A long beam of 6 cells."
 msgstr "Ein langer Träger aus 6 Feldern."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Workbench"
+msgstr "Werkbank"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sturdy table for work."
+msgstr "Ein stabiler Tisch zum Arbeiten."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Double bed"
+msgstr "Doppelbett"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bed for two people."
+msgstr "Ein Bett für zwei Personen."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Little kitchen"
+msgstr "Kleine Küche"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A stove and a sink in one."
+msgstr "Ein Herd und eine Spüle in einem."
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/residents.json

@@ -21,6 +21,8 @@ func _run() -> void:
     _test_levels_give_enough()
     _test_gratitude()
     _test_gifts()
+    _test_first_steps_gifts()
+    _test_home_with_gifts()
     _test_book()
 
 
@@ -187,6 +189,67 @@ func _test_gifts() -> void:
     )
     progress.fulfilled_wishes["neighbourhood_workshop:garden"] = true
     check_equal(Recognition.yard_parts(home, progress, content)["beam_steel"], 2, "Noor's beams")
+
+
+## The residents of the first steps give too (DESIGN.md, 4.1): a look at a
+## solved project, parts with its wishes.
+func _test_first_steps_gifts() -> void:
+    var progress := Progress.new()
+    for id in ["place_to_sit", "lunch_outside", "wind_wall", "tool_shed", "painting_hut"]:
+        progress.completed_missions.append(id)
+    var looks := Recognition.looks(progress, content)
+    for look in ["crane_lantern", "crane_windsock", "vest_brushes"]:
+        check(looks.has(look), "%s at the first thanks" % look)
+    var tables := content.mission("lunch_outside")
+    check(
+        not Recognition.yard_parts(tables, progress, content).has("workbench"),
+        "Sam's workbench waits for his wish"
+    )
+    progress.fulfilled_wishes["tool_shed:green"] = true
+    check_equal(
+        Recognition.yard_parts(tables, progress, content)["workbench"], 1, "and joins the tables"
+    )
+
+    progress.completed_missions.append("night_room")
+    check(Recognition.looks(progress, content).has("helmet_lamp"), "Fatima's headlamp")
+    var home := content.mission("first_home")
+    check(not Recognition.yard_parts(home, progress, content).has("bed_double"), "the bed waits")
+    progress.fulfilled_wishes["night_room:window"] = true
+    progress.fulfilled_wishes["night_room:tree"] = true
+    check_equal(Recognition.yard_parts(home, progress, content)["bed_double"], 1, "for both wishes")
+
+    progress.completed_missions.append("little_kitchen")
+    check(not Recognition.yard_parts(home, progress, content).has("kitchenette"), "Yuki waits")
+    progress.fulfilled_wishes["little_kitchen:garden"] = true
+    check_equal(
+        Recognition.yard_parts(home, progress, content)["kitchenette"], 1, "the little kitchen"
+    )
+    check(
+        not Recognition.yard_parts(content.mission("place_to_sit"), progress, content).has(
+            "kitchenette"
+        ),
+        "only where stoves are given"
+    )
+
+
+## The gifted parts open other solutions: a first home with one bed for two
+## and a kitchen in one part.
+func _test_home_with_gifts() -> void:
+    var builds := SampleBuilds.new(content)
+    var grid := builds.new_site("flat_40_24")
+    builds.wall_with_door(grid, 4, 0)
+    builds.place(grid, "bed_double", 5, 0)
+    builds.place(grid, "kitchenette", 9, 0)
+    builds.place(grid, "table_basic", 13, 0)
+    builds.place(grid, "chair_basic", 15, 0)
+    builds.place(grid, "chair_basic", 16, 0, true)
+    builds.place(grid, "toilet_basic", 17, 0)
+    builds.place(grid, "wall_wood", 20, 0)
+    builds.place_row(grid, "roof_flat", 4, 20, 6)
+    check(
+        MissionEvaluator.evaluate(content.mission("first_home"), grid).can_submit(),
+        "a double bed sleeps two and the little kitchen cooks and washes"
+    )
 
 
 func _test_book() -> void:

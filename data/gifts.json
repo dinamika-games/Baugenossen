@@ -114,6 +114,71 @@
         "beam_steel": 2
       },
       "joins": "wall_wood"
+    },
+    {
+      "id": "lantern",
+      "resident_id": "priya",
+      "gratitude": 3,
+      "name": "A paper lantern on the crane",
+      "given": "Priya hung the paper lantern from her lunch in the open on the jib of your crane.",
+      "look": "crane_lantern"
+    },
+    {
+      "id": "windsock",
+      "resident_id": "mei",
+      "gratitude": 3,
+      "name": "A windsock on the crane",
+      "given": "Mei tied a striped windsock to the end of your crane's jib, so you always see where the wind blows.",
+      "look": "crane_windsock"
+    },
+    {
+      "id": "workbench",
+      "resident_id": "sam",
+      "gratitude": 5,
+      "name": "A workbench",
+      "given": "Sam built you a workbench from the leftover planks: from now on, it waits in the yard wherever tables are given.",
+      "parts": {
+        "workbench": 1
+      },
+      "joins": "table_basic"
+    },
+    {
+      "id": "paintbrushes",
+      "resident_id": "maya",
+      "gratitude": 3,
+      "name": "Paintbrushes in the vest",
+      "given": "Maya tucked two of her paintbrushes into the pocket of your vest.",
+      "look": "vest_brushes"
+    },
+    {
+      "id": "headlamp",
+      "resident_id": "fatima",
+      "gratitude": 3,
+      "name": "A headlamp on the helmet",
+      "given": "Fatima gave you her headlamp for the late shifts.",
+      "look": "helmet_lamp"
+    },
+    {
+      "id": "double_bed",
+      "resident_id": "fatima",
+      "gratitude": 7,
+      "name": "A double bed",
+      "given": "Fatima gave you a double bed: from now on, it waits in the yard wherever beds are given.",
+      "parts": {
+        "bed_double": 1
+      },
+      "joins": "bed_single"
+    },
+    {
+      "id": "little_kitchen",
+      "resident_id": "yuki",
+      "gratitude": 5,
+      "name": "A little kitchen",
+      "given": "Yuki found you a little kitchen with a stove and a sink in one: from now on, it waits in the yard wherever stoves are given.",
+      "parts": {
+        "kitchenette": 1
+      },
+      "joins": "stove_basic"
     }
   ]
 }

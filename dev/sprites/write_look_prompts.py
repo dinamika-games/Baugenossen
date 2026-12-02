@@ -7,10 +7,13 @@ gives (DESIGN.md, 4.1), so that they are painted instead of drawn in code (scene
 * 14_webcam_neckerchief: the journeyman's red neckerchief, upright (in the push-up position, the head
   hides the neck);
 * 15_outfit_badges: Vera's flower for the helmet and Amina's patch of the cooperative for the vest,
-  as small stickers which the game places on the helmet and the vest.
+  as small stickers which the game places on the helmet and the vest;
+* 20_gift_outfit_badges: the same for the first steps: Maya's paintbrushes in the pocket of the vest
+  and Fatima's headlamp on the helmet.
 
-Run: venv/bin/python dev/sprites/write_look_prompts.py [<output directory>]
-(default ~/Downloads/baugenossen; needs inkscape to render the SVGs, and Pillow).
+Run: venv/bin/python dev/sprites/write_look_prompts.py [<output directory> [<prompt directory>...]]
+(default ~/Downloads/baugenossen; needs inkscape to render the SVGs, and Pillow). With prompt
+directories, only those are written.
 """
 
 import pathlib
@@ -207,6 +210,55 @@ Rules:
 at 40 pixels."
 """
 
+GIFT_BADGES_PROMPT = """\
+# Baugenossen — Maya's paintbrushes and Fatima's headlamp (stickers on the clothes)
+
+Two residents of the first steps (DESIGN.md, 5.3) give the player something to wear in the webcam \
+picture (DESIGN.md, 4.1): **Maya tucks two of her paintbrushes into the pocket of the vest** (she asked \
+for the hut with a door, to paint in), and **Fatima gives her headlamp for the helmet** (she asked for \
+the room for the night). Like Vera's flower and Amina's patch (`15_outfit_badges`), they are two small \
+stickers, which the game places on the painted helmet and vest (and mirrors for the other side).
+
+| # | ID | Final size (px) | What |
+|---|---|---|---|
+| 1 | `look_vest_brushes` | 160×160 | Two paintbrushes standing in a small breast pocket of the hi-vis vest: an orange-yellow fabric pocket with a stitched edge across the bottom half, and two wooden brushes sticking out of it at slightly different angles, their bristles up, dipped in paint (one sky blue, one leafy green), a few little paint dots on the pocket. Seen straight from the front. |
+| 2 | `look_helmet_lamp` | 160×160 | A small headlamp seen from the front: a round lamp housing in dark green with a bright warm glass lens in the middle and a short beam of soft yellow light fanning out a little, on a piece of black elastic strap running left to right behind it, as it sits on the front of a hard hat. |
+
+## How to use
+
+Attach `sheet_layout.png` and the two references, paste the prompt and ask for one image. Crop each \
+sticker out, key out the background and scale it to the final size; save them as \
+`assets/sprites/worker/look_vest_brushes.png` and `look_helmet_lamp.png`. The game then draws them \
+like the flower and the patch (to wire in `Recognition.OUTFIT_LOOKS` and `OutfitLooks`: the brushes on \
+the vest at the right chest, opposite the patch; the lamp on the front of the helmet's shell, above the \
+brim, both with the transforms of the helmet and the vest).
+
+## Prompt
+
+```text
+Create two small stickers for "Baugenossen", a cosy, nonviolent construction game, which are drawn over a player's hard hat and hi-vis vest in a webcam picture. They are seen at a small size, so they must read clearly: bold simple shapes, clean outlines.
+
+Follow the attached sheet_layout.png exactly: one sticker in each dashed box, in the same position and size, nothing outside the boxes, and no dashed boxes or numbers in the result. The other attached pictures are crude placeholder drawings of each sticker: keep their content and proportions, but paint them properly.
+
+1. look_vest_brushes (square): Two paintbrushes standing in a small breast pocket of a hi-vis vest: an orange-yellow (#F2A51A) fabric pocket with a stitched edge across the bottom half of the square, and two wooden brushes sticking out of it at slightly different angles, bristles up, dipped in paint (one sky blue #3F88C5, one leafy green #5AA469), with silver ferrules, a few small paint dots on the pocket. Seen straight from the front.
+2. look_helmet_lamp (square): A small headlamp seen from the front: a round lamp housing in dark green (#2F5D3A) with a bright warm glass lens in the middle and a short, soft beam of pale yellow light (#FFE9A0) fanning out downwards a little, on a piece of dark elastic strap running left to right behind it, as it sits on the front of a hard hat.
+
+Rules:
+- Flat pure magenta #FF00FF background around the stickers, no anti-aliased magenta fringe, no shadow, no glow outside the beam.
+- No magenta, no pink, no grey in the stickers.
+{style}
+- Output a square 1024×1024 image.
+```
+
+## If it goes wrong
+
+* **The brushes are too thin to read small**: "Fewer details, thicker handles and bristles, bold \
+outlines: it is seen at 40 pixels."
+* **The headlamp looks like a torch or a camera**: "A headlamp: a round lamp on an elastic head strap, \
+the strap running out to both sides."
+* **The beam floods the square**: "Only a short, soft beam just below the lens; the rest is flat magenta."
+"""
+
 
 def bounds(svg_text: str, path: pathlib.Path) -> Tuple[int, int, int, int]:
     """The box of what the SVG paints on magenta (left, top, right, bottom)."""
@@ -317,17 +369,8 @@ def patch_reference() -> str:
     )
 
 
-def write_badges() -> None:
-    folder = OUT / "15_outfit_badges"
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, body in [
-        ("look_helmet_flower", flower_reference()),
-        ("look_vest_patch", patch_reference()),
-    ]:
-        reference = folder / f"{name}.svg"
-        reference.write_text(svg([body], "#ffffff", 160, 160))
-        render(reference)
-        reference.unlink()
+def write_sheet_layout(folder: pathlib.Path) -> None:
+    """Two square boxes side by side on a square sheet."""
     boxes = []
     for i, x in enumerate([160, 584]):
         boxes.append(
@@ -339,20 +382,79 @@ def write_badges() -> None:
     layout.write_text(svg(boxes, "#ffffff"))
     render(layout)
     layout.unlink()
+
+
+def write_badges() -> None:
+    folder = OUT / "15_outfit_badges"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, body in [
+        ("look_helmet_flower", flower_reference()),
+        ("look_vest_patch", patch_reference()),
+    ]:
+        reference = folder / f"{name}.svg"
+        reference.write_text(svg([body], "#ffffff", 160, 160))
+        render(reference)
+        reference.unlink()
+    write_sheet_layout(folder)
     (folder / "prompt.md").write_text(BADGES_PROMPT.replace("{style}", STYLE))
     print(folder, len(list(folder.iterdir())))
 
 
-def main() -> None:
-    write_on_templates("13_webcam_master_helmet", list(ALL_VIEWS), band, False, MASTER_PROMPT)
-    write_on_templates(
-        "14_webcam_neckerchief",
-        list(UPRIGHT_VIEWS),
-        lambda v, f: kerchief(v),
-        True,
-        KERCHIEF_PROMPT,
+def brushes_reference() -> str:
+    return (
+        '<rect x="52" y="34" width="12" height="70" fill="#b07a45" stroke="#3b2a1c" stroke-width="3" '
+        'transform="rotate(-12 58 104)"/>'
+        '<path d="M44,40 Q50,14 62,36 Z" fill="#3f88c5" stroke="#3b2a1c" stroke-width="3" transform="rotate(-12 58 104)"/>'
+        '<rect x="94" y="28" width="12" height="76" fill="#b07a45" stroke="#3b2a1c" stroke-width="3" '
+        'transform="rotate(10 100 104)"/>'
+        '<path d="M92,32 Q100,6 108,32 Z" fill="#5aa469" stroke="#3b2a1c" stroke-width="3" transform="rotate(10 100 104)"/>'
+        '<rect x="24" y="84" width="112" height="64" rx="8" fill="#f2a51a" stroke="#3b2a1c" stroke-width="4"/>'
+        '<line x1="32" y1="94" x2="128" y2="94" stroke="#3b2a1c" stroke-width="2" stroke-dasharray="6 5"/>'
+        '<circle cx="54" cy="122" r="4" fill="#3f88c5"/><circle cx="104" cy="130" r="3" fill="#5aa469"/>'
     )
-    write_badges()
+
+
+def lamp_reference() -> str:
+    return (
+        '<rect x="4" y="58" width="152" height="22" rx="8" fill="#2b2b2b"/>'
+        '<path d="M60,96 L22,150 L138,150 L100,96 Z" fill="#ffe9a0" opacity="0.7"/>'
+        '<circle cx="80" cy="70" r="36" fill="#2f5d3a" stroke="#3b2a1c" stroke-width="4"/>'
+        '<circle cx="80" cy="70" r="20" fill="#fff4c0" stroke="#3b2a1c" stroke-width="3"/>'
+    )
+
+
+def write_gift_badges() -> None:
+    folder = OUT / "20_gift_outfit_badges"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, body in [
+        ("look_vest_brushes", brushes_reference()),
+        ("look_helmet_lamp", lamp_reference()),
+    ]:
+        reference = folder / f"{name}.svg"
+        reference.write_text(svg([body], "#ffffff", 160, 160))
+        render(reference)
+        reference.unlink()
+    write_sheet_layout(folder)
+    (folder / "prompt.md").write_text(GIFT_BADGES_PROMPT.replace("{style}", STYLE))
+    print(folder, len(list(folder.iterdir())))
+
+
+def main() -> None:
+    only = sys.argv[2:]
+    if not only or "13_webcam_master_helmet" in only:
+        write_on_templates("13_webcam_master_helmet", list(ALL_VIEWS), band, False, MASTER_PROMPT)
+    if not only or "14_webcam_neckerchief" in only:
+        write_on_templates(
+            "14_webcam_neckerchief",
+            list(UPRIGHT_VIEWS),
+            lambda v, f: kerchief(v),
+            True,
+            KERCHIEF_PROMPT,
+        )
+    if not only or "15_outfit_badges" in only:
+        write_badges()
+    if not only or "20_gift_outfit_badges" in only:
+        write_gift_badges()
 
 
 if __name__ == "__main__":

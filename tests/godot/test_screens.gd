@@ -50,7 +50,7 @@ func _all_screens() -> void:
 
 
 ## The board shows the newest notes first, four at a time, and turns to the
-## older ones and back.
+## older ones and back; the shelf shows the gifts eight at a time.
 func _office_pages(game: Node) -> void:
     var solved: Array[String] = game.session.progress.completed_missions
     var scene: Node = load(game.SCREENS["office"]).instantiate()
@@ -70,6 +70,19 @@ func _office_pages(game: Node) -> void:
         scene._older.pressed.emit()
     check_equal(scene._page, 0, "the oldest notes are the last page")
     check(scene._older.disabled, "nothing is older")
+
+    var gifts: int = game.content.gifts.size()
+    var shelf_pages := ceili(gifts / 8.0)
+    check(shelf_pages > 1, "the gifts need more than one page of the shelf")
+    var on_shelf := func() -> int: return scene._shelf_grid.get_child_count()
+    check_equal(scene._shelf_page, 0, "the shelf opens on the first gifts")
+    check_equal(on_shelf.call(), 8, "eight at a time")
+    check(scene._previous_gifts.disabled, "none before them")
+    for i in range(shelf_pages):
+        scene._next_gifts.pressed.emit()
+    check_equal(scene._shelf_page, shelf_pages - 1, "a button turns to the next gifts")
+    check_equal(on_shelf.call(), gifts - 8 * (shelf_pages - 1), "the last gifts")
+    check(scene._next_gifts.disabled, "none after them")
     scene.queue_free()
     await process_frame
 

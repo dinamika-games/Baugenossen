@@ -1066,6 +1066,81 @@
           "dir": "sprites"
         }
       ]
+    },
+    {
+      "file": "Cozy Hand-Drawn Furniture Sprite Sheet.png",
+      "sprites": [
+        {
+          "id": "workbench",
+          "at": [
+            330,
+            215
+          ],
+          "size": [
+            384,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "bed_double",
+          "at": [
+            1100,
+            300
+          ],
+          "size": [
+            512,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        },
+        {
+          "id": "kitchenette",
+          "at": [
+            600,
+            800
+          ],
+          "size": [
+            512,
+            256
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
+      ]
+    },
+    {
+      "file": "Glowing Lantern and Striped Windsock.png",
+      "sprites": [
+        {
+          "id": "crane_lantern",
+          "at": [
+            150,
+            300
+          ],
+          "size": [
+            56,
+            128
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        },
+        {
+          "id": "crane_windsock",
+          "at": [
+            700,
+            300
+          ],
+          "size": [
+            192,
+            148
+          ],
+          "fit": "middle",
+          "dir": "sprites"
+        }
+      ]
     }
   ]
 }

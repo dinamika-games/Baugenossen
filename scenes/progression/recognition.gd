@@ -18,8 +18,12 @@ extends RefCounted
 
 ## The looks which the game can draw: on the crane (the site view) and on the
 ## worker's clothes (the camera view).
-const CRANE_LOOKS := ["hook_knitted", "crane_bunting", "crane_flowers"]
-const OUTFIT_LOOKS := ["helmet_flower", "vest_patch", "neckerchief", "golden_band"]
+const CRANE_LOOKS := [
+    "hook_knitted", "crane_bunting", "crane_flowers", "crane_lantern", "crane_windsock"
+]
+const OUTFIT_LOOKS := [
+    "helmet_flower", "vest_patch", "neckerchief", "golden_band", "vest_brushes", "helmet_lamp"
+]
 
 
 ## Every resident's gratitude: resident ID -> thanks (only the residents with

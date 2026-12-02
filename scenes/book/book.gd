@@ -137,7 +137,7 @@ func _residents_grid(content: ContentDb, progress: Progress) -> Control:
     grid.columns = 2
     grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     grid.add_theme_constant_override("h_separation", 12)
-    grid.add_theme_constant_override("v_separation", 8)
+    grid.add_theme_constant_override("v_separation", 4)
     var thanks := Recognition.gratitude(progress, content)
     var given := Recognition.received_gifts(progress, content)
     for resident_id in Recognition.met_residents(progress, content):
@@ -148,7 +148,7 @@ func _residents_grid(content: ContentDb, progress: Progress) -> Control:
 func _resident_card(
     content: ContentDb, resident_id: String, thanks: Dictionary, given: Array[Dictionary]
 ) -> Control:
-    var box := Ui.vbox(2)
+    var box := Ui.vbox(0)
     box.custom_minimum_size.x = 330
     var amount := int(thanks.get(resident_id, 0))
     box.add_child(
@@ -160,9 +160,15 @@ func _resident_card(
             20
         )
     )
+    # NOTE (mristin):
+    # The gifts of a resident share a line (wrapped), and the cards stand
+    # close, so that the cards of everyone met fit on the screen.
+    var names: Array[String] = []
     for gift in given:
         if str(gift["resident_id"]) == resident_id:
-            box.add_child(Ui.label("♥ " + tr(gift["name"]), 16, true))
+            names.append("♥ " + tr(gift["name"]))
+    if not names.is_empty():
+        box.add_child(Ui.label("   ".join(names), 15, true))
     var panel := Ui.panel(box)
     panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     return panel

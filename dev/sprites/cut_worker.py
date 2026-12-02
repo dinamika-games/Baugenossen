@@ -30,8 +30,9 @@ write_look_prompts.py) instead: the master builder's helmet of each view (all th
 golden band splits the yellow, helmet_master_<view>.png), the journeyman's neckerchief (the red
 pieces of the paint, neckerchief_<view>.png), both in the canvas of the template like the helmet
 and the vest, and
-the stickers of the flower and the patch from their sheet (look_helmet_flower.png,
-look_vest_patch.png, cropped to the sticker).
+the stickers from their sheets (Vera's flower and Amina's patch, look_helmet_flower.png and
+look_vest_patch.png; Maya's brushes and Fatima's headlamp, look_vest_brushes.png and
+look_helmet_lamp.png; each cropped to the sticker).
 """
 
 import argparse
@@ -79,11 +80,11 @@ LOOK_PAINTINGS: Dict[Tuple[str, str, str], str] = {
     ("red", "neckerchief", "upright"): "Grey Mannequin with Red Neckerchief.png",
     ("red", "neckerchief", "bottom"): "Helmeted Push-Up Man with Red Neckerchief.png",
 }
-# The sheet of the stickers, from left to right.
-STICKERS = (
-    "Pink Cosmos and Embroidered House Patch.png",
-    ["look_helmet_flower", "look_vest_patch"],
-)
+# The sheets of the stickers, each from left to right.
+STICKERS = [
+    ("Pink Cosmos and Embroidered House Patch.png", ["look_helmet_flower", "look_vest_patch"]),
+    ("Paintbrush Pocket and Glowing Headlamp.png", ["look_vest_brushes", "look_helmet_lamp"]),
+]
 STICKER_SIZE = 160
 
 VIEW_NAMES = [view[0] for view in VIEWS]
@@ -422,9 +423,10 @@ def cut_looks(folder: pathlib.Path) -> None:
             rgba = fit_to(rgba, np.array(Image.open(OUT / f"helmet_{view}.png").convert("RGBA")))
         Image.fromarray(rgba).save(OUT / f"{name}_{view}.png", optimize=True)
         print(f"{name}_{view}: {source}, {agreed} dots agreed")
-    for name, rgba in cut_stickers(folder / STICKERS[0], STICKERS[1]).items():
-        Image.fromarray(rgba).save(OUT / f"{name}.png", optimize=True)
-        print(f"{name}: {STICKERS[0]}")
+    for sheet, names in STICKERS:
+        for name, rgba in cut_stickers(folder / sheet, names).items():
+            Image.fromarray(rgba).save(OUT / f"{name}.png", optimize=True)
+            print(f"{name}: {sheet}")
 
 
 def main() -> int:
