@@ -1,12 +1,15 @@
 extends Control
-## Show the cooperative's projects on one screen (DESIGN.md, 6 and 7): a card
-## for every request with its title, its state (locked, available, in
-## progress, completed or needs repair), the residents who ask, and the button;
-## the open projects also tell the residents' problem. The details of the
-## needs and the wishes are on the checklist of the build site; the office
-## (the thank-you notes, the gifts, and the journeyman's book with the title
-## and the stamps) is one button away. Nothing starts on its own: the player picks a project, or
-## saves and stops.
+## Show the cooperative's projects on one screen (DESIGN.md, 6 and 7): on the
+## left, a button with the title of every request (in two columns, the order of
+## the campaign running down the first and then the second; a locked one is
+## greyed), which opens it; on the right, a card which tells about the project
+## under the mouse or a hand (or with the focus): its title, its state (locked,
+## available, in progress, completed or needs repair), the residents who ask,
+## their problem, and what opens a locked one. The card stays on the last
+## project pointed at. The details of the needs and the wishes are on the
+## checklist of the build site; the office (the thank-you notes, the gifts, and
+## the journeyman's book with the title and the stamps) is one button away.
+## Nothing starts on its own: the player picks a project, or saves and stops.
 
 const STATUS_KEYS := {
     "locked": "STATUS_LOCKED",
@@ -19,11 +22,28 @@ const ACTION_KEYS := {
     "in_progress": "CITY_CONTINUE",
     "completed": "CITY_REPLAY",
 }
-## The width of a card: three cards side by side.
-const CARD_WIDTH := 360
+## The width of a title button: two columns of them beside the card.
+const TITLE_WIDTH := 340
+## The columns of the titles stand this far apart (DESIGN.md, 7: 48 in a row).
+const COLUMN_GAP := 48
+## The titles in a column stand this far apart (DESIGN.md, 7: 24 in a column).
+const ROW_GAP := 24
+const PANEL_TITLE_SIZE := 28
+const PANEL_TEXT_SIZE := 20
+
+## The project the card tells about ("" before the first is shown).
+var _shown := ""
+## Mission ID → its title button.
+var _buttons := {}
+var _panel_title: Label
+var _panel_status: Label
+var _panel_brief: Label
+var _panel_after: Label
+var _panel_action: Label
 
 @onready var _game: Node = get_node("/root/Game")
 @onready var _settings: Node = get_node("/root/Settings")
+@onready var _hand_cursor: Node = get_node_or_null("/root/HandCursor")
 
 
 func _ready() -> void:
@@ -39,58 +59,113 @@ func _ready() -> void:
     header.add_child(Ui.button(tr("Your office"), _game.go.bind("office")))
     header.add_child(Ui.button(tr("Save and exit"), _on_save_and_exit))
     column.add_child(header)
-    var grid := GridContainer.new()
-    grid.columns = 3
-    grid.add_theme_constant_override("h_separation", Ui.BUTTON_GAP / 2)
-    grid.add_theme_constant_override("v_separation", Ui.BUTTON_GAP / 4)
-    column.add_child(grid)
-    var first_button: Button = null
+    # NOTE (mristin):
+    # The column puts less than a row gap below the header, whose buttons may
+    # stand above the titles.
+    var below_header := MarginContainer.new()
+    below_header.add_theme_constant_override("margin_top", ROW_GAP)
+    below_header.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    column.add_child(below_header)
+    var body := Ui.hbox(COLUMN_GAP)
+    below_header.add_child(body)
+    body.add_child(_title_list(content))
+    body.add_child(_details_panel())
+    var first := ""
     for id in content.mission_order:
-        var card := _mission_card(content, id)
-        grid.add_child(card[0])
-        if first_button == null and card[1] != null:
-            first_button = card[1]
-    if first_button != null:
-        first_button.grab_focus.call_deferred()
+        if _game.session.mission_status(id) in ["available", "in_progress"]:
+            first = id
+            break
+    if first == "" and not content.mission_order.is_empty():
+        first = content.mission_order[0]
+    if first != "":
+        _show(first)
+        if not (_buttons[first] as Button).disabled:
+            (_buttons[first] as Button).grab_focus.call_deferred()
 
 
-## A compact card of the project: [card, its button (or null)].
-func _mission_card(content: ContentDb, id: String) -> Array:
+## The title buttons of the projects in two columns, the order of the campaign
+## running down the first column and then the second.
+func _title_list(content: ContentDb) -> Control:
+    var columns := Ui.hbox(COLUMN_GAP)
+    var order: Array = content.mission_order
+    var per_column := ceili(order.size() / 2.0)
+    var list: VBoxContainer = null
+    for i in range(order.size()):
+        if i % per_column == 0:
+            list = Ui.vbox(ROW_GAP)
+            columns.add_child(list)
+        list.add_child(_title_button(content, order[i]))
+    return columns
+
+
+func _title_button(content: ContentDb, id: String) -> Button:
+    var status: String = _game.session.mission_status(id)
+    var button := Ui.button(tr(content.mission(id)["title"]), _open.bind(id), TITLE_WIDTH)
+    button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    button.custom_minimum_size.x = TITLE_WIDTH
+    button.disabled = status == "locked"
+    button.mouse_entered.connect(_show.bind(id))
+    button.focus_entered.connect(_show.bind(id))
+    _buttons[id] = button
+    return button
+
+
+## The card on the right which tells about the project pointed at.
+func _details_panel() -> Control:
+    var box := Ui.vbox(12)
+    _panel_title = Ui.label("", PANEL_TITLE_SIZE, true)
+    _panel_status = Ui.label("", PANEL_TEXT_SIZE, true)
+    _panel_brief = Ui.label("", PANEL_TEXT_SIZE, true)
+    _panel_after = Ui.label("", PANEL_TEXT_SIZE, true)
+    _panel_action = Ui.label("", PANEL_TEXT_SIZE, true)
+    _panel_action.add_theme_color_override("font_color", Ui.ACCENT)
+    for label in [_panel_title, _panel_status, _panel_brief, _panel_after, _panel_action]:
+        box.add_child(label)
+    var panel := Ui.panel(box)
+    panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    var card := Sprites.box("card_paper", 60.0, Vector2(24, 20))
+    if card != null:
+        panel.add_theme_stylebox_override("panel", card)
+    return panel
+
+
+## Tell about the project on the card.
+func _show(id: String) -> void:
+    if id == _shown:
+        return
+    _shown = id
+    var content: ContentDb = _game.content
     var mission := content.mission(id)
     var status: String = _game.session.mission_status(id)
-    var box := Ui.vbox(4)
-    box.custom_minimum_size = Vector2(CARD_WIDTH, 0)
-    box.add_child(Ui.label(tr(mission["title"]), 20, true))
+    _panel_title.text = tr(mission["title"])
     var asked := Grammar.format(
         tr("Asked by {names}"), {"names": MissionText.requesters(mission, content)}
     )
-    box.add_child(Ui.label("%s · %s" % [Texts.of(STATUS_KEYS[status]), asked], 16))
-    # NOTE (mristin):
-    # Only the open projects tell their problem, so that all the projects fit
-    # on one screen.
-    if status in ["available", "in_progress"]:
-        var brief := Ui.label(tr(mission["brief"]), 16, true)
-        brief.custom_minimum_size.x = CARD_WIDTH
-        box.add_child(brief)
-    var action: Button = null
+    _panel_status.text = "%s · %s" % [Texts.of(STATUS_KEYS[status]), asked]
+    _panel_brief.text = tr(mission["brief"])
+    _panel_after.visible = status == "locked"
+    _panel_action.visible = status != "locked"
     if status == "locked":
         var titles: Array[String] = []
         for prerequisite in mission["prerequisite_ids"]:
             titles.append(tr(content.mission(prerequisite)["title"]))
         var after := {"missions": ", ".join(titles)}
-        box.add_child(Ui.label(Grammar.format(tr("Opens after: {missions}"), after), 16, true))
+        _panel_after.text = Grammar.format(tr("Opens after: {missions}"), after)
     else:
-        action = Ui.button(Texts.of(ACTION_KEYS[status]), _open.bind(id), 260)
-        action.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-        box.add_child(action)
-    var panel := Ui.panel(box)
-    panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    var card := Sprites.box("card_paper", 60.0, Vector2(12, 10))
-    if card != null:
-        panel.add_theme_stylebox_override("panel", card)
-    if status == "locked":
-        panel.modulate = Color(1, 1, 1, 0.7)
-    return [panel, action]
+        _panel_action.text = Texts.of(ACTION_KEYS[status])
+
+
+## A raised hand points at a title as the mouse does (the hand cursor moves no
+## mouse); a locked title is pointed at too, although it can not be clicked.
+func _process(_delta: float) -> void:
+    if _hand_cursor == null or not _hand_cursor.enabled:
+        return
+    for point in _hand_cursor.cursors:
+        for id in _buttons:
+            if (_buttons[id] as Control).get_global_rect().has_point(point):
+                _show(id)
+                return
 
 
 func _open(id: String) -> void:
