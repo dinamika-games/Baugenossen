@@ -5,7 +5,9 @@ extends RefCounted
 ## This is not an engineering simulation. A part is supported if a chain of
 ## supported parts carries it down to the ground:
 ## * "base" (furniture, plants), "stairs" and "ladder": every cell of the bottom
-##   row stands on the ground, on a supported floor or roof, or on a beam;
+##   row stands on the ground, on a supported floor or roof, or on a beam; a
+##   part tagged "on_table" (the table lamp) may also stand on the top of a
+##   supported table (see [method table_under]);
 ## * "wall" (walls and doors): the base stands on the ground, on a supported
 ##   wall below, at a supported floor, or on a beam;
 ## * "beam": a cell of the bottom row stands on support, or an end is fixed to
@@ -98,6 +100,24 @@ static func surface_supported(grid: WorldGrid, report: Report, cell: Vector2i) -
     )
 
 
+## The table on whose top the part stands with its whole bottom row, if the
+## part may stand on a table (tagged "on_table"); else null. Other furniture
+## carries nothing.
+static func table_under(grid: WorldGrid, instance: PartInstance) -> PartInstance:
+    var definition := grid.definition_of(instance)
+    if not definition.has_tag("on_table") or instance.anchor.y == 0:
+        return null
+    var table: PartInstance = null
+    for dx in range(definition.footprint.x):
+        var below := grid.instance_in(WorldGrid.SLOT_CELLS, instance.anchor + Vector2i(dx, -1))
+        if below == null or not grid.definition_of(below).has_tag("table"):
+            return null
+        if table != null and below.id != table.id:
+            return null
+        table = below
+    return table
+
+
 static func _is_carried(
     grid: WorldGrid, report: Report, instance: PartInstance, definition: PartDef
 ) -> bool:
@@ -106,6 +126,8 @@ static func _is_carried(
         "none":
             return true
         "base", "stairs", "ladder":
+            if table_under(grid, instance) != null:
+                return report.supported.has(table_under(grid, instance).id)
             for dx in range(definition.footprint.x):
                 if not surface_supported(grid, report, anchor + Vector2i(dx, 0)):
                     return false

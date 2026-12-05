@@ -47,14 +47,14 @@ func solutions(mission_id: String) -> Array[WorldGrid]:
 func lunch_with_bench(grid: WorldGrid) -> void:
     builds.place(grid, "bench_basic", 4, 0)
     builds.place(grid, "table_basic", 7, 0)
-    builds.place(grid, "lamp_basic", 10, 0)
+    builds.place(grid, "lamp_street", 10, 0)
 
 
 func lunch_with_chairs(grid: WorldGrid) -> void:
     builds.place(grid, "chair_basic", 6, 0)
     builds.place(grid, "table_basic", 7, 0)
     builds.place(grid, "chair_basic", 9, 0, true)
-    builds.place(grid, "lamp_basic", 3, 0)
+    builds.place(grid, "lamp_street", 3, 0)
     builds.place(grid, "tree_small", 12, 0)
 
 

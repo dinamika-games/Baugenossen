@@ -325,6 +325,17 @@ def d_grass(w, h):
     return out
 
 
+def d_street_lamp(w, h):
+    post = "#2f4a3a"
+    return [
+        rect(w * 0.44, h * 0.2, w * 0.12, h * 0.78, post),
+        rect(w * 0.25, h * 0.95, w * 0.5, h * 0.05, post),
+        rect(w * 0.2, h * 0.04, w * 0.6, h * 0.13, "#f2d16b"),
+        rect(w * 0.15, h * 0.0, w * 0.7, h * 0.04, post),
+        rect(w * 0.3, h * 0.17, w * 0.4, h * 0.03, post),
+    ]
+
+
 def d_tree(w, h):
     r = min(w * 0.48, h * 0.33)
     cx, cy = w * 0.5, h * 0.33
@@ -1343,6 +1354,26 @@ PROMPTS = [
                 "image (the game hangs it there under the cab), a shiny golden-brass bell with a flared "
                 "rim, a soft highlight on its left side, and its round clapper just showing below the "
                 "rim.",
+            ),
+        ],
+    },
+    {
+        "dir": "23_street_lamp",
+        "title": "The street lamp for the outdoor levels",
+        "intro": "An outdoor lamp for a side-view garden in a construction game (we look at its side; it "
+        "stands on the **bottom edge** of its image). It must look as if it belongs with the bench, "
+        "the table lamp and the trees which are already painted.",
+        "sprites": [
+            (
+                "lamp_street",
+                128,
+                512,
+                d_street_lamp,
+                "An old-fashioned street lamp (1×4 cells): a slim dark green cast-iron post rising from "
+                "a wider round foot on the bottom edge, with a little decorative collar halfway up, and "
+                "at the top a lantern with four small panes of warm yellow glass, a dark green roof "
+                "and a little knob on top; a soft warm glow inside the glass (no glow outside the "
+                "image).",
             ),
         ],
     },

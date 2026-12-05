@@ -32,6 +32,7 @@ func _all_screens() -> void:
     await _show(game, "city_map")
     await _show(game, "book")
     await _show(game, "office")
+    await _show(game, "instruction")
     for id in game.content.mission_order:
         game.mission_id = id
         await _show(game, "build_site")

@@ -355,7 +355,7 @@
     {
       "id": "lamp_basic",
       "name": "Lamp",
-      "description": "A standing lamp.",
+      "description": "A small lamp, for the floor or a table.",
       "category_id": "utilities",
       "layer": "decor",
       "footprint": [
@@ -364,7 +364,8 @@
       ],
       "mass": 1,
       "tags": [
-        "lighting"
+        "lighting",
+        "on_table"
       ],
       "support_rule": "base",
       "material_id": "wood",
@@ -372,6 +373,27 @@
       "blocked_cells": [],
       "allowed_transforms": [],
       "colour_variants": 3
+    },
+    {
+      "id": "lamp_street",
+      "name": "Street lamp",
+      "description": "A lamp on a tall post, to light a garden or a path outside.",
+      "category_id": "utilities",
+      "layer": "decor",
+      "footprint": [
+        1,
+        4
+      ],
+      "mass": 1,
+      "tags": [
+        "lighting"
+      ],
+      "support_rule": "base",
+      "material_id": "steel",
+      "visual_id": "lamp_street",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
     },
     {
       "id": "bench_basic",

@@ -1,7 +1,8 @@
 extends "res://tests/godot/godot_test.gd"
 ## Check the simplified structural rules: what furniture, walls, beams, floors
 ## and roofs stand on, the overhang of a run of floor edges from its anchors,
-## the stairs and the ladders with both landings, chains of support, and that
+## the stairs and the ladders with both landings, the table lamp on a table,
+## chains of support, and that
 ## removing a support reports every part it carried (DESIGN.md, 2.5 and 12).
 ##
 ## The parts are put into the grid without validation, so that the evaluator
@@ -21,6 +22,7 @@ func _run() -> void:
     _test_span_on_beam()
     _test_stairs_and_ladders()
     _test_chains()
+    _test_on_table()
     _test_report()
 
 
@@ -32,6 +34,38 @@ func _add(grid: WorldGrid, part_id: String, x: int, y: int, mirrored := false) -
     var instance := PartInstance.create(grid.allocate_id(), part_id, Vector2i(x, y), mirrored)
     grid.add_instance(instance)
     return instance.id
+
+
+## A table carries the table lamp on its top, and nothing else; a floating
+## table carries nothing. Standing on a usable table, the lamp is usable.
+func _test_on_table() -> void:
+    var grid := _grid()
+    var table := _add(grid, "table_basic", 4, 0)
+    var lamp := _add(grid, "lamp_basic", 5, 2)
+    var street := _add(grid, "lamp_street", 4, 2)
+    var floating := _add(grid, "table_basic", 20, 3)
+    var lamp_up := _add(grid, "lamp_basic", 20, 5)
+    var report := SupportEvaluator.evaluate(grid)
+    check(report.is_supported(table), "a table on the ground")
+    check(report.is_supported(lamp), "carries a table lamp on its top")
+    check(not report.is_supported(street), "but not a street lamp")
+    check(not report.is_supported(lamp_up), "a floating table carries no lamp")
+    check(not report.is_supported(floating), "and stands on nothing")
+    var analysis := SiteAnalysis.analyse(grid)
+    check(analysis.is_usable(table), "the table can be used")
+    check(analysis.is_usable(lamp), "and so can the lamp on it")
+    check(not analysis.is_usable(lamp_up), "not the lamp on the floating table")
+
+    var beside := _grid()
+    _add(beside, "table_basic", 4, 0)
+    _add(beside, "table_basic", 6, 0)
+    var across := _add(beside, "lamp_basic", 5, 2)
+    report = SupportEvaluator.evaluate(beside)
+    check(report.is_supported(across), "a lamp on one table of two side by side")
+    var valid := Placement.validate(
+        beside, content.part("lamp_basic"), Vector2i(6, 2), false, Placement.Context.new()
+    )
+    check(valid.ok, "the crane can put a lamp on a table")
 
 
 func _test_base() -> void:

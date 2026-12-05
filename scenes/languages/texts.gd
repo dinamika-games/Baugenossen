@@ -48,7 +48,8 @@ const MESSAGES := {
     "PAUSE_RESUME": "Resume",
     "PAUSE_SAVE_AND_LEAVE": "Save and go to the projects",
     "PAUSE_SAVE_AND_QUIT": "Save and quit",
-    "PAUSE_TRACKING_LOST": "The camera lost sight of you, so everything stopped. Take your time.",
+    "PAUSE_TRACKING_LOST":
+    "The camera lost sight of you, so everything stopped. Take your time: the game goes on as soon as it sees you again.",
     "REVIEW_BACK": "Back to building",
     "REVIEW_COMPLETE": "Hand over to the residents",
     "REVIEW_RESUBMIT": "Hand over again",

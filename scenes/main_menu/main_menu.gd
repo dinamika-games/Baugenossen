@@ -1,5 +1,5 @@
 extends Control
-## Show the main menu: the motto, continue, new game, credits and quit, and
+## Show the main menu: the title, continue, new game, credits and quit, and
 ## the language.
 
 var _message: Label
@@ -12,19 +12,13 @@ func _ready() -> void:
     column.alignment = BoxContainer.ALIGNMENT_CENTER
     column.add_theme_constant_override("separation", Ui.BUTTON_GAP / 2)
     # NOTE (mristin):
-    # The title, the motto and the message stand close together, so that the
+    # The title and the message stand close together, so that the
     # menu fits on the screen with the buttons far enough apart.
     var heading := Ui.vbox(4)
     column.add_child(heading)
     for title in [Ui.label("Baugenossen", 60), Ui.label(tr("A City Built Together"), 26)]:
         title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         heading.add_child(title)
-    # NOTE (mristin):
-    # The motto of the game: nothing in it is bought (see Recognition).
-    var motto := Ui.label(tr("Money can't buy you love. Your neighbours give it."), 20)
-    motto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    motto.add_theme_color_override("font_color", Ui.ACCENT.darkened(0.25))
-    heading.add_child(motto)
     _message = Ui.label("", Ui.FONT_SIZE, true)
     _message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     _message.visible = false
@@ -35,7 +29,14 @@ func _ready() -> void:
     column.add_child(continue_button)
     var new_game := BoardButton.create(tr("New game"), _on_new_game, not has_save)
     column.add_child(new_game)
-    column.add_child(BoardButton.create(tr("Credits"), _on_credits))
+    # NOTE (mristin):
+    # How to play and the credits share a row, so that the menu fits on the
+    # screen.
+    var row := Ui.hbox(Ui.BUTTON_GAP)
+    row.alignment = BoxContainer.ALIGNMENT_CENTER
+    row.add_child(BoardButton.create(tr("How to play"), _game.show_instruction.bind("main_menu")))
+    row.add_child(BoardButton.create(tr("Credits"), _on_credits))
+    column.add_child(row)
     column.add_child(BoardButton.create(tr("Quit"), _on_quit))
     var languages := get_node_or_null("/root/Languages")
     if languages != null and languages.codes().size() > 1:
@@ -88,4 +89,6 @@ func _on_quit() -> void:
 func _on_new_game() -> void:
     _game.session.new_game()
     _game.session.save()
-    _game.go("city_map")
+    # NOTE (mristin):
+    # A new game first shows how to do a push-up and how it moves the crane.
+    _game.show_instruction("city_map")

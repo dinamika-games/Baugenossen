@@ -70,7 +70,7 @@
     {
       "id": "lunch_outside",
       "title": "Lunch in the Open",
-      "brief": "Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and a lamp for the dark winter days.",
+      "brief": "Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and a street lamp for the dark winter days.",
       "site_id": "meadow_20_12",
       "requester_ids": [
         "priya"
@@ -105,7 +105,7 @@
         {
           "id": "lamp",
           "type": "usable_tag_count",
-          "text": "A lamp ({current} of {required})",
+          "text": "A street lamp ({current} of {required})",
           "tag": "lighting",
           "minimum": 1
         },
@@ -130,7 +130,7 @@
         "table_basic": 1,
         "chair_basic": 2,
         "bench_basic": 1,
-        "lamp_basic": 2,
+        "lamp_street": 2,
         "tree_small": 1,
         "grass_patch": 2
       }
@@ -1242,7 +1242,7 @@
         "tree_small": 3,
         "grass_patch": 8,
         "flower_bed": 4,
-        "lamp_basic": 2
+        "lamp_street": 2
       }
     },
     {

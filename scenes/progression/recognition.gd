@@ -1,7 +1,7 @@
 class_name Recognition
 extends RefCounted
 ## Apply the rules of the gratitude and the recognition (DESIGN.md, 4):
-## money can't buy you love, and nothing here is bought. Every resident
+## nothing here is bought. Every resident
 ## keeps their own gratitude: the thanks of the projects which they asked for
 ## and of their wishes which were fulfilled. It is never spent, never lost
 ## and never passed from one resident to another. When a resident's gratitude

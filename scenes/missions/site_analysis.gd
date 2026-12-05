@@ -10,7 +10,8 @@ var rooms: RoomDetector.Result
 var navigation: NavigationGraph
 ## The standing cells reachable from the entry, with their distances.
 var reachable: Dictionary = {}
-## The usable instances (as keys): one of their interaction cells is reachable.
+## The usable instances (as keys): one of their interaction cells is
+## reachable, or they stand on a usable table (the table lamp).
 var usable: Dictionary = {}
 ## The room of each instance which has a cell indoors (ID -> room ID).
 var room_of_instance: Dictionary = {}
@@ -35,6 +36,10 @@ static func analyse(world: WorldGrid) -> SiteAnalysis:
             if analysis.rooms.is_indoor(cell):
                 analysis.room_of_instance[id] = analysis.rooms.room_at(cell)
                 break
+    for id in world.sorted_ids():
+        var table := SupportEvaluator.table_under(world, world.instances[id])
+        if table != null and analysis.usable.has(table.id):
+            analysis.usable[id] = true
     return analysis
 
 

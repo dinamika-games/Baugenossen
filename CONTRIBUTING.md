@@ -46,6 +46,12 @@ $GODOT --path .
 * `--windowed` (of Godot, before `--`): run in a window instead of full screen,
 * `--log-pose` or `--log-pose=<lines a second>` (10 by default): log the body pose (see below).
 
+The instruction (DESIGN.md, 7) plays on its own with `$GODOT --path . scenes/instruction/instruction.tscn -- --no-camera` (it goes on to the city map, which goes back to the main menu without a game). To look at it frame by frame, render it to PNGs with Godot's movie maker (a frame every half second; about 180 MB):
+
+```
+$GODOT --path . scenes/instruction/instruction.tscn --windowed --resolution 960x540 --fixed-fps 2 --write-movie /tmp/instruction/f.png --quit-after 260 -- --no-camera
+```
+
 ## The pose log
 
 To find the bugs of the body controls without recording any pictures (a recording is too heavy for the disk), start the game with `-- --log-pose`.
@@ -83,7 +89,7 @@ The Godot tests:
 * `test_persistence.gd`: roundtrip, incomplete sites, backup after corruption, unknown versions, migration, invalid values, a completion counts once after a restart;
 * `test_pose_logs.gd`: the pose logs of real players in `dev/test_data/` (tracked, push-ups to the ground, the background moves nothing);
 * `test_input.gd`: synthetic pose sequences: neutral, the lean, dips, tracking loss, reacquisition, the catalogue, concurrent confirms, dwell;
-* `test_body_loop.gd`: plays the tutorial with a synthetic body (leaning, going down and up: grabbing in the yard, putting down, lifting up again, giving back, solving the puzzle), and checks that neither the keys nor the mouse move the hook; `test_hand_cursor.gd`: the dwell clicks, toggles, disabled and scrolled-away buttons, and scrolling;
+* `test_body_loop.gd`: plays the tutorial with a synthetic body (leaning, going down and up: grabbing in the yard, putting down, lifting up again, giving back, solving the puzzle; losing the body and coming back low, which goes on by itself and puts nothing down; putting down the wall lifted from its tall card), and checks that neither the keys nor the mouse move the hook; `test_hand_cursor.gd`: the dwell clicks, toggles, disabled and scrolled-away buttons, and scrolling;
 * `test_screens.gd`: starts every screen; `test_localization.gd`: the translation coverage.
 
 Run one with `$GODOT --headless --fixed-fps 60 --path . --script tests/godot/test_missions.gd`. The tests write only into `user://tests/`.

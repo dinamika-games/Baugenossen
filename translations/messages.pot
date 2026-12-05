@@ -14,10 +14,6 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: scenes/book/book.gd scenes/main_menu/main_menu.gd
-msgid "Money can't buy you love. Your neighbours give it."
-msgstr ""
-
 #: scenes/book/book.gd
 msgid "Your title: {title}"
 msgstr ""
@@ -158,6 +154,135 @@ msgstr ""
 msgid "Opens after: {missions}"
 msgstr ""
 
+#: scenes/instruction/instruction.gd
+msgid "1/2: A push-up, done right"
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Hello, builder! Let's learn the push-up."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Kneel and put your hands on the floor, a bit wider than your shoulders."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "On your knees, it is easier."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "On your toes, it is harder. Both are good."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Keep your body straight, like a plank."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Look at the floor, a little ahead of your hands."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Bend your elbows slowly, down towards the floor..."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "...and push yourself back up."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Don't let your hips sag..."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "...keep your body straight."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Don't stick your bottom up..."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "...keep it in line with your back."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Don't let your head hang..."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "...look a little ahead of your hands."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Rest whenever you like. Go slowly, and do as many as feel good."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Not fast and jerky..."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "...but slowly and calmly."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "2/2: How you move the crane"
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "This is you, as the camera sees you."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "The yellow dot sits between your shoulders."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Lean to the left, and the hook goes left."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Hold still in the middle, and the hook stops."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Lean to the right, and the hook goes right."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Lean until the hook is above the bench in the yard."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Go down, and the hook goes down: it takes what it touches."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Push up, and the hook lifts it."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Lean to carry it over the site..."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "...and go down to put it where you like."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Need a break? Just get up: the game waits."
+msgstr ""
+
+#: scenes/instruction/instruction.gd
+msgid "Back on your hands, and the game goes on by itself."
+msgstr ""
+
+#. a button, at most 20 characters
+#: scenes/instruction/instruction.gd
+msgid "Skip"
+msgstr ""
+
 #: scenes/main_menu/credits.gd scenes/main_menu/main_menu.gd
 msgid "Credits"
 msgstr ""
@@ -172,6 +297,10 @@ msgstr ""
 
 #: scenes/main_menu/main_menu.gd
 msgid "New game"
+msgstr ""
+
+#: scenes/main_menu/main_menu.gd
+msgid "How to play"
 msgstr ""
 
 #: scenes/main_menu/main_menu.gd
@@ -424,7 +553,9 @@ msgstr ""
 
 #. message PAUSE_TRACKING_LOST
 #: scenes/languages/texts.gd
-msgid "The camera lost sight of you, so everything stopped. Take your time."
+msgid ""
+"The camera lost sight of you, so everything stopped. Take your time: the game goes on as soon as "
+"it sees you again."
 msgstr ""
 
 #. message REVIEW_BACK
@@ -838,7 +969,7 @@ msgstr ""
 #: data/missions.json
 msgid ""
 "Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and"
-" a lamp for the dark winter days."
+" a street lamp for the dark winter days."
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
@@ -853,7 +984,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A lamp ({current} of {required})"
+msgid "A street lamp ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1513,7 +1644,17 @@ msgstr ""
 
 #. what a part, an attribute or a perk does, one short sentence
 #: data/parts.json
-msgid "A standing lamp."
+msgid "A small lamp, for the floor or a table."
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+msgid "Street lamp"
+msgstr ""
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+msgid "A lamp on a tall post, to light a garden or a path outside."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)

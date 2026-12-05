@@ -1279,6 +1279,24 @@
           "dir": "sprites"
         }
       ]
+    },
+    {
+      "file": "Vintage Green Street Lamp.png",
+      "sprites": [
+        {
+          "id": "lamp_street",
+          "at": [
+            155,
+            500
+          ],
+          "size": [
+            128,
+            512
+          ],
+          "fit": "bottom",
+          "dir": "parts"
+        }
+      ]
     }
   ]
 }

@@ -5,8 +5,10 @@ extends "res://tests/godot/godot_test.gd"
 ## one up again, gives parts back to the yard, and solves the puzzle, which
 ## completes by itself. Check that neither the keys nor the mouse move the
 ## hook, that the level is completed and saved, and that a push-up goes on to
-## the next level. The contracts of the build site are checked on every frame
-## (see contracts/contract_book.gd).
+## the next level. Losing the body pauses, and the game goes on by itself once
+## it is back, without putting anything down. A wall lifted from its tall card
+## in the yard can be put down. The contracts of the build site are checked on
+## every frame (see contracts/contract_book.gd).
 
 const ContractBook := preload("res://tests/godot/contracts/contract_book.gd")
 const GameFixture := preload("res://tests/godot/game_fixture.gd")
@@ -98,6 +100,8 @@ func _run() -> void:
     check_equal(site.grid.instances.size(), 1, "it goes back to the yard")
     check_equal(site.supply.kinds.back(), "stove_basic", "which gets a place for it")
 
+    await _lose_and_come_back()
+
     for step in [[2, 12.5], [3, 12.5]]:
         await _move_hook_to(_yard_x(step[0]))
         await _down_and_up()
@@ -122,9 +126,59 @@ func _run() -> void:
     game.session.replay("place_to_sit")
     check(game.session.open_site("place_to_sit").instances.is_empty(), "a replay starts empty")
     check_equal(game.session.mission_status("place_to_sit"), "completed", "and stays solved")
+    await _put_down_the_wall(game)
     check(book.checks() > 10000, "the contracts were checked (%d times)" % book.checks())
     for violation in book.violations():
         check(false, "the contract is broken: %s" % violation)
+
+
+## Get up with a chair on the hook, and come back low, at the bottom of a
+## push-up: the game goes on by itself, and puts nothing down before the hook
+## rose again.
+func _lose_and_come_back() -> void:
+    await _move_hook_to(_yard_x(1))
+    await _down_and_up()
+    check_equal(site.carried, "chair_basic", "a chair is grabbed before getting up")
+    await _move_hook_to(9.5)
+    body.present = false
+    await _frames(60)
+    check_equal(site.dispatcher.state, InputDispatcher.PAUSED, "losing the body pauses")
+    body.rise = -0.22
+    body.present = true
+    await _frames(60)
+    check_equal(site.dispatcher.state, InputDispatcher.BUILD, "back, the game goes on by itself")
+    check_equal(site.carried, "chair_basic", "and coming back low puts nothing down")
+    body.rise = 0.0
+    await _frames(45)
+    await _move_hook_to(_yard_x(1))
+    await _down_and_up()
+    check_equal(site.carried, "", "the chair goes back to the yard")
+    await _frames(30)
+    site.dispatcher.dispatch("pause")
+    await _frames(60)
+    check_equal(site.dispatcher.state, InputDispatcher.PAUSED, "a pause of the player stays")
+    site.dispatcher.dispatch("resume")
+    # NOTE (mristin):
+    # A resume asks for the neutral posture before the hook moves sideways.
+    await _frames(60)
+
+
+## The wall waits on a card in the yard almost as high as the hook's way: once
+## lifted, it can still be put down.
+func _put_down_the_wall(game: Node) -> void:
+    game.mission_id = "wind_wall"
+    game.go("build_site")
+    await _frames(180)
+    site = current_scene
+    check_equal(site.mission_id, "wind_wall", "the wind wall opens")
+    var index: int = site.supply.kinds.find("wall_wood")
+    await _move_hook_to(_yard_x(index))
+    await _down_and_up()
+    check_equal(site.carried, "wall_wood", "the wall is lifted from the yard")
+    await _move_hook_to(10.0)
+    await _down_and_up()
+    check_equal(site.carried, "", "and put down on the site")
+    check_equal(site.grid.instances.size(), 1, "where it stands")
 
 
 ## Lean until the hook is over the column, then hold neutral.

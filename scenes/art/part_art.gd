@@ -239,6 +239,15 @@ static func _draw_furniture(
                     pick([Color("f2d16b"), Color("f29b6b"), Color("9bd1f2")], variant) * fade
                 )
             )
+        "lamp_street":
+            var post := Color("2f4a3a") * fade
+            canvas.draw_rect(_flip(rect, Rect2(0.44, 0.2, 0.12, 0.78), false), post)
+            canvas.draw_rect(_flip(rect, Rect2(0.25, 0.95, 0.5, 0.05), false), post)
+            canvas.draw_rect(
+                _flip(rect, Rect2(0.2, 0.04, 0.6, 0.13), false), Color("f2d16b") * fade
+            )
+            canvas.draw_rect(_flip(rect, Rect2(0.15, 0.0, 0.7, 0.04), false), post)
+            canvas.draw_rect(_flip(rect, Rect2(0.3, 0.17, 0.4, 0.03), false), post)
         "flower_bed":
             canvas.draw_rect(_flip(rect, Rect2(0, 0.6, 1, 0.4), false), Color("7a5232") * fade)
             for i in range(5):

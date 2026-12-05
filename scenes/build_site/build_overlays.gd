@@ -66,7 +66,9 @@ func show_pause(reason_key: String, body_controls: bool) -> void:
     _open(tr("Paused"))
     if reason_key != "":
         _box.add_child(Ui.label(Texts.of(reason_key), Ui.FONT_SIZE, true))
-    if body_controls:
+    # NOTE (mristin):
+    # After a lost tracking, the game goes on by itself once the body is back.
+    if body_controls and reason_key != "PAUSE_TRACKING_LOST":
         _box.add_child(Ui.label(Texts.of("PAUSE_BODY_RESUME_HINT"), 18, true))
     var resume := _add_button("PAUSE_RESUME", "resume")
     _add_button("PAUSE_SAVE_AND_LEAVE", "leave")

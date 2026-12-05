@@ -19,11 +19,14 @@ const SCREENS := {
     "credits": "res://scenes/main_menu/credits.tscn",
     "book": "res://scenes/book/book.tscn",
     "office": "res://scenes/office/office.tscn",
+    "instruction": "res://scenes/instruction/instruction.tscn",
 }
 
 var content: ContentDb
 var session: GameSession
 var mission_id := ""
+## The screen the instruction goes on to (see [method show_instruction]).
+var after_instruction := "city_map"
 var pose_provider: PoseProvider = null
 
 var _quit_left := 0.0
@@ -110,6 +113,13 @@ func _notification(what: int) -> void:
 
 func go(screen: String) -> void:
     get_tree().change_scene_to_file.call_deferred(SCREENS[screen])
+
+
+## Show the instruction (how to do a push-up and how it moves the crane),
+## then go on to the screen.
+func show_instruction(then: String) -> void:
+    after_instruction = then
+    go("instruction")
 
 
 ## Start the camera, unless it is forbidden or nobody can see the game.

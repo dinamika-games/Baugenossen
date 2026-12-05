@@ -24,14 +24,21 @@ const COMPLETE_PAUSE := 1.5
 const COMPLETE_SECONDS := 15.0
 ## The hook acts when it is this close above what is below it, in cells.
 const TOUCH := 0.3
-## After an action, the hook must rise this far before the next one.
+## After an action, the hook must rise this far before the next one (at most
+## to the top of its way).
 const REARM := 1.5
+## Back after a lost tracking, the site goes on once the body was tracked this
+## long, in seconds.
+const BACK_SECONDS := 0.3
 ## How fast the hook follows the body up and down, in cells a second.
 const HOOK_SPEED_Y := 30.0
 ## The hook's height follows the body only when the body moved more than this,
 ## in cells, so that it stands still while the player holds still; at the top
 ## and at the ground, it follows at once.
 const HOOK_DEAD_BAND := 0.8
+## The hook counts as at the top or the ground of its way this close to it, in
+## cells (the smoothed height of the body only comes close to its ends).
+const HOOK_EDGE := 0.05
 ## The top of the hook's way lies this far above the site.
 const ABOVE_SITE := 1.0
 
@@ -82,6 +89,12 @@ var _completed_at := 0.0
 var _leaving := false
 ## Whether the body was tracked in this visit: only then a loss pauses.
 var _body_seen := false
+## Whether the site paused since the tracking was lost: then it goes on by
+## itself once the body is back.
+var _paused_for_loss := false
+## Since when the body is tracked again (in the time of the pose provider), or
+## -1.
+var _back_since := -1.0
 ## What the site waits for before the hook can move: "" or "camera".
 var _waiting := ""
 var _pose_log: PoseLog = PoseLog.from_args(OS.get_cmdline_user_args())
@@ -282,9 +295,29 @@ func _process_pose() -> void:
         if _body_seen:
             _pause_reason = "PAUSE_TRACKING_LOST"
             dispatcher.dispatch("pause")
+            _paused_for_loss = dispatcher.state == InputDispatcher.PAUSED
     if pose.tracking == "ok":
         _body_seen = true
+    _resume_when_back(provider.now())
     _refresh_status()
+
+
+## Go on by itself once the body is back after a lost tracking, without a
+## button or a push-up. The hook does not act before it rose again.
+func _resume_when_back(now: float) -> void:
+    if not _paused_for_loss or dispatcher.state != InputDispatcher.PAUSED:
+        _paused_for_loss = false
+        _back_since = -1.0
+        return
+    if pose.tracking != "ok":
+        _back_since = -1.0
+        return
+    if _back_since < 0.0:
+        _back_since = now
+    if now - _back_since >= BACK_SECONDS:
+        _paused_for_loss = false
+        _back_since = -1.0
+        dispatcher.dispatch("resume")
 
 
 ## The settings which matter for reading a pose log.
@@ -331,6 +364,10 @@ func _on_command(action: String, argument: Variant) -> void:
         "resume":
             overlays.hide_all()
             pose.rearm()
+            # NOTE (mristin):
+            # Back on the hands, maybe low: the hook must rise before it acts,
+            # so that coming back never puts anything down.
+            _disarm()
         "zoom_camera":
             camera.zoom = (camera.zoom * float(argument)).clamp(Vector2(0.25, 0.25), Vector2(3, 3))
         "pan_camera":
@@ -399,8 +436,8 @@ func _move_hook(dx: float, target_y: float) -> void:
     if (
         is_inf(_held_y)
         or absf(target_y - _held_y) > HOOK_DEAD_BAND
-        or target_y <= 0.0
-        or target_y >= top_height()
+        or target_y <= HOOK_EDGE
+        or target_y >= top_height() - HOOK_EDGE
     ):
         _held_y = target_y
     target_y = _held_y
@@ -419,9 +456,15 @@ func _move_hook(dx: float, target_y: float) -> void:
         # NOTE (mristin):
         # From where the hook is: after giving a part back, the hook is above
         # the yard's parts, and must rise before it grabs one.
-        _rearm_y = maxf(hook.y, hook_floor) + REARM
-        _armed = false
+        _disarm()
     _follow_hook()
+
+
+## The hook acts again only once it rose by [constant REARM], or to the top of
+## its way (the hook lifts a wall from the yard just below the top).
+func _disarm() -> void:
+    _rearm_y = minf(maxf(hook.y, hook_floor) + REARM, top_height() - HOOK_EDGE)
+    _armed = false
 
 
 ## Find what is under the hook, and how low the hook can go there.

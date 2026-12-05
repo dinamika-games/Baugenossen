@@ -1,5 +1,5 @@
 extends Control
-## Show the journeyman's book (DESIGN.md, 4): the motto, the player's title
+## Show the journeyman's book (DESIGN.md, 4): the player's title
 ## and stamps (one for every solved project and one for every fulfilled
 ## wish), and the gratitude of every resident they met, with the gifts the
 ## resident gave. Nothing is bought here, and nothing is promised: it only
@@ -50,9 +50,6 @@ func _ready() -> void:
     var back := Ui.button(tr("Back"), _on_back)
     header.add_child(back)
     column.add_child(header)
-    var motto := Ui.label(tr("Money can't buy you love. Your neighbours give it."), 22)
-    motto.add_theme_color_override("font_color", Ui.ACCENT.darkened(0.25))
-    column.add_child(motto)
     var row := Ui.hbox(Ui.BUTTON_GAP / 2)
     row.size_flags_vertical = Control.SIZE_EXPAND_FILL
     column.add_child(row)
