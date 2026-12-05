@@ -685,11 +685,11 @@ msgstr "einem Raum fehlt noch etwas"
 msgid "the room has no way in"
 msgstr "der Raum hat keinen Eingang"
 
-#. message HINT_ROOM_TOO_SMALL
+#. message HINT_ROOM_TOO_NARROW
 #: scenes/languages/texts.gd
 #, fuzzy
-msgid "the room is too small"
-msgstr "der Raum ist zu klein"
+msgid "the room is too narrow: move a wall outwards"
+msgstr "der Raum ist zu schmal: Versetz eine Wand nach außen"
 
 #. message HINT_SAME_ROOM
 #: scenes/languages/texts.gd
@@ -1382,8 +1382,8 @@ msgstr "Jetzt bleibt das Werkzeug trocken, sogar im Sturm. Danke!"
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 #, fuzzy
-msgid "A closed shed of at least 12 cells ({current} of {required})"
-msgstr "Ein geschlossener Schuppen mit mindestens 12 Feldern ({current} von {required})"
+msgid "A closed shed at least 2 cells wide ({current} of {required})"
+msgstr "Ein geschlossener Schuppen, mindestens 2 Felder breit ({current} von {required})"
 
 #. the title of a project, a few words
 #: data/missions.json
@@ -1411,8 +1411,8 @@ msgstr "Eine eigene Hütte zum Malen. Glücklicher könnte ich nicht sein!"
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 #, fuzzy
-msgid "A closed hut of at least 12 cells with a door ({current} of {required})"
-msgstr "Eine geschlossene Hütte mit mindestens 12 Feldern und Tür ({current} von {required})"
+msgid "A closed hut at least 2 cells wide, with a door ({current} of {required})"
+msgstr "Eine geschlossene Hütte, mindestens 2 Felder breit, mit Tür ({current} von {required})"
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
@@ -1457,8 +1457,8 @@ msgstr "Zum ersten Mal seit Jahren habe ich den ganzen Tag durchgeschlafen. Dank
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 #, fuzzy
-msgid "A closed room of at least 18 cells with a door ({current} of {required})"
-msgstr "Ein geschlossener Raum mit mindestens 18 Feldern und Tür ({current} von {required})"
+msgid "A closed room at least 3 cells wide, with a door ({current} of {required})"
+msgstr "Ein geschlossener Raum, mindestens 3 Felder breit, mit Tür ({current} von {required})"
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
@@ -1503,8 +1503,8 @@ msgstr "Kommt heute Abend vorbei: Das erste Essen aus meiner neuen Küche ist f�
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 #, fuzzy
-msgid "A closed room of at least 24 cells with a door ({current} of {required})"
-msgstr "Ein geschlossener Raum mit mindestens 24 Feldern und Tür ({current} von {required})"
+msgid "A closed room at least 4 cells wide, with a door ({current} of {required})"
+msgstr "Ein geschlossener Raum, mindestens 4 Felder breit, mit Tür ({current} von {required})"
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
@@ -1570,11 +1570,11 @@ msgstr "Nie mehr in Hausschuhen über den Hof. Danke!"
 #: data/missions.json
 #, fuzzy
 msgid ""
-"A bedroom of at least 18 cells with a bed, and a washroom of at least 12 cells with a toilet and a"
-" sink ({current} of {required})"
+"A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+" a sink ({current} of {required})"
 msgstr ""
-"Ein Schlafzimmer mit mindestens 18 Feldern und Bett, und ein Bad mit mindestens 12 Feldern, "
-"Toilette und Waschbecken ({current} von {required})"
+"Ein Schlafzimmer, mindestens 3 Felder breit, mit Bett, und ein Bad, mindestens 2 Felder breit, mit"
+" Toilette und Waschbecken ({current} von {required})"
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
@@ -1668,8 +1668,8 @@ msgstr "unten"
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 #, fuzzy
-msgid "A bedroom of at least 18 cells ({current} of {required})"
-msgstr "Ein Schlafzimmer mit mindestens 18 Feldern ({current} von {required})"
+msgid "A bedroom at least 3 cells wide ({current} of {required})"
+msgstr "Ein Schlafzimmer, mindestens 3 Felder breit ({current} von {required})"
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
@@ -1722,9 +1722,9 @@ msgstr "Die Kinder sind da, und alle haben ein Bett. Das wird ein Sommer!"
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 #, fuzzy
-msgid "Two bedrooms of at least 18 cells, each with a bed ({current} of {required})"
+msgid "Two bedrooms at least 3 cells wide, each with a bed ({current} of {required})"
 msgstr ""
-"Zwei Schlafzimmer mit mindestens 18 Feldern, jedes mit einem Bett ({current} von {required})"
+"Zwei Schlafzimmer, mindestens 3 Felder breit, jedes mit einem Bett ({current} von {required})"
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
@@ -1769,8 +1769,8 @@ msgstr "Ein eigenes Zuhause, trocken und warm. Danke!"
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 #, fuzzy
-msgid "A closed room of at least 24 cells with a way in ({current} of {required})"
-msgstr "Ein geschlossener Raum mit mindestens 24 Feldern und Eingang ({current} von {required})"
+msgid "A closed room at least 4 cells wide, with a way in ({current} of {required})"
+msgstr "Ein geschlossener Raum, mindestens 4 Felder breit, mit Eingang ({current} von {required})"
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
@@ -1916,9 +1916,9 @@ msgstr "Zwei Räume voller Ideen. Hier reparieren wir alle Fahrräder der Straß
 #: data/missions.json
 #, fuzzy
 msgid ""
-"Two rooms of at least 18 cells, each with a table, a seat and a lamp ({current} of {required})"
+"Two rooms at least 3 cells wide, each with a table, a seat and a lamp ({current} of {required})"
 msgstr ""
-"Zwei Räume mit mindestens 18 Feldern, jeder mit Tisch, Sitzplatz und Lampe ({current} von "
+"Zwei Räume, mindestens 3 Felder breit, jeder mit Tisch, Sitzplatz und Lampe ({current} von "
 "{required})"
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
@@ -2460,39 +2460,3 @@ msgstr "Die Wiese"
 #, fuzzy
 msgid "The flat plot"
 msgstr "Das flache Grundstück"
-
-#, fuzzy
-#~ msgid "Calibrating…"
-#~ msgstr "Kalibrieren …"
-
-#, fuzzy
-#~ msgid "Body: hold still…"
-#~ msgstr "Körper: Halt still …"
-
-#, fuzzy
-#~ msgid ""
-#~ "Go into your push-up position (or on your knees, hands on the floor) and hold still for a moment: "
-#~ "the crane learns your posture."
-#~ msgstr ""
-#~ "Geh in die Liegestützhaltung (oder auf die Knie, die Hände am Boden) und halt einen Moment still: "
-#~ "Der Kran lernt deine Haltung."
-
-#, fuzzy
-#~ msgid ""
-#~ "Your elbows moved away: hold still in your push-up position, and the crane learns your posture "
-#~ "anew."
-#~ msgstr ""
-#~ "Deine Ellbogen sind verrutscht: Halt still in deiner Liegestützhaltung, und der Kran lernt deine "
-#~ "Haltung neu."
-
-#, fuzzy
-#~ msgid "Move into the camera picture, so that it sees your shoulders, elbows and hands."
-#~ msgstr "Geh ins Kamerabild, damit sie deine Schultern, Ellbogen und Hände sieht."
-
-#, fuzzy
-#~ msgid "Learn my posture again"
-#~ msgstr "Meine Haltung neu lernen"
-
-#, fuzzy
-#~ msgid "Move into the camera picture, so that it sees your shoulders and elbows."
-#~ msgstr "Geh ins Kamerabild, damit sie deine Schultern und Ellbogen sieht."

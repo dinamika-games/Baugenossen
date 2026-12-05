@@ -56,6 +56,7 @@ func _test_room_boundaries() -> void:
     var rooms := RoomDetector.detect(grid)
     check_equal(rooms.rooms.size(), 1, "a box closed by a door is a room")
     check_equal(rooms.rooms[0].area(), 24, "of 4 x 6 cells")
+    check_equal(rooms.rooms[0].width(), 4, "4 cells wide")
     check_equal(rooms.rooms[0].cells[0], Vector2i(4, 0), "the cells are sorted")
     check(rooms.is_indoor(Vector2i(7, 5)), "the top right cell is indoors")
     check(not rooms.is_indoor(Vector2i(8, 0)), "the cell right of the box is not")
@@ -92,6 +93,7 @@ func _test_room_boundaries() -> void:
     check_equal(split.rooms.size(), 2, "a floor in a box makes two rooms")
     check_equal(split.rooms[0].area(), 12, "the lower one of 4 x 3")
     check_equal(split.rooms[1].area(), 12, "and the upper one")
+    check_equal(split.rooms[1].width(), 4, "both 4 cells wide")
     check(split.room_at(Vector2i(5, 2)) != split.room_at(Vector2i(5, 3)), "they differ")
 
 

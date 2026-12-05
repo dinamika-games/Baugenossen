@@ -550,9 +550,9 @@ msgstr ""
 msgid "the room has no way in"
 msgstr ""
 
-#. message HINT_ROOM_TOO_SMALL
+#. message HINT_ROOM_TOO_NARROW
 #: scenes/languages/texts.gd
-msgid "the room is too small"
+msgid "the room is too narrow: move a wall outwards"
 msgstr ""
 
 #. message HINT_SAME_ROOM
@@ -1103,7 +1103,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A closed shed of at least 12 cells ({current} of {required})"
+msgid "A closed shed at least 2 cells wide ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
@@ -1125,7 +1125,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A closed hut of at least 12 cells with a door ({current} of {required})"
+msgid "A closed hut at least 2 cells wide, with a door ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1162,7 +1162,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A closed room of at least 18 cells with a door ({current} of {required})"
+msgid "A closed room at least 3 cells wide, with a door ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1199,7 +1199,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A closed room of at least 24 cells with a door ({current} of {required})"
+msgid "A closed room at least 4 cells wide, with a door ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1253,8 +1253,8 @@ msgstr ""
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 msgid ""
-"A bedroom of at least 18 cells with a bed, and a washroom of at least 12 cells with a toilet and a"
-" sink ({current} of {required})"
+"A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+" a sink ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1329,7 +1329,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A bedroom of at least 18 cells ({current} of {required})"
+msgid "A bedroom at least 3 cells wide ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1372,7 +1372,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "Two bedrooms of at least 18 cells, each with a bed ({current} of {required})"
+msgid "Two bedrooms at least 3 cells wide, each with a bed ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1409,7 +1409,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A closed room of at least 24 cells with a way in ({current} of {required})"
+msgid "A closed room at least 4 cells wide, with a way in ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1529,7 +1529,7 @@ msgstr ""
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
 msgid ""
-"Two rooms of at least 18 cells, each with a table, a seat and a lamp ({current} of {required})"
+"Two rooms at least 3 cells wide, each with a table, a seat and a lamp ({current} of {required})"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)

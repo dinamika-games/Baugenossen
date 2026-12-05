@@ -49,7 +49,7 @@ const MESSAGES := {
     "HINT_ROOM_LACKS": "the room still needs this: {part}",
     "HINT_ROOM_MISSING_THINGS": "a room still lacks something",
     "HINT_ROOM_NO_ENTRANCE": "the room has no way in",
-    "HINT_ROOM_TOO_SMALL": "the room is too small",
+    "HINT_ROOM_TOO_NARROW": "the room is too narrow: move a wall outwards",
     "HINT_SAME_ROOM": "the things must stand together in one room",
     "HINT_TOO_HIGH": "the construction is too high",
     "HINT_UNREACHABLE": "nobody can reach it: add a door, stairs or a way",

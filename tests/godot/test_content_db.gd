@@ -316,10 +316,10 @@ func _test_objectives() -> void:
     )
 
     data = _data("missions.json")
-    _first_objective(data, "first_home").erase("minimum_area")
+    _first_objective(data, "first_home").erase("minimum_width")
     _expect_failure(
         {"missions.json": data},
-        ["first_home, objective room: lacks the parameter minimum_area"],
+        ["first_home, objective room: lacks the parameter minimum_width"],
         "a missing parameter"
     )
 

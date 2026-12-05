@@ -223,9 +223,9 @@
         {
           "id": "room",
           "type": "enclosed_room_count",
-          "text": "A closed shed of at least 12 cells ({current} of {required})",
+          "text": "A closed shed at least 2 cells wide ({current} of {required})",
           "minimum": 1,
-          "minimum_area": 12,
+          "minimum_width": 2,
           "accessible": false
         },
         {
@@ -273,9 +273,9 @@
         {
           "id": "room",
           "type": "enclosed_room_count",
-          "text": "A closed hut of at least 12 cells with a door ({current} of {required})",
+          "text": "A closed hut at least 2 cells wide, with a door ({current} of {required})",
           "minimum": 1,
-          "minimum_area": 12,
+          "minimum_width": 2,
           "accessible": true
         },
         {
@@ -348,9 +348,9 @@
         {
           "id": "room",
           "type": "enclosed_room_count",
-          "text": "A closed room of at least 18 cells with a door ({current} of {required})",
+          "text": "A closed room at least 3 cells wide, with a door ({current} of {required})",
           "minimum": 1,
-          "minimum_area": 18,
+          "minimum_width": 3,
           "accessible": true
         },
         {
@@ -442,9 +442,9 @@
         {
           "id": "room",
           "type": "enclosed_room_count",
-          "text": "A closed room of at least 24 cells with a door ({current} of {required})",
+          "text": "A closed room at least 4 cells wide, with a door ({current} of {required})",
           "minimum": 1,
-          "minimum_area": 24,
+          "minimum_width": 4,
           "accessible": true
         },
         {
@@ -568,20 +568,20 @@
         {
           "id": "rooms",
           "type": "distinct_rooms_with_tags",
-          "text": "A bedroom of at least 18 cells with a bed, and a washroom of at least 12 cells with a toilet and a sink ({current} of {required})",
+          "text": "A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and a sink ({current} of {required})",
           "requirements": [
             {
               "tags": [
                 "sleep_capacity"
               ],
-              "minimum_area": 18
+              "minimum_width": 3
             },
             {
               "tags": [
                 "toilet",
                 "hygiene"
               ],
-              "minimum_area": 12
+              "minimum_width": 2
             }
           ]
         },
@@ -751,12 +751,12 @@
         {
           "id": "bedroom",
           "type": "room_with_tags",
-          "text": "A bedroom of at least 18 cells ({current} of {required})",
+          "text": "A bedroom at least 3 cells wide ({current} of {required})",
           "tags": [
             "sleep_capacity"
           ],
           "minimum_count": 1,
-          "minimum_area": 18
+          "minimum_width": 3
         },
         {
           "id": "bed",
@@ -845,19 +845,19 @@
         {
           "id": "bedrooms",
           "type": "distinct_rooms_with_tags",
-          "text": "Two bedrooms of at least 18 cells, each with a bed ({current} of {required})",
+          "text": "Two bedrooms at least 3 cells wide, each with a bed ({current} of {required})",
           "requirements": [
             {
               "tags": [
                 "sleep_capacity"
               ],
-              "minimum_area": 18
+              "minimum_width": 3
             },
             {
               "tags": [
                 "sleep_capacity"
               ],
-              "minimum_area": 18
+              "minimum_width": 3
             }
           ]
         },
@@ -970,9 +970,9 @@
         {
           "id": "room",
           "type": "enclosed_room_count",
-          "text": "A closed room of at least 24 cells with a way in ({current} of {required})",
+          "text": "A closed room at least 4 cells wide, with a way in ({current} of {required})",
           "minimum": 1,
-          "minimum_area": 24,
+          "minimum_width": 4,
           "accessible": true
         },
         {
@@ -1282,7 +1282,7 @@
         {
           "id": "rooms",
           "type": "distinct_rooms_with_tags",
-          "text": "Two rooms of at least 18 cells, each with a table, a seat and a lamp ({current} of {required})",
+          "text": "Two rooms at least 3 cells wide, each with a table, a seat and a lamp ({current} of {required})",
           "requirements": [
             {
               "tags": [
@@ -1290,7 +1290,7 @@
                 "seat_capacity",
                 "lighting"
               ],
-              "minimum_area": 18
+              "minimum_width": 3
             },
             {
               "tags": [
@@ -1298,7 +1298,7 @@
                 "seat_capacity",
                 "lighting"
               ],
-              "minimum_area": 18
+              "minimum_width": 3
             }
           ]
         },

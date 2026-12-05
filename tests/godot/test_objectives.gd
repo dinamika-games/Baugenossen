@@ -79,7 +79,7 @@ func _examples() -> Dictionary:
     return {
         "usable_tag_count": _objective("usable_tag_count", {"tag": "table", "minimum": 1}),
         "enclosed_room_count":
-        _objective("enclosed_room_count", {"minimum": 1, "minimum_area": 12}),
+        _objective("enclosed_room_count", {"minimum": 1, "minimum_width": 12}),
         "room_with_tags": _objective("room_with_tags", {"tags": ["table"], "minimum_count": 1}),
         "distinct_rooms_with_tags":
         _objective("distinct_rooms_with_tags", {"requirements": [{"tags": ["table"]}]}),
@@ -343,25 +343,25 @@ func _room_count(grid: WorldGrid, parameters: Dictionary) -> Dictionary:
 
 func _test_enclosed_room_count() -> void:
     var grid: WorldGrid = _seats_site()["grid"]
-    var result := _room_count(grid, {"minimum": 1, "minimum_area": 36})
-    check(result["satisfied"], "a room of 36 cells with a door")
-    result = _room_count(grid, {"minimum": 2, "minimum_area": 24})
+    var result := _room_count(grid, {"minimum": 1, "minimum_width": 6})
+    check(result["satisfied"], "a room 6 cells wide with a door")
+    result = _room_count(grid, {"minimum": 2, "minimum_width": 4})
     check_equal(result["current"], 1, "the sealed room does not count")
     check_equal(result["hint_key"], "HINT_ROOM_NO_ENTRANCE", "because it has no way in")
-    result = _room_count(grid, {"minimum": 2, "minimum_area": 24, "accessible": false})
+    result = _room_count(grid, {"minimum": 2, "minimum_width": 4, "accessible": false})
     check(result["satisfied"], "unless a way in is not required")
     check_equal(result["current"], 2, "then both count")
-    result = _room_count(grid, {"minimum": 2, "minimum_area": 25, "accessible": false})
-    check_equal(result["current"], 1, "a room of 24 cells is smaller than 25")
-    check_equal(result["hint_key"], "HINT_ROOM_TOO_SMALL", "which is the hint")
-    result = _room_count(grid, {"minimum": 1, "minimum_area": 37})
-    check_equal(result["hint_key"], "HINT_ROOM_TOO_SMALL", "36 cells are less than 37")
-    result = _room_count(grid, {"minimum": 3, "minimum_area": 1, "accessible": false})
+    result = _room_count(grid, {"minimum": 2, "minimum_width": 5, "accessible": false})
+    check_equal(result["current"], 1, "a room 4 cells wide is narrower than 5")
+    check_equal(result["hint_key"], "HINT_ROOM_TOO_NARROW", "which is the hint")
+    result = _room_count(grid, {"minimum": 1, "minimum_width": 7})
+    check_equal(result["hint_key"], "HINT_ROOM_TOO_NARROW", "6 cells are less than 7")
+    result = _room_count(grid, {"minimum": 3, "minimum_width": 1, "accessible": false})
     check_equal(result["hint_key"], "HINT_MORE_ROOMS", "two good rooms, and one more")
-    result = _room_count(_grid(), {"minimum": 1, "minimum_area": 1})
+    result = _room_count(_grid(), {"minimum": 1, "minimum_width": 1})
     check_equal(result["current"], 0, "an empty site has no room")
     check_equal(result["hint_key"], "HINT_NO_ROOM", "which is the hint")
-    result = _room_count(_grid(), {"minimum": 0, "minimum_area": 1})
+    result = _room_count(_grid(), {"minimum": 0, "minimum_width": 1})
     check(result["satisfied"], "no room is needed for zero")
     check_equal(result["hint_key"], "", "without a hint")
 
@@ -379,9 +379,9 @@ func _test_room_with_tags() -> void:
     check_equal(result["hint_key"], "HINT_ROOM_LACKS", "something is missing")
     check_equal(result["hint_values"], {"part": "Bed"}, "the bed, by name")
     result = _evaluate(
-        _objective("room_with_tags", {"tags": tags, "minimum_count": 1, "minimum_area": 40}), grid
+        _objective("room_with_tags", {"tags": tags, "minimum_count": 1, "minimum_width": 7}), grid
     )
-    check(not result["satisfied"], "the room is too small for 40 cells")
+    check(not result["satisfied"], "the room is too narrow for 7 cells")
     result = _evaluate(
         _objective("room_with_tags", {"tags": ["seat_capacity"], "minimum_count": 2}), grid
     )
@@ -435,8 +435,8 @@ func _test_distinct_rooms() -> void:
     check_equal(result["hint_values"], {"part": "Lamp"}, "named")
     result = _distinct(grid, [{"tags": ["table"]}, {"tags": ["table"]}, {"tags": ["table"]}])
     check_equal(result["current"], 2, "three tables need three rooms")
-    result = _distinct(grid, [{"tags": ["table"], "minimum_area": 37}])
-    check_equal(result["current"], 0, "the rooms are too small")
+    result = _distinct(grid, [{"tags": ["table"], "minimum_width": 7}])
+    check_equal(result["current"], 0, "the rooms are too narrow")
     result = _distinct(grid, [])
     check(result["satisfied"], "no requirements are met")
     check_equal(result["required"], 0, "with nothing required")

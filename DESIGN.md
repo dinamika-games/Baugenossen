@@ -157,7 +157,7 @@ Build a navigation graph of walkable standing cells with floor support, clearanc
 ### 5.2 Objective types
 
 - `usable_tag_count(tag, minimum, zone?)`: count reachable tagged fixtures or capacity, as specified by the tag.
-- `enclosed_room_count(minimum, minimum_area)`.
+- `enclosed_room_count(minimum, minimum_width)`: the rooms measure by their inner width in cells (the walls are one storey high; an area of "12 cells" was only 2 cells wide and misled the player).
 - `room_with_tags(tags, minimum_count)`; each candidate room must contain all requested usable tags.
 - `distinct_rooms_with_tags(requirements[])`: use matching so one room cannot count twice.
 - `reachable_zone(zone_id)` and `connected_zones(a,b,mode)`.
@@ -169,7 +169,7 @@ Build a navigation graph of walkable standing cells with floor support, clearanc
 
 `usable_tag_count` takes, besides `tag`, `minimum` and `zone`: `indoors`, `outdoors`, `reachable` (default true; false for trees, flowers and windows) and `count_instances` (count parts instead of summing capacities like `seat_capacity:2`). \"Windows facing enclosed cells\" counts windows with a cell inside a room. `preserve_instances` refers to the IDs of the site's protected initial parts, numbered 1, 2, … in the order of the site's `initial_instances`. Each objective has its own text key per mission (`OBJ_<MISSION>_<ID>`), since the same ID means different things in different missions.
 
-Every unmet objective says why it fails, behind its line in the checklist, with the most specific reason found (the parts concerned are highlighted): for a count, none placed yet, not enough, not inside or not outside a room, in the wrong zone, nowhere to stand at it, a wall in the way from the entry, no way up (stairs or a ladder), or else nobody can reach it; for the rooms, no room, one more room needed, too small, no way in, the room still needs a named part (one the level gives), or the parts stand in different rooms; for the green, none yet or more needed; for a zone, nothing to stand on there, a wall in the way, no way up, or else unreachable; a part which must stay is gone; too high; a zone which must stay free; and the part which needs support, by name.
+Every unmet objective says why it fails, behind its line in the checklist, with the most specific reason found (the parts concerned are highlighted): for a count, none placed yet, not enough, not inside or not outside a room, in the wrong zone, nowhere to stand at it, a wall in the way from the entry, no way up (stairs or a ladder), or else nobody can reach it; for the rooms, no room, one more room needed, too narrow, no way in, the room still needs a named part (one the level gives), or the parts stand in different rooms; for the green, none yet or more needed; for a zone, nothing to stand on there, a wall in the way, no way up, or else unreachable; a part which must stay is gone; too high; a zone which must stay free; and the part which needs support, by name.
 
 Mission definition: `id`, `title_key`, `brief_key`, `site_id`, `requester_ids`, `prerequisite_ids`, `parts` (the parts the level gives: part ID → count), `mandatory_objectives`, `optional_objectives`, `completion_dialogue_key`, `npc_spawn_defs`. Objectives have stable IDs, predicate parameters and text keys. Invalid or unknown predicate type fails content loading with a developer diagnostic, never silently passes.
 
@@ -311,7 +311,7 @@ Example mission fragment (illustrative JSON shape; implement validators):
   "prerequisite_ids": ["place_to_sit"],
   "mandatory_objectives": [
     {"id": "beds", "type": "usable_tag_count", "tag": "sleep_capacity", "minimum": 2, "indoors": true},
-    {"id": "room", "type": "enclosed_room_count", "minimum": 1, "minimum_area": 24, "accessible": true}
+    {"id": "room", "type": "enclosed_room_count", "minimum": 1, "minimum_width": 4, "accessible": true}
   ],
   "optional_objectives": [
     {"id": "green_space", "type": "green_area", "minimum_cells": 4}

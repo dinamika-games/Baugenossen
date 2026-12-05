@@ -28,8 +28,8 @@ const TYPES := {
         "?reachable": "bool",
         "?count_instances": "bool",
     },
-    "enclosed_room_count": {"minimum": "int", "minimum_area": "int", "?accessible": "bool"},
-    "room_with_tags": {"tags": "array", "minimum_count": "int", "?minimum_area": "int"},
+    "enclosed_room_count": {"minimum": "int", "minimum_width": "int", "?accessible": "bool"},
+    "room_with_tags": {"tags": "array", "minimum_count": "int", "?minimum_width": "int"},
     "distinct_rooms_with_tags": {"requirements": "array"},
     "reachable_zone": {"zone_id": "zone"},
     "connected_zones": {"a": "zone", "b": "zone", "?mode": "string"},
@@ -299,21 +299,21 @@ static func _wall_towards_entry(analysis: SiteAnalysis, start: Vector2i) -> bool
 
 
 static func _room_qualifies(
-    room: RoomDetector.Room, analysis: SiteAnalysis, minimum_area: int
+    room: RoomDetector.Room, analysis: SiteAnalysis, minimum_width: int
 ) -> bool:
-    return room.area() >= minimum_area and analysis.room_accessible(room)
+    return room.width() >= minimum_width and analysis.room_accessible(room)
 
 
 static func _enclosed_room_count(objective: Dictionary, analysis: SiteAnalysis) -> Dictionary:
-    var minimum_area := int(objective["minimum_area"])
+    var minimum_width := int(objective["minimum_width"])
     var accessible := bool(objective.get("accessible", true))
     var count := 0
     var largest := 0
     var hint := "HINT_NO_ROOM"
     for room in analysis.rooms.rooms:
-        largest = maxi(largest, room.area())
-        if room.area() < minimum_area:
-            hint = "HINT_ROOM_TOO_SMALL"
+        largest = maxi(largest, room.width())
+        if room.width() < minimum_width:
+            hint = "HINT_ROOM_TOO_NARROW"
             continue
         if accessible and not analysis.room_accessible(room):
             hint = "HINT_ROOM_NO_ENTRANCE"
@@ -323,7 +323,7 @@ static func _enclosed_room_count(objective: Dictionary, analysis: SiteAnalysis) 
     var result := _result(objective, count >= required, count, required)
     if count < required:
         # NOTE (mristin):
-        # A room which is too small or shut is the better hint than "one more".
+        # A room which is too narrow or shut is the better hint than "one more".
         result["hint_key"] = "HINT_MORE_ROOMS" if count > 0 and hint == "HINT_NO_ROOM" else hint
     return result
 
@@ -354,12 +354,12 @@ static func _room_with_tags(
     objective: Dictionary, analysis: SiteAnalysis, mission: Dictionary
 ) -> Dictionary:
     var tags_by_room := _tags_by_room(analysis)
-    var minimum_area := int(objective.get("minimum_area", 0))
+    var minimum_width := int(objective.get("minimum_width", 0))
     var count := 0
     var others: Array[RoomDetector.Room] = []
     for room in analysis.rooms.rooms:
         if (
-            _room_qualifies(room, analysis, minimum_area)
+            _room_qualifies(room, analysis, minimum_width)
             and _room_has(tags_by_room, room.id, objective["tags"])
         ):
             count += 1
@@ -369,19 +369,19 @@ static func _room_with_tags(
     var result := _result(objective, count >= required, count, required)
     if count < required:
         var hint := _room_hint(
-            objective["tags"], minimum_area, others, analysis, mission, tags_by_room
+            objective["tags"], minimum_width, others, analysis, mission, tags_by_room
         )
         result.merge(hint, true)
     return result
 
 
 ## Why none of the rooms has the tags with the area: no room (or no other
-## room), too small, no way in, a part missing, or a part which does not
+## room), too narrow, no way in, a part missing, or a part which does not
 ## count where it stands. Return the "hint_key", "hint_values" and
 ## "instances".
 static func _room_hint(
     tags: Array,
-    minimum_area: int,
+    minimum_width: int,
     rooms: Array[RoomDetector.Room],
     analysis: SiteAnalysis,
     mission: Dictionary,
@@ -395,10 +395,10 @@ static func _room_hint(
         return result
     var big: Array[RoomDetector.Room] = []
     for room in rooms:
-        if room.area() >= minimum_area:
+        if room.width() >= minimum_width:
             big.append(room)
     if big.is_empty():
-        result["hint_key"] = "HINT_ROOM_TOO_SMALL"
+        result["hint_key"] = "HINT_ROOM_TOO_NARROW"
         return result
     var open: Array[RoomDetector.Room] = []
     for room in big:
@@ -434,8 +434,8 @@ static func _room_hint(
             result["hint_key"] = "HINT_NOT_INDOORS"
         elif not analysis.is_usable(id):
             result["hint_key"] = _unreachable_hint(analysis, _interaction_cells(analysis, id))
-        elif _room_by_id(analysis, analysis.room_of(id)).area() < minimum_area:
-            result["hint_key"] = "HINT_ROOM_TOO_SMALL"
+        elif _room_by_id(analysis, analysis.room_of(id)).width() < minimum_width:
+            result["hint_key"] = "HINT_ROOM_TOO_NARROW"
         else:
             result["hint_key"] = "HINT_SAME_ROOM"
         return result
@@ -490,7 +490,7 @@ static func _distinct_rooms_with_tags(
         var rooms: Array[int] = []
         for room in analysis.rooms.rooms:
             if (
-                _room_qualifies(room, analysis, int(requirement.get("minimum_area", 0)))
+                _room_qualifies(room, analysis, int(requirement.get("minimum_width", 0)))
                 and _room_has(tags_by_room, room.id, requirement["tags"])
             ):
                 rooms.append(room.id)
@@ -522,7 +522,7 @@ static func _distinct_hint(
                 free.append(room)
         return _room_hint(
             requirement["tags"],
-            int(requirement.get("minimum_area", 0)),
+            int(requirement.get("minimum_width", 0)),
             free,
             analysis,
             mission,

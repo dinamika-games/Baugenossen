@@ -22,6 +22,15 @@ class Room:
     func area() -> int:
         return cells.size()
 
+    ## The inner width: how many columns the room spans. The walls are one
+    ## storey high, so the width is what the player chooses (the area of 12
+    ## cells was only 2 cells wide, and misled).
+    func width() -> int:
+        var columns := {}
+        for cell in cells:
+            columns[cell.x] = true
+        return columns.size()
+
 
 class Result:
     extends RefCounted
