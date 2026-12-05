@@ -4,7 +4,8 @@ extends RefCounted
 ## make the [EditCommand]s which carry them out.
 ##
 ## A placement is valid if the part is offered (by the mission and the unlocks),
-## the crane can lift it, it fits the geometry, and it is supported. Floors and
+## the crane can lift it, it fits the geometry, it is supported, and it keeps
+## the doorways free (see [method doorway_blockers]). Floors and
 ## roofs may overhang too far while building, and stairs may lack their top
 ## landing; both stay as warnings that block the submission until fixed.
 
@@ -57,7 +58,43 @@ static func validate(
     var geometry := grid.check_geometry(definition, anchor, ignore)
     if not geometry.ok:
         return geometry
-    return _check_support(grid, definition, anchor, mirrored, moving)
+    var support := _check_support(grid, definition, anchor, mirrored, moving)
+    if not support.ok:
+        return support
+    var blockers := doorway_blockers(grid, definition, anchor, ignore)
+    if not blockers.is_empty():
+        return PlacementResult.invalid("ERROR_DOORWAY", blockers)
+    return support
+
+
+## The parts which the placement would put into a doorway, or the parts in
+## the doorway of a door being placed: a door keeps the cell on each side free
+## along its height, for the people who walk through it (a player put a chair
+## right next to the door, where it looked as if it stood in the door).
+static func doorway_blockers(
+    grid: WorldGrid, definition: PartDef, anchor: Vector2i, ignore: Array[int] = []
+) -> Array[int]:
+    var found: Array[int] = []
+    if definition.has_tag("door"):
+        for key in WorldGrid.slot_keys(definition, anchor):
+            for cell in [key + Vector2i(-1, 0), key]:
+                var id := grid.at(WorldGrid.SLOT_CELLS, cell)
+                if id != 0 and id not in ignore and id not in found:
+                    found.append(id)
+        return found
+    if WorldGrid.slot_map_name(definition) != WorldGrid.SLOT_CELLS:
+        return found
+    for cell in WorldGrid.slot_keys(definition, anchor):
+        for line in [cell, cell + Vector2i(1, 0)]:
+            var door := grid.instance_in(WorldGrid.SLOT_EDGE_V, line)
+            if (
+                door != null
+                and door.id not in ignore
+                and door.id not in found
+                and grid.definition_of(door).has_tag("door")
+            ):
+                found.append(door.id)
+    return found
 
 
 static func _check_support(

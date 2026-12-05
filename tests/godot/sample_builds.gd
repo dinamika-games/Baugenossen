@@ -55,20 +55,22 @@ func wall_with_door(grid: WorldGrid, x: int, y: int) -> void:
     place(grid, "wall_short", x, y + 4)
 
 
-## A single-storey home from x = 4 to 20, everything on the ground floor.
+## A single-storey home from x = 4 to 22, everything on the ground floor; the
+## doorway at the door stays free, and so do the cells 8 and 9 between the
+## beds, where an inner door may go.
 func first_home_single(grid: WorldGrid) -> Dictionary:
     var ids := {}
     wall_with_door(grid, 4, 0)
-    ids["right_wall"] = place(grid, "wall_wood", 20, 0)
-    ids["roof"] = place_row(grid, "roof_flat", 4, 20, 6)
+    ids["right_wall"] = place(grid, "wall_wood", 22, 0)
+    ids["roof"] = place_row(grid, "roof_flat", 4, 22, 6)
     ids["bed_1"] = place(grid, "bed_single", 5, 0)
-    ids["bed_2"] = place(grid, "bed_single", 8, 0)
-    ids["table"] = place(grid, "table_basic", 11, 0)
-    place(grid, "chair_basic", 13, 0)
-    place(grid, "chair_basic", 14, 0, true)
-    place(grid, "stove_basic", 15, 0)
-    place(grid, "sink_basic", 17, 0)
-    place(grid, "toilet_basic", 19, 0)
+    ids["bed_2"] = place(grid, "bed_single", 10, 0)
+    ids["table"] = place(grid, "table_basic", 13, 0)
+    place(grid, "chair_basic", 15, 0)
+    place(grid, "chair_basic", 16, 0, true)
+    place(grid, "stove_basic", 17, 0)
+    place(grid, "sink_basic", 19, 0)
+    place(grid, "toilet_basic", 21, 0)
     return ids
 
 

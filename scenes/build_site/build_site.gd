@@ -27,6 +27,9 @@ const TOUCH := 0.3
 ## After an action, the hook must rise this far before the next one (at most
 ## to the top of its way).
 const REARM := 1.5
+## The empty hook takes a wall or a door only within this distance of its
+## line, in cells; between the lines it takes what stands in the cell.
+const EDGE_REACH := 0.25
 ## Back after a lost tracking, the site goes on once the body was tracked this
 ## long, in seconds.
 const BACK_SECONDS := 0.3
@@ -502,6 +505,13 @@ func _find_landing() -> void:
             hook_floor = y + hang()
             touch = {"kind": "place", "anchor": anchor, "result": result}
             return
+        # NOTE (mristin):
+        # A part in a doorway stops there and says why, rather than falling
+        # through to "nothing to land on".
+        if result.reason_key == "ERROR_DOORWAY":
+            hook_floor = y + hang()
+            touch = {"kind": "blocked", "anchor": anchor, "result": result}
+            return
         if result.reason_key == "ERROR_OVERLAP":
             var above := Vector2i(x, mini(y + 1, grid.height))
             hook_floor = above.y + hang()
@@ -761,9 +771,13 @@ func _column_anchor_x(definition: PartDef) -> int:
 
 
 ## The parts in the column under the hook, from the top down (the empty hook
-## lifts the first).
+## lifts the first). A wall or a door counts only while the hook is near its
+## line: else a chair right next to a wall could never be lifted, since the
+## wall is higher.
 func column_parts() -> Array[int]:
     var x := floori(hook.x)
+    var line := roundi(hook.x)
+    var near_line := absf(hook.x - line) <= EDGE_REACH
     var found: Array[int] = []
     for id in grid.sorted_ids():
         var instance: PartInstance = grid.instances[id]
@@ -771,7 +785,7 @@ func column_parts() -> Array[int]:
             continue
         var vertical := grid.definition_of(instance).layer == "edge_v"
         for slot in grid.slots_of(instance):
-            if slot.x == x or (vertical and slot.x == x + 1):
+            if (slot.x == line and near_line) if vertical else slot.x == x:
                 found.append(id)
                 break
     found.sort_custom(_higher)

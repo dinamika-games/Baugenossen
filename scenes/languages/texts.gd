@@ -21,6 +21,7 @@ const MESSAGES := {
     "CREATE_LOOK_SKIN": "Skin",
     "ERROR_CANNOT_MIRROR": "{part} can not be mirrored.",
     "ERROR_CROSSES_PART": "It would cut through another part.",
+    "ERROR_DOORWAY": "Keep the doorway free: people walk through the door here.",
     "ERROR_NOTHING_THERE": "There is nothing to pick here.",
     "ERROR_NOT_OFFERED": "This project does not use {part}.",
     "ERROR_OUT_OF_BOUNDS": "{part} does not fit on the site here.",

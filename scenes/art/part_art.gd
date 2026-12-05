@@ -14,6 +14,8 @@ const LEAF_DARK := Color("367a33")
 const GLASS := Color(0.7, 0.88, 1.0, 0.85)
 const OUTLINE := Color("3b2a1c")
 const STEEL := Color("707b86")
+## How many courses of tiles high a roof is drawn, each as high as a floor.
+const ROOF_COURSES := 3
 
 ## The palettes of the residents and the builder.
 const SKINS := [
@@ -46,6 +48,9 @@ static func draw_part(
 ) -> void:
     var fade := Color(1, 1, 1, alpha)
     var texture := Sprites.part(visual_id, variant)
+    if visual_id == "roof_flat":
+        _draw_roof(canvas, rect, variant, texture, fade)
+        return
     if texture != null:
         # NOTE (mristin):
         # A door is a little thicker than a wall, so that it shows in the wall.
@@ -98,6 +103,28 @@ static func draw_part(
             canvas.draw_rect(rect.grow_individual(0, -6, 0, 0), OUTLINE * fade, false, 1.5)
         _:
             _draw_furniture(canvas, visual_id, rect, mirrored, variant, fade)
+
+
+## Draw a roof [constant ROOF_COURSES] courses of tiles high, rising from its
+## edge, with a darker ridge on top: as thin as a floor, a player could not
+## see that it was a roof.
+static func _draw_roof(
+    canvas: CanvasItem, rect: Rect2, variant: int, texture: Texture2D, fade: Color
+) -> void:
+    var course := rect.size.y
+    var tall := Rect2(
+        rect.position.x, rect.end.y - course * ROOF_COURSES, rect.size.x, course * ROOF_COURSES
+    )
+    var colour := pick([Color("9a3b2e"), Color("5d6a74"), Color("7a5a3a")], variant)
+    for i in range(ROOF_COURSES):
+        var row := Rect2(tall.position.x, tall.position.y + i * course, tall.size.x, course)
+        var shade := fade * (Color(0.75, 0.75, 0.75) if i == 0 else Color.WHITE)
+        shade.a = fade.a
+        if texture != null:
+            canvas.draw_texture_rect(texture, row, false, shade)
+        else:
+            canvas.draw_rect(row, colour * shade)
+    canvas.draw_rect(tall, OUTLINE * fade, false, 1.5)
 
 
 ## The rectangle, flipped horizontally if [param mirrored] (a texture drawn

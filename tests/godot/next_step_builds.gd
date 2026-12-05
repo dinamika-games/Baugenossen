@@ -23,15 +23,16 @@ func washroom(grid: WorldGrid) -> void:
     builds.place_row(grid, "roof_flat", 4, 16, 6)
 
 
-## The washroom first, then the bedroom, with a lamp in each and a tree.
+## The washroom first, then the bedroom, with a lamp in each and a tree; the
+## doorways stay free.
 func washroom_first(grid: WorldGrid) -> void:
     builds.wall_with_door(grid, 4, 0)
-    builds.place(grid, "toilet_basic", 4, 0)
-    builds.place(grid, "sink_basic", 5, 0)
-    builds.place(grid, "lamp_basic", 7, 0)
-    builds.wall_with_door(grid, 8, 0)
-    builds.place(grid, "lamp_basic", 9, 0)
-    builds.place(grid, "window_basic", 10, 3)
+    builds.place(grid, "toilet_basic", 5, 0)
+    builds.place(grid, "sink_basic", 6, 0)
+    builds.place(grid, "lamp_basic", 8, 0)
+    builds.wall_with_door(grid, 10, 0)
+    builds.place(grid, "lamp_basic", 11, 0)
+    builds.place(grid, "window_basic", 12, 3)
     builds.place(grid, "bed_single", 13, 0, true)
     builds.place(grid, "wall_wood", 16, 0)
     builds.place_row(grid, "roof_flat", 4, 16, 6)
@@ -94,10 +95,10 @@ func bedrooms_side_by_side(grid: WorldGrid) -> void:
     builds.place(grid, "bed_single", 5, 0)
     builds.place(grid, "table_basic", 8, 0)
     builds.place(grid, "chair_basic", 10, 0)
-    builds.place(grid, "chair_basic", 11, 0)
     builds.wall_with_door(grid, 12, 0)
     builds.place(grid, "bed_single", 13, 0)
     builds.place(grid, "chair_basic", 16, 0)
+    builds.place(grid, "chair_basic", 17, 0)
     builds.place(grid, "wall_wood", 20, 0)
     builds.place_row(grid, "roof_flat", 4, 20, 6)
 

@@ -224,6 +224,12 @@ static func _update_spans(grid: WorldGrid, report: Report) -> bool:
 static func _mark_run(grid: WorldGrid, report: Report, y: int, xs: Array) -> bool:
     var anchors: Array[int] = []
     for x in xs:
+        # NOTE (mristin):
+        # A floor or a roof lying on the ground rests on it everywhere.
+        if y == 0:
+            anchors.append(int(x))
+            anchors.append(int(x) + 1)
+            continue
         anchors.append_array(_edge_anchors(grid, report, Vector2i(int(x), y)))
     if anchors.is_empty():
         return false

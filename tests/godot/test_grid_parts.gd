@@ -291,7 +291,8 @@ func _fits(grid: WorldGrid, part_id: String, x: int, y: int) -> bool:
 func _test_bounds() -> void:
     var grid := _grid()
     check(_fits(grid, "floor_wood", 0, 1), "a floor at the lowest row above the ground")
-    check(not _fits(grid, "floor_wood", 0, 0), "not on the ground")
+    check(_fits(grid, "floor_wood", 0, 0), "and on the ground, put aside")
+    check(not _fits(grid, "floor_wood", 0, -1), "but not below it")
     check(_fits(grid, "floor_wood", 38, 24), "a floor at the top right corner")
     check(not _fits(grid, "floor_wood", 39, 24), "but not sticking out right")
     check(not _fits(grid, "floor_wood", 38, 25), "nor above the top")

@@ -528,6 +528,12 @@ msgstr "{part} lässt sich nicht spiegeln."
 msgid "It would cut through another part."
 msgstr "Es würde ein anderes Teil durchschneiden."
 
+#. message ERROR_DOORWAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Keep the doorway free: people walk through the door here."
+msgstr "Halt den Durchgang frei: Hier gehen die Leute durch die Tür."
+
 #. message ERROR_NOTHING_THERE
 #: scenes/languages/texts.gd
 #, fuzzy

@@ -128,8 +128,9 @@ func slots_in_bounds(definition: PartDef, anchor: Vector2i) -> bool:
         match definition.layer:
             "edge_h":
                 # NOTE (mristin):
-                # H(x, 0) is the ground, which is not ours to build.
-                if key.x < 0 or key.x >= width or key.y < 1 or key.y > height:
+                # A floor or a roof may lie on the ground (H(x, 0)), so that
+                # the player can put it aside while building.
+                if key.x < 0 or key.x >= width or key.y < 0 or key.y > height:
                     return false
             "edge_v":
                 if key.x < 0 or key.x > width or key.y < 0 or key.y >= height:

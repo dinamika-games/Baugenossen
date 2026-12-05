@@ -179,6 +179,36 @@ func _put_down_the_wall(game: Node) -> void:
     await _down_and_up()
     check_equal(site.carried, "", "and put down on the site")
     check_equal(site.grid.instances.size(), 1, "where it stands")
+    _check_touch_beside_the_wall()
+
+
+## A chair right next to the wall can be lifted (between the lines the hook
+## takes what stands in the cell, near a line the wall), and a roof may lie on
+## the ground.
+func _check_touch_beside_the_wall() -> void:
+    var wall: int = site.grid.at(WorldGrid.SLOT_EDGE_V, Vector2i(10, 0))
+    var chair := PartInstance.create(site.grid.allocate_id(), "chair_basic", Vector2i(10, 0))
+    site.grid.add_instance(chair)
+    var hook: Vector2 = site.hook
+    site.hook = Vector2(10.5, 8.0)
+    site._update_touch()
+    check_equal(site.touch, {"kind": "part", "id": chair.id}, "the chair beside the wall")
+    site.hook = Vector2(10.1, 8.0)
+    site._update_touch()
+    check_equal(site.touch, {"kind": "part", "id": wall}, "near its line, the wall")
+    # NOTE (mristin):
+    # The wind wall gives no roof; one lifted from the site may go anywhere.
+    site.carried = "roof_flat"
+    site._lifted = true
+    site.hook = Vector2(16.0, 8.0)
+    site._update_touch()
+    check_equal(site.touch["kind"], "place", "a roof lands")
+    check_equal(site.touch["anchor"], Vector2i(15, 0), "on the ground")
+    site.carried = ""
+    site._lifted = false
+    site.grid.remove_instance(chair.id)
+    site.hook = hook
+    site._update_touch()
 
 
 ## Lean until the hook is over the column, then hold neutral.

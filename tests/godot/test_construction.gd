@@ -56,8 +56,8 @@ func _test_edges_and_footprints() -> void:
         "a floor may not stick out of the site"
     )
     check(
-        not Placement.validate(grid, floor_def, Vector2i(3, 0), false, context).ok,
-        "the ground H(x, 0) is not ours to build"
+        Placement.validate(grid, floor_def, Vector2i(3, 0), false, context).ok,
+        "a floor may lie on the ground H(x, 0), put aside"
     )
     check(
         Placement.validate(grid, wall_def, Vector2i(40, 0), false, context).ok,

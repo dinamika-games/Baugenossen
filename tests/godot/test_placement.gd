@@ -17,6 +17,7 @@ func _run() -> void:
     _test_moves()
     _test_warnings()
     _test_validation_leaves_grid_unchanged()
+    _test_doorway()
     _test_commands()
 
 
@@ -97,9 +98,8 @@ func _test_rejections() -> void:
 
     var out := _validate(grid, "bed_single", 38, 0)
     check_equal(out.reason_key, "ERROR_OUT_OF_BOUNDS", "a bed sticking out of the site")
-    check_equal(
-        _validate(grid, "floor_wood", 3, 0).reason_key, "ERROR_OUT_OF_BOUNDS", "a floor on ground"
-    )
+    check(_validate(grid, "floor_wood", 3, 0).ok, "a floor may lie on the ground")
+    check(_validate(grid, "roof_flat", 3, 0).ok, "and so may a roof, put aside")
 
     var bed := _place(grid, "bed_single", 5, 0)
     var overlap := _validate(grid, "table_basic", 6, 0)
@@ -292,3 +292,24 @@ func _test_commands() -> void:
     check(grid.instances.has(added.id), "the command does not remove yet")
     check(remove.apply(grid), "it applies")
     check(grid.instances.is_empty(), "and the bed is gone")
+
+
+## A door keeps the cell on each side free along its height (a player put a
+## chair right next to the door).
+func _test_doorway() -> void:
+    var grid := _grid()
+    var door := _place(grid, "door_wood", 10, 0)
+    for x in [9, 10]:
+        var result := _validate(grid, "chair_basic", x, 0)
+        check_equal(result.reason_key, "ERROR_DOORWAY", "no chair in the doorway at %d" % x)
+        check_equal(result.instance_ids, [door] as Array[int], "and the door is highlighted")
+    check(_validate(grid, "chair_basic", 8, 0).ok, "a cell away is fine")
+    check(_validate(grid, "chair_basic", 11, 0).ok, "on both sides")
+    check(_validate(grid, "chair_basic", 10, 4).reason_key != "ERROR_DOORWAY", "above the door")
+    check(_validate(grid, "grass_patch", 9, 0).ok, "grass on the ground is no obstacle")
+    check(_validate(grid, "bed_single", 7, 0).reason_key == "ERROR_DOORWAY", "a bed up to it")
+    var chair := _place(grid, "chair_basic", 12, 0)
+    var blocked := _validate(grid, "door_wood", 12, 0)
+    check_equal(blocked.reason_key, "ERROR_DOORWAY", "a door is not put next to a chair")
+    check_equal(blocked.instance_ids, [chair] as Array[int], "which is highlighted")
+    check(_validate(grid, "door_wood", 10, 0, false, door).ok, "the door may stay where it is")

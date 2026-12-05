@@ -420,6 +420,11 @@ msgstr ""
 msgid "It would cut through another part."
 msgstr ""
 
+#. message ERROR_DOORWAY
+#: scenes/languages/texts.gd
+msgid "Keep the doorway free: people walk through the door here."
+msgstr ""
+
 #. message ERROR_NOTHING_THERE
 #: scenes/languages/texts.gd
 msgid "There is nothing to pick here."
