@@ -1281,12 +1281,12 @@
       ]
     },
     {
-      "file": "Vintage Green Street Lamp.png",
+      "file": "Side-View Street Lamp Sprite.png",
       "sprites": [
         {
           "id": "lamp_street",
           "at": [
-            155,
+            103,
             500
           ],
           "size": [

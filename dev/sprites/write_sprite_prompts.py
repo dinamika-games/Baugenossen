@@ -1369,11 +1369,10 @@ PROMPTS = [
                 128,
                 512,
                 d_street_lamp,
-                "An old-fashioned street lamp (1×4 cells): a slim dark green cast-iron post rising from "
-                "a wider round foot on the bottom edge, with a little decorative collar halfway up, and "
-                "at the top a lantern with four small panes of warm yellow glass, a dark green roof "
-                "and a little knob on top; a soft warm glow inside the glass (no glow outside the "
-                "image).",
+                "A modern street lamp (1×4 cells): a slim dark green steel post rising from a small "
+                "square foot on the bottom edge, and at the top a short arm reaching to the RIGHT with a "
+                "flat rectangular lamp head, a band of soft white light along its underside (no glow "
+                "outside the image).",
             ),
         ],
     },
