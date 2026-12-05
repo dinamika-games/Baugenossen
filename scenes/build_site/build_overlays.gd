@@ -114,8 +114,9 @@ func show_review(report: MissionEvaluator.Report, revisit: bool) -> void:
 func _line(result: Dictionary, optional: bool) -> String:
     var mark := "✓" if result["satisfied"] else ("○" if optional else "✗")
     var text := "%s %s" % [mark, MissionText.result_line(result)]
-    if not result["satisfied"] and str(result["hint_key"]) != "":
-        text += " — " + Texts.of(str(result["hint_key"]))
+    var hint := MissionText.hint(result)
+    if hint != "":
+        text += " — " + hint
     return text
 
 

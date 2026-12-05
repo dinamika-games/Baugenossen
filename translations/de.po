@@ -594,17 +594,84 @@ msgstr "{part} braucht Halt: Stell es auf den Boden, einen Fußboden, eine Wand 
 msgid "each needs a room of its own"
 msgstr "jedes braucht einen eigenen Raum"
 
+#. message HINT_MORE_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "more green is needed: lay more grass or flower beds"
+msgstr "es braucht mehr Grün: Leg mehr Rasen oder Blumenbeete"
+
+#. message HINT_MORE_ROOMS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "another closed room is needed: divide a room with a wall, or build one more"
+msgstr ""
+"es braucht noch einen geschlossenen Raum: Teil einen Raum mit einer Wand oder bau noch einen"
+
+#. message HINT_MUST_STAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a part of the site which must stay is gone"
+msgstr "ein Teil des Geländes, das bleiben muss, ist weg"
+
+#. message HINT_NONE_PLACED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nothing placed yet: bring one from the yard"
+msgstr "noch nichts gestellt: Hol eins aus dem Lager"
+
+#. message HINT_NOT_ENOUGH
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "not enough yet: bring more from the yard"
+msgstr "noch nicht genug: Hol mehr aus dem Lager"
+
 #. message HINT_NOT_INDOORS
 #: scenes/languages/texts.gd
 #, fuzzy
 msgid "it must be inside a closed room"
 msgstr "es muss in einem geschlossenen Raum stehen"
 
+#. message HINT_NOT_IN_ZONE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it is not where this line asks for it"
+msgstr "es steht nicht dort, wo diese Zeile es verlangt"
+
+#. message HINT_NOT_OUTDOORS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it must stand outside, not in a closed room"
+msgstr "es muss draußen stehen, nicht in einem geschlossenen Raum"
+
+#. message HINT_NO_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "no green yet: lay grass or a flower bed"
+msgstr "noch kein Grün: Leg Rasen oder ein Blumenbeet"
+
 #. message HINT_NO_ROOM
 #: scenes/languages/texts.gd
 #, fuzzy
 msgid "no closed room yet: close every wall and the roof"
 msgstr "noch kein geschlossener Raum: Schließ alle Wände und das Dach"
+
+#. message HINT_NO_ROOM_TO_STAND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody has room to stand at it: keep the space free and three cells high"
+msgstr "niemand hat Platz, davor zu stehen: Halt den Platz frei und drei Felder hoch"
+
+#. message HINT_NO_WAY_UP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can get up there: add stairs or a ladder"
+msgstr "niemand kommt da hinauf: Bau eine Treppe oder eine Leiter"
+
+#. message HINT_ROOM_LACKS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room still needs this: {part}"
+msgstr "dem Raum fehlt noch: {part}"
 
 #. message HINT_ROOM_MISSING_THINGS
 #: scenes/languages/texts.gd
@@ -623,6 +690,12 @@ msgstr "der Raum hat keinen Eingang"
 #, fuzzy
 msgid "the room is too small"
 msgstr "der Raum ist zu klein"
+
+#. message HINT_SAME_ROOM
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the things must stand together in one room"
+msgstr "die Dinge müssen zusammen in einem Raum stehen"
 
 #. message HINT_TOO_HIGH
 #: scenes/languages/texts.gd
@@ -653,6 +726,12 @@ msgstr "die Orte sind nicht verbunden"
 #, fuzzy
 msgid "this place must stay free"
 msgstr "dieser Ort muss frei bleiben"
+
+#. message HINT_ZONE_NO_GROUND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "there is nothing to stand on there yet: lay a floor"
+msgstr "dort kann man noch nirgends stehen: Leg einen Fußboden"
 
 #. message HINT_ZONE_UNREACHABLE
 #: scenes/languages/texts.gd

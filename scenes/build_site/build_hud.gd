@@ -157,9 +157,9 @@ static func _objective_label(result: Dictionary, optional: bool) -> Control:
     # NOTE (mristin):
     # Why an unmet condition fails: without it, a player could not see that a
     # wall cut the bench off from the entry.
-    if not satisfied and str(result.get("hint_key", "")) != "":
-        var part := TranslationServer.translate(str(result.get("hint_part", "")))
-        text += " — " + Grammar.format(Texts.of(str(result["hint_key"])), {"part": part})
+    var hint := MissionText.hint(result)
+    if hint != "":
+        text += " — " + hint
     if icon != null:
         var picture := TextureRect.new()
         picture.texture = icon

@@ -5,9 +5,13 @@ extends RefCounted
 ##
 ## Every result is a dictionary with: "id", "satisfied", "current", "required",
 ## "text" (with the placeholders {current} and {required}), "hint_key" (why
-## it is not satisfied, or ""), "cells" and "instances" to highlight, and for
-## a support problem "hint_part" (the name of the part, for the {part} of the
-## hint).
+## it is not satisfied, or ""), "hint_values" (the content texts for the
+## placeholders of the hint, such as the name of a part for {part}), "cells"
+## and "instances" to highlight.
+##
+## Every unmet objective says why it fails; the hint names the first reason
+## found, and the most specific one: a wall in the way rather than "nobody
+## can reach it", a missing bed rather than "a room still lacks something".
 ##
 ## An unknown or not yet implemented type fails the content load (see
 ## [method validate]); it never passes silently.
@@ -48,6 +52,12 @@ const FUTURE_TYPES := [
 ]
 
 const COMMON_FIELDS := ["id", "type", "text", "gratitude"]
+
+## The hints of a part which nobody reaches, said of a zone instead.
+const ZONE_HINTS := {
+    "HINT_NO_ROOM_TO_STAND": "HINT_ZONE_NO_GROUND",
+    "HINT_UNREACHABLE": "HINT_ZONE_UNREACHABLE",
+}
 
 
 ## Check an objective of the mission; return the problems (empty if valid).
@@ -118,6 +128,7 @@ static func _result(
         "required": required,
         "text": str(objective["text"]),
         "hint_key": "",
+        "hint_values": {},
         "cells": [],
         "instances": [],
     }
@@ -134,9 +145,9 @@ static func evaluate(
         "enclosed_room_count":
             result = _enclosed_room_count(objective, analysis)
         "room_with_tags":
-            result = _room_with_tags(objective, analysis)
+            result = _room_with_tags(objective, analysis, mission)
         "distinct_rooms_with_tags":
-            result = _distinct_rooms_with_tags(objective, analysis)
+            result = _distinct_rooms_with_tags(objective, analysis, mission)
         "reachable_zone":
             result = _reachable_zone(objective, analysis, mission)
         "connected_zones":
@@ -145,6 +156,8 @@ static func evaluate(
             var cells := analysis.green_cells()
             var required := int(objective["minimum_cells"])
             result = _result(objective, cells.size() >= required, cells.size(), required)
+            if cells.size() < required:
+                result["hint_key"] = "HINT_NO_GREEN" if cells.is_empty() else "HINT_MORE_GREEN"
         "preserve_instances":
             result = _preserve_instances(objective, analysis)
         "max_height":
@@ -161,9 +174,9 @@ static func evaluate(
                 result["hint_key"] = str(problems[first])
                 # NOTE (mristin):
                 # The hint names the part (the {part} of ERROR_UNSUPPORTED).
-                result["hint_part"] = (
-                    analysis.grid.definition_of(analysis.grid.instances[first]).name
-                )
+                result["hint_values"] = {
+                    "part": analysis.grid.definition_of(analysis.grid.instances[first]).name
+                }
         "all_of":
             result = _all_of(objective, analysis, mission)
         _:
@@ -188,61 +201,100 @@ static func _usable_tag_count(
     if objective.has("zone"):
         zone = zone_rect(mission, str(objective["zone"]))
     var count := 0
+    var placed := 0
     var missed: Array[int] = []
     var hint := ""
+    # NOTE (mristin):
+    # A part in the wrong place is the last reason: in "seats in the west and
+    # in the east", the seats in the east do not fail the west.
+    var elsewhere: Array[int] = []
     for id in grid.sorted_ids():
         var instance: PartInstance = grid.instances[id]
         var definition := grid.definition_of(instance)
         if not definition.has_tag(tag):
             continue
+        placed += 1
         if objective.has("zone") and not zone.has_point(instance.anchor):
+            elsewhere.append(id)
             continue
+        var reason := ""
         if bool(objective.get("indoors", false)) and not analysis.is_indoors(id):
+            reason = "HINT_NOT_INDOORS"
+        elif bool(objective.get("outdoors", false)) and analysis.is_indoors(id):
+            reason = "HINT_NOT_OUTDOORS"
+        elif must_reach and not analysis.is_usable(id):
+            reason = _unreachable_hint(analysis, _interaction_cells(analysis, id))
+        if reason != "":
             missed.append(id)
-            hint = "HINT_NOT_INDOORS"
-            continue
-        if bool(objective.get("outdoors", false)) and analysis.is_indoors(id):
-            continue
-        if must_reach and not analysis.is_usable(id):
-            missed.append(id)
-            # NOTE (mristin):
-            # A player put a wall between the entry and the bench, and could
-            # not see why the seats did not count: name the wall.
-            if hint != "HINT_WALL_IN_THE_WAY":
-                hint = (
-                    "HINT_WALL_IN_THE_WAY"
-                    if _wall_in_the_way(analysis, instance, definition)
-                    else "HINT_UNREACHABLE"
-                )
+            if hint == "":
+                hint = reason
             continue
         count += 1 if by_instance else definition.tag_value(tag)
     var required := int(objective["minimum"])
     var result := _result(objective, count >= required, count, required)
     if count < required:
+        if hint == "" and not elsewhere.is_empty():
+            hint = "HINT_NOT_IN_ZONE"
+            missed = elsewhere
+        if hint == "":
+            hint = "HINT_NONE_PLACED" if placed == 0 else "HINT_NOT_ENOUGH"
         result["instances"] = missed
         result["hint_key"] = hint
     return result
 
 
-## Whether a wall stands on the way from the part towards the entry, on the
-## row where people would use it.
-static func _wall_in_the_way(
-    analysis: SiteAnalysis, instance: PartInstance, definition: PartDef
-) -> bool:
+## The cells where people use the part.
+static func _interaction_cells(analysis: SiteAnalysis, id: int) -> Array[Vector2i]:
+    var instance: PartInstance = analysis.grid.instances[id]
+    var definition := analysis.grid.definition_of(instance)
+    var result: Array[Vector2i] = []
+    for offset in definition.interaction_offsets:
+        result.append(instance.anchor + definition.mirror_offset(offset, instance.mirrored))
+    # NOTE (mristin):
+    # A table lamp is used from its table, too.
+    var table := SupportEvaluator.table_under(analysis.grid, instance)
+    if table != null:
+        result.append_array(_interaction_cells(analysis, table.id))
+    return result
+
+
+## Why nobody reaches any of the cells: nowhere to stand, a wall on the way
+## from the entry, no way up, or else in general.
+static func _unreachable_hint(analysis: SiteAnalysis, cells: Array[Vector2i]) -> String:
+    var standing: Array[Vector2i] = []
+    for cell in cells:
+        if analysis.navigation.is_standing(cell):
+            standing.append(cell)
+    if standing.is_empty():
+        return "HINT_NO_ROOM_TO_STAND"
+    # NOTE (mristin):
+    # A player put a wall between the entry and the bench, and could not see
+    # why the seats did not count: name the wall.
+    for cell in standing:
+        if _wall_towards_entry(analysis, cell):
+            return "HINT_WALL_IN_THE_WAY"
+    for cell in standing:
+        if cell.y <= analysis.grid.entry.y:
+            return "HINT_UNREACHABLE"
+    return "HINT_NO_WAY_UP"
+
+
+## Whether a wall stands on the way from the standing cell towards the entry,
+## on its row.
+static func _wall_towards_entry(analysis: SiteAnalysis, start: Vector2i) -> bool:
     var grid := analysis.grid
     var navigation := analysis.navigation
-    for offset in definition.interaction_offsets:
-        var cell := instance.anchor + definition.mirror_offset(offset, instance.mirrored)
-        if not navigation.is_standing(cell) or cell.x == grid.entry.x:
-            continue
-        var towards_right := grid.entry.x > cell.x
-        var step := Vector2i(1, 0) if towards_right else Vector2i(-1, 0)
-        while grid.cell_in_bounds(cell) and navigation.is_standing(cell):
-            if navigation.wall_between(cell, towards_right):
-                return true
-            if cell.x == grid.entry.x:
-                break
-            cell += step
+    if start.x == grid.entry.x:
+        return false
+    var towards_right := grid.entry.x > start.x
+    var step := Vector2i(1, 0) if towards_right else Vector2i(-1, 0)
+    var cell := start
+    while grid.cell_in_bounds(cell) and navigation.is_standing(cell):
+        if navigation.wall_between(cell, towards_right):
+            return true
+        if cell.x == grid.entry.x:
+            break
+        cell += step
     return false
 
 
@@ -270,7 +322,9 @@ static func _enclosed_room_count(objective: Dictionary, analysis: SiteAnalysis) 
     var required := int(objective["minimum"])
     var result := _result(objective, count >= required, count, required)
     if count < required:
-        result["hint_key"] = hint
+        # NOTE (mristin):
+        # A room which is too small or shut is the better hint than "one more".
+        result["hint_key"] = "HINT_MORE_ROOMS" if count > 0 and hint == "HINT_NO_ROOM" else hint
     return result
 
 
@@ -296,26 +350,139 @@ static func _room_has(tags_by_room: Dictionary, room: int, tags: Array) -> bool:
     return true
 
 
-static func _room_with_tags(objective: Dictionary, analysis: SiteAnalysis) -> Dictionary:
+static func _room_with_tags(
+    objective: Dictionary, analysis: SiteAnalysis, mission: Dictionary
+) -> Dictionary:
     var tags_by_room := _tags_by_room(analysis)
     var minimum_area := int(objective.get("minimum_area", 0))
     var count := 0
+    var others: Array[RoomDetector.Room] = []
     for room in analysis.rooms.rooms:
         if (
             _room_qualifies(room, analysis, minimum_area)
             and _room_has(tags_by_room, room.id, objective["tags"])
         ):
             count += 1
+        else:
+            others.append(room)
     var required := int(objective["minimum_count"])
     var result := _result(objective, count >= required, count, required)
     if count < required:
-        result["hint_key"] = "HINT_ROOM_MISSING_THINGS"
+        var hint := _room_hint(
+            objective["tags"], minimum_area, others, analysis, mission, tags_by_room
+        )
+        result.merge(hint, true)
     return result
+
+
+## Why none of the rooms has the tags with the area: no room (or no other
+## room), too small, no way in, a part missing, or a part which does not
+## count where it stands. Return the "hint_key", "hint_values" and
+## "instances".
+static func _room_hint(
+    tags: Array,
+    minimum_area: int,
+    rooms: Array[RoomDetector.Room],
+    analysis: SiteAnalysis,
+    mission: Dictionary,
+    tags_by_room: Dictionary
+) -> Dictionary:
+    var result := {"hint_key": "", "hint_values": {}, "instances": []}
+    if rooms.is_empty():
+        result["hint_key"] = (
+            "HINT_NO_ROOM" if analysis.rooms.rooms.is_empty() else "HINT_MORE_ROOMS"
+        )
+        return result
+    var big: Array[RoomDetector.Room] = []
+    for room in rooms:
+        if room.area() >= minimum_area:
+            big.append(room)
+    if big.is_empty():
+        result["hint_key"] = "HINT_ROOM_TOO_SMALL"
+        return result
+    var open: Array[RoomDetector.Room] = []
+    for room in big:
+        if analysis.room_accessible(room):
+            open.append(room)
+    if open.is_empty():
+        result["hint_key"] = "HINT_ROOM_NO_ENTRANCE"
+        return result
+    var best: RoomDetector.Room = open[0]
+    var best_missing := _missing_tags(tags, tags_by_room, best.id)
+    for room in open:
+        var missing := _missing_tags(tags, tags_by_room, room.id)
+        if missing.size() < best_missing.size():
+            best = room
+            best_missing = missing
+    if best_missing.is_empty():
+        result["hint_key"] = "HINT_ROOM_MISSING_THINGS"
+        return result
+    var tag := best_missing[0]
+    var allowed := {}
+    for room in rooms:
+        allowed[room.id] = true
+    var grid := analysis.grid
+    for id in grid.sorted_ids():
+        if not grid.definition_of(grid.instances[id]).has_tag(tag):
+            continue
+        # NOTE (mristin):
+        # A part in a room which counts for something else is not this room's.
+        if analysis.is_indoors(id) and not allowed.has(analysis.room_of(id)):
+            continue
+        result["instances"] = [id]
+        if not analysis.is_indoors(id):
+            result["hint_key"] = "HINT_NOT_INDOORS"
+        elif not analysis.is_usable(id):
+            result["hint_key"] = _unreachable_hint(analysis, _interaction_cells(analysis, id))
+        elif _room_by_id(analysis, analysis.room_of(id)).area() < minimum_area:
+            result["hint_key"] = "HINT_ROOM_TOO_SMALL"
+        else:
+            result["hint_key"] = "HINT_SAME_ROOM"
+        return result
+    var part := _part_with_tag(tag, analysis, mission)
+    if part == null:
+        result["hint_key"] = "HINT_ROOM_MISSING_THINGS"
+    else:
+        result["hint_key"] = "HINT_ROOM_LACKS"
+        result["hint_values"] = {"part": part.name}
+    return result
+
+
+static func _missing_tags(tags: Array, tags_by_room: Dictionary, room: int) -> Array[String]:
+    var result: Array[String] = []
+    for tag in tags:
+        if not tags_by_room.get(room, {}).has(str(tag)):
+            result.append(str(tag))
+    return result
+
+
+static func _room_by_id(analysis: SiteAnalysis, id: int) -> RoomDetector.Room:
+    for room in analysis.rooms.rooms:
+        if room.id == id:
+            return room
+    return null
+
+
+## A part with the tag, which the mission offers if possible, to name in a
+## hint; null if there is none.
+static func _part_with_tag(tag: String, analysis: SiteAnalysis, mission: Dictionary) -> PartDef:
+    var content := analysis.grid.content
+    if content == null:
+        return null
+    var ids: Array = mission.get("parts", {}).keys()
+    ids.append_array(content.parts.keys())
+    for id in ids:
+        var definition := content.part(str(id))
+        if definition != null and definition.has_tag(tag):
+            return definition
+    return null
 
 
 ## Match the requirements to distinct rooms, so that no room counts twice;
 ## return how many requirements the best matching fulfils.
-static func _distinct_rooms_with_tags(objective: Dictionary, analysis: SiteAnalysis) -> Dictionary:
+static func _distinct_rooms_with_tags(
+    objective: Dictionary, analysis: SiteAnalysis, mission: Dictionary
+) -> Dictionary:
     var tags_by_room := _tags_by_room(analysis)
     var requirements: Array = objective["requirements"]
     var candidates: Array = []
@@ -328,17 +495,46 @@ static func _distinct_rooms_with_tags(objective: Dictionary, analysis: SiteAnaly
             ):
                 rooms.append(room.id)
         candidates.append(rooms)
-    var matched := _max_matching(candidates)
+    var owner := {}
+    var matched := _max_matching(candidates, owner)
     var result := _result(objective, matched >= requirements.size(), matched, requirements.size())
     if matched < requirements.size():
-        result["hint_key"] = "HINT_DISTINCT_ROOMS"
+        result.merge(_distinct_hint(requirements, owner, analysis, mission), true)
     return result
 
 
+## Why a requirement got no room of its own: the first unmatched one is
+## explained with the rooms which the others do not take (if they take all,
+## another room is needed).
+static func _distinct_hint(
+    requirements: Array, owner: Dictionary, analysis: SiteAnalysis, mission: Dictionary
+) -> Dictionary:
+    var matched_requirements := {}
+    for room in owner:
+        matched_requirements[int(owner[room])] = true
+    for index in range(requirements.size()):
+        if matched_requirements.has(index):
+            continue
+        var requirement: Dictionary = requirements[index]
+        var free: Array[RoomDetector.Room] = []
+        for room in analysis.rooms.rooms:
+            if not owner.has(room.id):
+                free.append(room)
+        return _room_hint(
+            requirement["tags"],
+            int(requirement.get("minimum_area", 0)),
+            free,
+            analysis,
+            mission,
+            _tags_by_room(analysis)
+        )
+    return {"hint_key": "HINT_DISTINCT_ROOMS", "hint_values": {}, "instances": []}
+
+
 ## The size of the maximum matching of the requirements (each with its candidate
-## rooms) to distinct rooms (augmenting paths).
-static func _max_matching(candidates: Array) -> int:
-    var owner := {}
+## rooms) to distinct rooms (augmenting paths); the owner gets the requirement
+## of each matched room.
+static func _max_matching(candidates: Array, owner := {}) -> int:
     var matched := 0
     for requirement in range(candidates.size()):
         if _augment(requirement, candidates, owner, {}):
@@ -367,7 +563,12 @@ static func _reachable_zone(
         if rect.has_point(cell):
             return _result(objective, true, 1, 1)
     var result := _result(objective, false, 0, 1)
-    result["hint_key"] = "HINT_ZONE_UNREACHABLE"
+    var cells: Array[Vector2i] = []
+    for y in range(rect.position.y, rect.end.y):
+        for x in range(rect.position.x, rect.end.x):
+            cells.append(Vector2i(x, y))
+    var hint := _unreachable_hint(analysis, cells)
+    result["hint_key"] = ZONE_HINTS.get(hint, hint)
     return result
 
 
@@ -401,6 +602,8 @@ static func _preserve_instances(objective: Dictionary, analysis: SiteAnalysis) -
     var required: int = objective["ids"].size()
     var result := _result(objective, kept == required, kept, required)
     result["instances"] = missing
+    if not missing.is_empty():
+        result["hint_key"] = "HINT_MUST_STAY"
     return result
 
 
@@ -442,16 +645,16 @@ static func _all_of(
 ) -> Dictionary:
     var parts: Array = objective["objectives"]
     var done := 0
-    var hint := ""
-    var instances: Array = []
+    var failed := {}
     for part in parts:
         var sub := evaluate(part, analysis, mission)
         if sub["satisfied"]:
             done += 1
-        elif hint == "":
-            hint = str(sub["hint_key"])
-            instances = sub["instances"]
+        elif failed.is_empty():
+            failed = sub
     var result := _result(objective, done == parts.size(), done, parts.size())
-    result["hint_key"] = hint
-    result["instances"] = instances
+    if not failed.is_empty():
+        result["hint_key"] = failed["hint_key"]
+        result["hint_values"] = failed["hint_values"]
+        result["instances"] = failed["instances"]
     return result

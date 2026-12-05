@@ -39,3 +39,15 @@ static func requesters(mission: Dictionary, content: ContentDb) -> String:
     for id in mission["requester_ids"]:
         names.append(TranslationServer.translate(content.residents[id]["name"]))
     return ", ".join(names)
+
+
+## Why an unmet result fails, with its placeholders filled in (such as the
+## name of a part); "" if it is met or has no hint.
+static func hint(result: Dictionary) -> String:
+    if bool(result["satisfied"]) or str(result.get("hint_key", "")) == "":
+        return ""
+    var values := {}
+    var given: Dictionary = result.get("hint_values", {})
+    for key in given:
+        values[key] = TranslationServer.translate(str(given[key]))
+    return Grammar.format(Texts.of(str(result["hint_key"])), values)

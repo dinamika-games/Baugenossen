@@ -313,12 +313,28 @@ func _test_usable_tag_count() -> void:
     check_equal(result["hint_key"], "HINT_WALL_IN_THE_WAY", "since walls are in the way")
     result = _count(grid, {"tag": "sleep_capacity", "minimum": 1})
     check_equal(result["current"], 0, "no beds")
-    check_equal(result["hint_key"], "", "and nothing to explain")
-    check_equal(result["instances"], [], "or to highlight")
+    check_equal(result["hint_key"], "HINT_NONE_PLACED", "and none is placed")
+    check_equal(result["instances"], [], "nothing to highlight")
+    result = _count(grid, {"tag": "seat_capacity", "minimum": 6, "reachable": false})
+    check_equal(result["hint_key"], "HINT_NOT_ENOUGH", "five seats are not enough for six")
+    result = _count(grid, {"tag": "bench", "minimum": 1, "indoors": true, "reachable": false})
+    check_equal(result["hint_key"], "HINT_NOT_INDOORS", "the bench is outdoors")
+    result = _count(grid, {"tag": "lighting", "minimum": 1, "outdoors": true})
+    check_equal(result["hint_key"], "HINT_NOT_OUTDOORS", "the lamp is indoors")
+    check_equal(result["instances"], [site["lamp"]], "and highlighted")
+    result = _count(grid, {"tag": "bench", "minimum": 1, "zone": "east"})
+    check_equal(result["hint_key"], "HINT_NOT_IN_ZONE", "the bench is in the west")
+    check_equal(result["instances"], [site["bench"]], "and highlighted")
     result = _count(grid, {"tag": "lighting", "minimum": 1, "indoors": true})
     check(result["satisfied"], "a lamp indoors")
     result = _count(grid, {"tag": "bench", "minimum": 1, "count_instances": true})
     check_equal(result["current"], 1, "a plain tag counts one per part")
+    var low := _grid()
+    _add(low, "bench_basic", 20, 0)
+    _add(low, "floor_wood", 20, 1)
+    _add(low, "floor_wood", 22, 1)
+    result = _count(low, {"tag": "bench", "minimum": 1})
+    check_equal(result["hint_key"], "HINT_NO_ROOM_TO_STAND", "a floor just above the bench")
 
 
 func _room_count(grid: WorldGrid, parameters: Dictionary) -> Dictionary:
@@ -340,6 +356,8 @@ func _test_enclosed_room_count() -> void:
     check_equal(result["hint_key"], "HINT_ROOM_TOO_SMALL", "which is the hint")
     result = _room_count(grid, {"minimum": 1, "minimum_area": 37})
     check_equal(result["hint_key"], "HINT_ROOM_TOO_SMALL", "36 cells are less than 37")
+    result = _room_count(grid, {"minimum": 3, "minimum_area": 1, "accessible": false})
+    check_equal(result["hint_key"], "HINT_MORE_ROOMS", "two good rooms, and one more")
     result = _room_count(_grid(), {"minimum": 1, "minimum_area": 1})
     check_equal(result["current"], 0, "an empty site has no room")
     check_equal(result["hint_key"], "HINT_NO_ROOM", "which is the hint")
@@ -358,7 +376,8 @@ func _test_room_with_tags() -> void:
         _objective("room_with_tags", {"tags": tags + ["sleep_capacity"], "minimum_count": 1}), grid
     )
     check(not result["satisfied"], "without a bed")
-    check_equal(result["hint_key"], "HINT_ROOM_MISSING_THINGS", "something is missing")
+    check_equal(result["hint_key"], "HINT_ROOM_LACKS", "something is missing")
+    check_equal(result["hint_values"], {"part": "Bed"}, "the bed, by name")
     result = _evaluate(
         _objective("room_with_tags", {"tags": tags, "minimum_count": 1, "minimum_area": 40}), grid
     )
@@ -374,6 +393,15 @@ func _test_room_with_tags() -> void:
         _objective("room_with_tags", {"tags": ["table"], "minimum_count": 1}), outdoor
     )
     check(not result["satisfied"], "a table outdoors is in no room")
+    check_equal(result["hint_key"], "HINT_NO_ROOM", "as there is none")
+    var apart := _two_rooms()
+    var chair := _add(apart, "chair_basic", 13, 0)
+    result = _evaluate(
+        _objective("room_with_tags", {"tags": ["lighting", "seat_capacity"], "minimum_count": 1}),
+        apart
+    )
+    check_equal(result["hint_key"], "HINT_SAME_ROOM", "the lamp and the chair are apart")
+    check_equal(result["instances"], [chair], "and the chair is highlighted")
 
 
 ## Two rooms side by side with doors: a table and a lamp in the left one, a
@@ -403,7 +431,8 @@ func _test_distinct_rooms() -> void:
     check_equal(result["required"], 2, "of two")
     result = _distinct(grid, [{"tags": ["lighting"]}, {"tags": ["lighting"]}])
     check_equal(result["current"], 1, "one lamp room can not count twice")
-    check_equal(result["hint_key"], "HINT_DISTINCT_ROOMS", "which is the hint")
+    check_equal(result["hint_key"], "HINT_ROOM_LACKS", "the other room lacks a lamp")
+    check_equal(result["hint_values"], {"part": "Lamp"}, "named")
     result = _distinct(grid, [{"tags": ["table"]}, {"tags": ["table"]}, {"tags": ["table"]}])
     check_equal(result["current"], 2, "three tables need three rooms")
     result = _distinct(grid, [{"tags": ["table"], "minimum_area": 37}])
@@ -424,9 +453,10 @@ func _test_zones() -> void:
     check_equal(result["current"], 1, "one of one")
     result = _evaluate(_objective("reachable_zone", {"zone_id": "behind"}), grid)
     check(not result["satisfied"], "behind the house is not")
-    check_equal(result["hint_key"], "HINT_ZONE_UNREACHABLE", "which is the hint")
+    check_equal(result["hint_key"], "HINT_WALL_IN_THE_WAY", "the wall is in the way")
     result = _evaluate(_objective("reachable_zone", {"zone_id": "sky"}), grid)
     check(not result["satisfied"], "nobody stands in the sky")
+    check_equal(result["hint_key"], "HINT_ZONE_NO_GROUND", "with nothing to stand on")
     result = _evaluate(_objective("connected_zones", {"a": "yard", "b": "inside"}), grid)
     check(result["satisfied"], "the door connects the yard and the room")
     result = _evaluate(_objective("connected_zones", {"a": "yard", "b": "behind"}), grid)
@@ -462,6 +492,8 @@ func _test_green_area() -> void:
     _add(upstairs, "grass_patch", 4, 6)
     _add(upstairs, "grass_patch", 4, 0)
     check_equal(_evaluate(objective, upstairs)["current"], 4, "green on a floor counts, too")
+    check_equal(_evaluate(objective, upstairs)["hint_key"], "HINT_MORE_GREEN", "two more")
+    check_equal(_evaluate(objective, _grid())["hint_key"], "HINT_NO_GREEN", "none yet")
 
 
 func _test_preserve_instances() -> void:
@@ -493,6 +525,7 @@ func _test_preserve_instances() -> void:
     check_equal(result["current"], 1, "one of two")
     check_equal(result["required"], 2, "is kept")
     check_equal(result["instances"], [2], "the missing one is named")
+    check_equal(result["hint_key"], "HINT_MUST_STAY", "which is the hint")
     result = _evaluate(_objective("preserve_instances", {"ids": []}), grid)
     check(result["satisfied"], "nothing to keep")
 

@@ -270,7 +270,7 @@ func _test_first_steps_failures() -> void:
     builds.place(high, "bench_basic", 3, 2)
     report = MissionEvaluator.evaluate(wind, high)
     check_equal(
-        _result(report, "seats")["hint_key"], "HINT_UNREACHABLE", "a bench up high needs a way"
+        _result(report, "seats")["hint_key"], "HINT_NO_WAY_UP", "a bench up high needs a way"
     )
 
 
@@ -291,7 +291,7 @@ func _test_next_steps_failures() -> void:
     no_ladder.remove_instance(no_ladder.at(WorldGrid.SLOT_CELLS, Vector2i(4, 0)))
     report = MissionEvaluator.evaluate(lookout, no_ladder)
     check_equal(_failed_ids(report), ["seats"] as Array[String], "a lookout without a ladder")
-    check_equal(_result(report, "seats")["hint_key"], "HINT_UNREACHABLE", "can not be climbed")
+    check_equal(_result(report, "seats")["hint_key"], "HINT_NO_WAY_UP", "can not be climbed")
     var on_the_ground := builds.new_site("meadow_20_12")
     builds.place(on_the_ground, "bench_basic", 4, 0)
     report = MissionEvaluator.evaluate(lookout, on_the_ground)
@@ -311,7 +311,7 @@ func _test_next_steps_failures() -> void:
     shared.remove_instance(shared.at(WorldGrid.SLOT_EDGE_V, Vector2i(12, 4)))
     report = MissionEvaluator.evaluate(content.mission("summer_bedrooms"), shared)
     check_equal(_failed_ids(report), ["bedrooms"] as Array[String], "two beds in one room fail")
-    check_equal(_result(report, "bedrooms")["hint_key"], "HINT_DISTINCT_ROOMS", "as one room")
+    check_equal(_result(report, "bedrooms")["hint_key"], "HINT_MORE_ROOMS", "as one room")
 
 
 func _test_first_home_layouts() -> void:

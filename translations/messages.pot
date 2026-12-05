@@ -475,14 +475,69 @@ msgstr ""
 msgid "each needs a room of its own"
 msgstr ""
 
+#. message HINT_MORE_GREEN
+#: scenes/languages/texts.gd
+msgid "more green is needed: lay more grass or flower beds"
+msgstr ""
+
+#. message HINT_MORE_ROOMS
+#: scenes/languages/texts.gd
+msgid "another closed room is needed: divide a room with a wall, or build one more"
+msgstr ""
+
+#. message HINT_MUST_STAY
+#: scenes/languages/texts.gd
+msgid "a part of the site which must stay is gone"
+msgstr ""
+
+#. message HINT_NONE_PLACED
+#: scenes/languages/texts.gd
+msgid "nothing placed yet: bring one from the yard"
+msgstr ""
+
+#. message HINT_NOT_ENOUGH
+#: scenes/languages/texts.gd
+msgid "not enough yet: bring more from the yard"
+msgstr ""
+
 #. message HINT_NOT_INDOORS
 #: scenes/languages/texts.gd
 msgid "it must be inside a closed room"
 msgstr ""
 
+#. message HINT_NOT_IN_ZONE
+#: scenes/languages/texts.gd
+msgid "it is not where this line asks for it"
+msgstr ""
+
+#. message HINT_NOT_OUTDOORS
+#: scenes/languages/texts.gd
+msgid "it must stand outside, not in a closed room"
+msgstr ""
+
+#. message HINT_NO_GREEN
+#: scenes/languages/texts.gd
+msgid "no green yet: lay grass or a flower bed"
+msgstr ""
+
 #. message HINT_NO_ROOM
 #: scenes/languages/texts.gd
 msgid "no closed room yet: close every wall and the roof"
+msgstr ""
+
+#. message HINT_NO_ROOM_TO_STAND
+#: scenes/languages/texts.gd
+msgid "nobody has room to stand at it: keep the space free and three cells high"
+msgstr ""
+
+#. message HINT_NO_WAY_UP
+#: scenes/languages/texts.gd
+msgid "nobody can get up there: add stairs or a ladder"
+msgstr ""
+
+#. message HINT_ROOM_LACKS
+#: scenes/languages/texts.gd
+msgid "the room still needs this: {part}"
 msgstr ""
 
 #. message HINT_ROOM_MISSING_THINGS
@@ -498,6 +553,11 @@ msgstr ""
 #. message HINT_ROOM_TOO_SMALL
 #: scenes/languages/texts.gd
 msgid "the room is too small"
+msgstr ""
+
+#. message HINT_SAME_ROOM
+#: scenes/languages/texts.gd
+msgid "the things must stand together in one room"
 msgstr ""
 
 #. message HINT_TOO_HIGH
@@ -523,6 +583,11 @@ msgstr ""
 #. message HINT_ZONE_MUST_STAY_FREE
 #: scenes/languages/texts.gd
 msgid "this place must stay free"
+msgstr ""
+
+#. message HINT_ZONE_NO_GROUND
+#: scenes/languages/texts.gd
+msgid "there is nothing to stand on there yet: lay a floor"
 msgstr ""
 
 #. message HINT_ZONE_UNREACHABLE
