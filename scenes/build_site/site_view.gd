@@ -18,6 +18,10 @@ const SOIL := Color8(135, 85, 49)
 ## How often a tile of the ground shows a find (a fossil, something lost),
 ## never two next to each other.
 const FIND_CHANCE := 0.5
+## The size of the counts over the cards of the yard, and the width of their
+## black outline.
+const COUNT_SIZE := 24
+const COUNT_OUTLINE := 8
 
 var grid: WorldGrid
 ## The hook in cells (grid coordinates, y up).
@@ -338,14 +342,30 @@ func _draw_yard() -> void:
         PartArt.draw_part(
             self, definition.visual_id, rect, false, 0, 1.0 if left_over > 0 else 0.25
         )
-        draw_string(
+        # NOTE (mristin):
+        # White with a thick black outline, readable over the bright sky and
+        # the dark ground alike.
+        var count := "×%d" % left_over
+        var at := box.position + Vector2(0, -8)
+        var alpha := 1.0 if left_over > 0 else 0.5
+        draw_string_outline(
             ThemeDB.fallback_font,
-            box.position + Vector2(0, -6),
-            "×%d" % left_over,
+            at,
+            count,
             HORIZONTAL_ALIGNMENT_CENTER,
             box.size.x,
-            22,
-            Ui.INK if left_over > 0 else Color(Ui.INK, 0.4)
+            COUNT_SIZE,
+            COUNT_OUTLINE,
+            Color(0, 0, 0, alpha)
+        )
+        draw_string(
+            ThemeDB.fallback_font,
+            at,
+            count,
+            HORIZONTAL_ALIGNMENT_CENTER,
+            box.size.x,
+            COUNT_SIZE,
+            Color(1, 1, 1, alpha)
         )
         if index == yard_pointed:
             draw_rect(box.grow(3), Ui.ACCENT, false, 4.0)
