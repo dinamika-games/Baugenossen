@@ -1,9 +1,11 @@
 extends CanvasLayer
-## Point and click with the raised hand on every screen (the autoload
+## Point and click with the hand on every screen (the autoload
 ## HandCursor), as in Steppe Rescue: the hand detector (YOLOX) finds the
-## hands, the pose tells where the shoulders are, below which a hand rests and
-## does not count. Every raised hand has its own cursor, which sits on the
-## middle of the hand in the mirrored camera picture behind the menus (see
+## hands. Every hand has its own cursor, wherever it is: the menus and the
+## dialogues are for a player who left the push-up position, so a low hand
+## points as well (a hand counted only above the shoulders, which left the
+## lower part of the screen out of reach). The cursor sits on the middle of the
+## hand in the mirrored camera picture behind the menus (see
 ## [method picture_to_screen]).
 ##
 ## A hand clicks a button by holding its cursor over it for
@@ -23,11 +25,6 @@ extends CanvasLayer
 ## The hand holds still this long to click.
 const DWELL_SECONDS := 2.0
 
-## A hand lower than this below the shoulders, normalized, rests and does not
-## count (also without the shoulders: below 0.8 of the picture).
-const BELOW_SHOULDERS := 0.12
-const LOWEST_WITHOUT_SHOULDERS := 0.8
-
 ## A cursor on a button leaves it only when the hand is this far beyond its
 ## edge, in pixels, but at most this share of the smaller side of the button.
 const STICKY_MARGIN := 36.0
@@ -43,10 +40,6 @@ const GLIDE_SECONDS := 0.08
 ## scrolls it, as a share of its height, and how fast, in pixels a second.
 const SCROLL_BAND := 0.15
 const SCROLL_SPEED := 420.0
-
-const THRESHOLD := 0.5
-const LEFT_SHOULDER := 5
-const RIGHT_SHOULDER := 6
 
 ## A hand is followed this long after the detector lost it, in seconds.
 const GRACE_SECONDS := 0.3
@@ -71,9 +64,6 @@ var cursors: Array[Vector2] = []
 ## The points of the tests, which replace the hands when not empty.
 var test_points: Array[Vector2] = []
 
-## How far down a hand counts, normalized in the picture (see
-## [constant BELOW_SHOULDERS]).
-var lowest := LOWEST_WITHOUT_SHOULDERS
 ## The size of the camera picture, for the mapping onto the screen.
 var _picture := Vector2(4, 3)
 var _hands: Array[Hand] = []
@@ -255,24 +245,9 @@ static func picture_to_screen(point: Vector2, picture: Vector2, screen: Vector2)
     return (screen - drawn) / 2.0 + point * drawn
 
 
-## A hand lower than a little below the shoulders rests and does not count.
-func _follow_shoulders(points: Array, scores: Array) -> void:
-    var shoulders := 0.0
-    var count := 0
-    for i in [LEFT_SHOULDER, RIGHT_SHOULDER]:
-        if float(scores[i]) >= THRESHOLD:
-            shoulders += (points[i] as Vector2).y
-            count += 1
-    lowest = (shoulders / count + BELOW_SHOULDERS if count > 0 else LOWEST_WITHOUT_SHOULDERS)
-
-
-## Follow the raised hands in the mirrored picture, normalized and smoothed;
+## Follow the hands in the mirrored picture, normalized and smoothed;
 ## each found hand continues the nearest one followed before, if close.
 func _follow_hands(service: Node) -> void:
-    var keypoints: Array = service.GetKeypoints()
-    var scores: Array = service.GetKeypointScores()
-    if keypoints.size() > RIGHT_SHOULDER:
-        _follow_shoulders(keypoints, scores)
     var texture: Texture2D = service.GetCameraTexture()
     if texture != null and texture.get_width() > 0:
         _picture = Vector2(texture.get_width(), texture.get_height())
@@ -281,9 +256,7 @@ func _follow_hands(service: Node) -> void:
     for hand in service.GetHands():
         # NOTE (mristin):
         # The player sees the screen as a mirror: their right hand goes right.
-        var mirrored := Vector2(1.0 - hand.x, hand.y)
-        if mirrored.y <= lowest:
-            found.append(mirrored)
+        found.append(Vector2(1.0 - hand.x, hand.y))
     var pairs := []
     for h in _hands.size():
         for f in found.size():
@@ -361,7 +334,7 @@ func _draw_hand(at: Vector2) -> void:
     _canvas.draw_rect(palm, skin)
 
 
-## A raised hand which we follow, and its cursor.
+## A hand which we follow, and its cursor.
 class Hand:
     extends RefCounted
     var raw := Vector2.ZERO

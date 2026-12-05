@@ -156,7 +156,7 @@ func _show(id: String) -> void:
         _panel_action.text = Texts.of(ACTION_KEYS[status])
 
 
-## A raised hand points at a title as the mouse does (the hand cursor moves no
+## A hand points at a title as the mouse does (the hand cursor moves no
 ## mouse); a locked title is pointed at too, although it can not be clicked.
 func _process(_delta: float) -> void:
     if _hand_cursor == null or not _hand_cursor.enabled:
