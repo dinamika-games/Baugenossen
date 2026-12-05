@@ -275,15 +275,37 @@ func _test_baseline_without_height_control() -> void:
 func _test_lean_follows_rest() -> void:
     var resting := _controller(true)
     _hold(resting, 0.0, STRAIGHT, 1.0)
-    _hold(resting, 0.05, STRAIGHT, 8.0)
+    _hold(resting, 0.03, STRAIGHT, 8.0)
     var h := resting.neutral_lean
-    check(h > 0.025 and h < 0.04, "the neutral lean follows the resting posture over 8 s: %f" % h)
+    check(
+        h > 0.015 and h < 0.025,
+        "within the dead zone, the neutral lean follows the posture over 8 s: %f" % h
+    )
     var leaning := _controller(true)
     _hold(leaning, 0.0, STRAIGHT, 1.0)
     _hold(leaning, 0.2, STRAIGHT, 8.0)
     check(
         absf(leaning.neutral_lean) < 0.01,
         "a clear lean is never recentred: %f" % leaning.neutral_lean
+    )
+    # NOTE (mristin):
+    # The pose log of 2026-12-05 (night_room): a gentle lean to the left was
+    # recentred until the hook barely moved.
+    var gentle := _controller(true)
+    _hold(gentle, 0.0, STRAIGHT, 1.0)
+    var first := _velocity(_hold(gentle, -0.08, STRAIGHT, 1.0)).x
+    var later := _velocity(_hold(gentle, -0.08, STRAIGHT, 20.0)).x
+    check(first < -0.5, "a gentle lean moves the hook (%.2f)" % first)
+    check(
+        absf(later - first) < 0.01,
+        "and keeps its speed while it is held (%.2f, then %.2f)" % [first, later]
+    )
+    var dipping := _controller(true)
+    _hold(dipping, 0.0, STRAIGHT, 1.0)
+    _hold(dipping, -0.08, _bent(0.8), 3.0)
+    check(
+        absf(dipping.neutral_lean + 0.08) < 0.015,
+        "during a push-up, the neutral lean follows the posture: %f" % dipping.neutral_lean
     )
     var plain := _controller(false)
     _hold(plain, 0.05, STRAIGHT, 8.0)

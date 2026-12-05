@@ -78,10 +78,17 @@ const HEIGHT_BASELINE_NEAR_TOP := 0.5
 ## that the player need not do the full push-up every time.
 const GROUND_DIP := 0.7
 ## With the height control, the neutral lean follows the player's resting
-## posture over this time, while they do not lean clearly (below this share of
-## the full lean), since the resting lean drifts (0.4 in the pose logs).
+## posture, since it drifts: over this time while the lean is within the dead
+## zone, and over the other during a push-up (deeper than [constant
+## LEAN_DIP_FROM]), when the player holds the hook still, unless they lean
+## clearly (from [constant LEAN_DIP_LIMIT] of the full lean on: the hook moves
+## sideways while the player is low). Else a lean which moves the hook is never
+## recentred: the pose log of 2026-12-05 (night_room) showed a
+## gentle lean to the left recentred until the hook barely moved to the left.
 const LEAN_ADAPT_SECONDS := 8.0
-const LEAN_ADAPT_LIMIT := 0.45
+const LEAN_DIP_SECONDS := 1.0
+const LEAN_DIP_FROM := 0.3
+const LEAN_DIP_LIMIT := 0.5
 
 ## The neutral lean, in shoulder widths: the shoulders right above the elbows
 ## at first; with the height control, it follows the player's resting posture.
@@ -190,8 +197,14 @@ func update(frame: Dictionary, now: float, input_state: String) -> Dictionary:
     tracking = "ok"
     var lean := clampf((float(measures["h"]) - neutral_lean) / LEAN_RANGE, -1.0, 1.0)
     smoothed = Vector2(lean_filter.filter(lean, now), 0.0)
-    if height_control and absf(smoothed.x) < LEAN_ADAPT_LIMIT:
-        neutral_lean += ((float(measures["h"]) - neutral_lean) * minf(1.0, dt / LEAN_ADAPT_SECONDS))
+    if height_control:
+        var adapt := 0.0
+        if dip > LEAN_DIP_FROM and absf(smoothed.x) < LEAN_DIP_LIMIT:
+            adapt = LEAN_DIP_SECONDS
+        elif absf(smoothed.x) < dead_zone:
+            adapt = LEAN_ADAPT_SECONDS
+        if adapt > 0.0:
+            neutral_lean += (float(measures["h"]) - neutral_lean) * minf(1.0, dt / adapt)
 
     # NOTE (mristin):
     # Raising or lowering the torso moves both wrists relative to the shoulders
@@ -305,7 +318,7 @@ func _lose(now: float, events: Array[String]) -> void:
     var pending := false
     for hand in _hands.values():
         pending = pending or hand["phase"] in ["rising", "qualified", "returning"]
-    if pending:
+    if pending and hand_gestures:
         events.append("gesture_cancelled")
     reset_gestures()
     # NOTE (mristin):
