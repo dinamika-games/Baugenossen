@@ -26,6 +26,10 @@ const INDEX := {
     "right_hip": 12,
 }
 
+## The key points which carry the vest and the helmet.
+const SHOULDERS := ["left_shoulder", "right_shoulder"]
+const FACE := ["left_ear", "right_ear", "left_eye", "right_eye", "nose"]
+
 
 func _run() -> void:
     _test_looks()
@@ -76,18 +80,48 @@ func _test_view(view: String) -> void:
     var body := _body(outfit, view)
     var placed := outfit.place(body[0], body[1])
     check(placed.get("view", "") == view, "the key points of %s look like %s" % [view, view])
-    check(not bool(placed.get("flip", true)), "%s is not flipped" % view)
+    var template: Dictionary = outfit.views[view]["points"]
+    # NOTE (mristin):
+    # The upright clothes, worn in every view, are mirrored when the shoulders
+    # are, as from the side, where the camera sees the near shoulder first.
+    var flipped: bool = (
+        outfit.views.has("upright") and template["left_shoulder"].x > template["right_shoulder"].x
+    )
+    check_equal(bool(placed.get("flip", not flipped)), flipped, "the flip of %s" % view)
     for piece in ["helmet", "vest"]:
         var transform: Variant = placed.get(piece)
         check(transform != null, "the %s of %s is placed" % [piece, view])
         if transform == null:
             continue
-        var shoulder: Vector2 = outfit.views[view]["points"]["left_shoulder"]
-        var expected := Vector2(100, 40) + shoulder * 0.75
+        var drawn: String = placed["%s_view" % piece]
+        var names := SHOULDERS if piece == "vest" else FACE
         check(
-            (transform * shoulder).distance_to(expected) < 1.0,
-            "the %s of %s lands on the player (%s)" % [piece, view, transform * shoulder]
+            _lands(outfit, drawn, flipped, transform, names, body),
+            "the %s of %s (drawn as %s) lands on the player" % [piece, view, drawn]
         )
+
+
+## Whether one of [param names] of the drawn view's sprite (mirrored if
+## [param flip]) lands on one of them in the player's [param body] (the names
+## may swap sides when the drawn view faces the other way).
+func _lands(
+    outfit: WorkerOutfit,
+    drawn: String,
+    flip: bool,
+    transform: Transform2D,
+    names: Array,
+    body: Array
+) -> bool:
+    for name in names:
+        var at: Vector2 = outfit.views[drawn]["points"][name]
+        if flip:
+            at.x = outfit.size - at.x
+        for other in names:
+            if float(body[1][INDEX[other]]) < 0.5:
+                continue
+            if (transform * at).distance_to(body[0][INDEX[other]]) < 1.0:
+                return true
+    return false
 
 
 func _test_mirrored() -> void:
@@ -104,11 +138,9 @@ func _test_mirrored() -> void:
     var vest: Variant = placed.get("vest")
     check(vest != null, "the mirrored vest is placed")
     if vest != null:
-        var shoulder: Vector2 = outfit.views["front_high"]["points"]["left_shoulder"]
-        var mirrored := Vector2(outfit.size - shoulder.x, shoulder.y)
-        var expected := Vector2(100, 40) + mirrored * 0.75
         check(
-            (vest * mirrored).distance_to(expected) < 1.0, "the mirrored vest lands on the player"
+            _lands(outfit, placed["vest_view"], true, vest, SHOULDERS, body),
+            "the mirrored vest lands on the player"
         )
 
 
@@ -153,12 +185,13 @@ func _test_helmet_on_detected_head() -> void:
     check(helmet != null, "the helmet is placed on a detected head")
     if helmet == null:
         return
-    var template: Rect2 = outfit.views["front_low"]["head"]
+    var template: Rect2 = outfit.views[_worn(outfit, "front_low")]["head"]
     check(
         (helmet * template.get_center()).distance_to(player.get_center()) < 0.5,
         "on the player's head, not the other one (%s)" % (helmet * template.get_center())
     )
-    check(absf(helmet.get_scale().x - 0.75) < 0.01, "as large as the head")
+    var scale := sqrt(player.get_area() / template.get_area())
+    check(absf(helmet.get_scale().x - scale) < 0.01, "as large as the head")
     check(absf(helmet.get_rotation()) < 1e-4, "upright, without the wobble of the face")
 
 
@@ -166,7 +199,7 @@ func _test_head_is_smoothed_and_held() -> void:
     var outfit := WorkerOutfit.load_default()
     var body := _body(outfit, "front_low")
     var head := _head_in_picture(outfit, "front_low")
-    var template: Rect2 = outfit.views["front_low"]["head"]
+    var template: Rect2 = outfit.views[_worn(outfit, "front_low")]["head"]
     var lowest := INF
     var highest := -INF
     var time := 0.0
@@ -188,9 +221,8 @@ func _test_head_is_smoothed_and_held() -> void:
         "a head missed for a moment is held"
     )
     var lost := outfit.place(body[0], body[1], [], time + 1.0)
-    var ears: Vector2 = outfit.views["front_low"]["points"]["left_ear"]
     check(
-        (lost["helmet"] * ears).distance_to(Vector2(100, 40) + ears * 0.75) < 1.0,
+        _lands(outfit, lost["helmet_view"], false, lost["helmet"], FACE, body),
         "a head lost for long falls back to the ears"
     )
 
@@ -198,7 +230,7 @@ func _test_head_is_smoothed_and_held() -> void:
 func _test_vest_is_smoothed() -> void:
     var outfit := WorkerOutfit.load_default()
     var body := _body(outfit, "front_low")
-    var shoulder: Vector2 = outfit.views["front_low"]["points"]["left_shoulder"]
+    var shoulder: Vector2 = outfit.views[_worn(outfit, "front_low")]["points"]["left_shoulder"]
     var lowest := INF
     var highest := -INF
     for frame in range(90):
@@ -221,6 +253,11 @@ func _test_vest_is_smoothed() -> void:
         (placed["vest"] * shoulder).distance_to(expected) < 1.0,
         "after a loss, the vest sits on the shoulders at once"
     )
+
+
+## The view whose clothes are drawn: the upright one, once it is painted.
+func _worn(outfit: WorkerOutfit, view: String) -> String:
+    return "upright" if outfit.views.has("upright") else view
 
 
 func _test_upright() -> void:

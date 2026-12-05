@@ -17,13 +17,19 @@ extends RefCounted
 ## head as the head detector finds it (a box, steadier than the key points of
 ## the face), smoothed; without a head, the ears or the eyes carry it.
 ##
-## Upright (in the menus), the player wears the upright view, if it is painted;
-## else the helmet of the front view, and no vest (the push-up vest does not fit
-## an upright body).
+## The helmet and the vest are always the upright ones ([constant WORN]),
+## straight as worn: the push-up clothes of the other views jumped (the vest
+## from the chest to the back) as the view changed. Only until the upright view
+## is painted, the clothes follow the view. Upright (in the menus), the
+## player wears the upright view, if it is painted; else the helmet of the
+## front view, and no vest (the push-up vest does not fit an upright body).
 ##
 ## No nodes: [CameraView] draws what this computes.
 
 const ANCHORS := "res://assets/sprites/worker/anchors.json"
+
+## The view whose clothes are always drawn, if it is painted.
+const WORN := "upright"
 
 ## A key point counts from this confidence (as in the controls; DESIGN.md, 3.3).
 const SURE := 0.4
@@ -164,12 +170,16 @@ func place(points: Array, scores: Array, heads: Array = [], now := 0.0) -> Dicti
     var view := _settle(_pick_view(seen))
     var helmet_view := view
     var vest_view := view
-    if not views.has(view):
+    var flip := _flipped(view, seen)
+    if views.has(WORN):
+        helmet_view = WORN
+        vest_view = WORN
+        flip = _flipped(WORN, seen)
+    elif not views.has(view):
         if view != "upright" or not views.has("front_low"):
             return {}
         helmet_view = "front_low"
         vest_view = ""
-    var flip := _flipped(view, seen)
     var fitted := _template(helmet_view, flip, seen)
     var helmet: Variant = _fit_head(helmet_view, flip, seen, heads, now)
     if helmet == null:
