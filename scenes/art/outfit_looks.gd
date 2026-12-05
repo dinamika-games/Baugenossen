@@ -71,9 +71,13 @@ static func draw(
             if kerchief != null:
                 var whole := Rect2(Vector2.ZERO, Vector2.ONE * outfit.size)
                 canvas.draw_texture_rect(kerchief, PartArt.flipped(whole, flip), false, tint)
-            elif str(placed["view"]) == "upright":
+            elif vest_view == "upright":
                 _draw_neckerchief(canvas, a, b, tint)
-        var upright := str(placed["view"]) == "upright"
+        # NOTE (mristin):
+        # The vest drawn, not the view of the body: the vest is the upright one
+        # in every view, and the patch jumped from the chest to the shoulder
+        # whenever the view changed.
+        var upright := vest_view == "upright"
         if looks.has("vest_patch"):
             _draw_patch(canvas, a if a.x < b.x else b, a.distance_to(b), upright, tint)
         if looks.has("vest_brushes"):
@@ -143,7 +147,7 @@ static func _draw_lamp(canvas: CanvasItem, helmet: Rect2, tint: Color) -> void:
 
 
 ## Maya's paintbrushes in a pocket, at the other shoulder than the patch (on
-## the chest when upright, else on the top of the shoulder).
+## the chest of the upright vest, else on the top of the shoulder).
 static func _draw_brushes(
     canvas: CanvasItem, shoulder: Vector2, width: float, upright: bool, tint: Color
 ) -> void:
@@ -171,8 +175,8 @@ static func _draw_brushes(
 
 
 ## The cooperative's patch: a round badge with a little house, on the chest
-## when upright, else on the top of the shoulder (in the push-up position,
-## the camera sees little more of the vest).
+## of the upright vest, else on the top of the shoulder (the vests of the
+## push-up views, of which the camera sees little more).
 static func _draw_patch(
     canvas: CanvasItem, shoulder: Vector2, width: float, upright: bool, tint: Color
 ) -> void:
