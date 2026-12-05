@@ -88,6 +88,10 @@ func _run() -> void:
 ## it as far as the dwell came, and comes down when the hand leaves.
 func _test_build_on_main_menu() -> void:
     GameFixture.new(self, "hand_cursor")
+    # NOTE (mristin):
+    # The game speaks the language of the system; the test looks for the
+    # English text of the button.
+    TranslationServer.set_locale("en")
     var menu: Node = load("res://scenes/main_menu/main_menu.tscn").instantiate()
     root.add_child(menu)
     await _frames(3)
