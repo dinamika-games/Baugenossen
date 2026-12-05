@@ -22,6 +22,12 @@ const MAX_STUCK_SECONDS := 1.0
 ## The game resumes by itself once the body is tracked again for this long
 ## after a lost tracking (build_site.gd), and rearms the controls.
 const RESUME_SECONDS := 0.3
+## The hook goes fast (from this speed on, in cells a second) to both sides
+## alike, within this factor: the neutral lean must follow neither side (the
+## pose log of 2026-12-05 of wind_wall went fast to the right almost four times
+## as often as to the left, since a lean to the left was recentred).
+const FAST := 5.0
+const FAST_BALANCE := 2.0
 
 
 func _run() -> void:
@@ -58,6 +64,8 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
     var stuck_since := -1.0
     var stuck_longest := 0.0
     var stuck_at := 0.0
+    var fast_left := 0
+    var fast_right := 0
     for record in records:
         if record.get("kind") == "start":
             controller = _controller()
@@ -86,6 +94,10 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
         var player := unit >= PoseController.MIN_SHOULDER_SHARE * float(frame["width"])
         var clear_lean := absf(controller.smoothed.x) >= CLEAR_LEAN
         var still := Vector2(output["velocity"]).x == 0.0
+        if player and Vector2(output["velocity"]).x <= -FAST:
+            fast_left += 1
+        if player and Vector2(output["velocity"]).x >= FAST:
+            fast_right += 1
         if player and controller.tracking == "ok" and clear_lean and still:
             if stuck_since < 0.0:
                 stuck_since = now
@@ -131,6 +143,13 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
         (
             "%s: the hook follows a clear lean (it stood still for %.1f s from %.1f s on)"
             % [directory, stuck_longest, stuck_at]
+        )
+    )
+    check(
+        fast_left * FAST_BALANCE >= fast_right and fast_right * FAST_BALANCE >= fast_left,
+        (
+            "%s: the hook goes fast to both sides alike (%d frames to the left, %d to the right)"
+            % [directory, fast_left, fast_right]
         )
     )
     check_equal(background_moves, 0, "%s: the background never moves the hook" % directory)
