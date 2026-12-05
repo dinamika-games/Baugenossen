@@ -22,4 +22,7 @@ What is in it:
   full speed. The player felt the hook not going to the left.
 * Figures in the background now and then (26 frames).
 
-`expected.json` holds what `tests/godot/test_pose_logs.gd` checks on it.
+`expected.json` holds what `tests/godot/test_pose_logs.gd` checks on it: among
+others, that the leans to the left from 985 s on (beyond -0.18) move the hook at
+3 cells a second at least (0.2 with the controls of the time, 0.9 with the
+neutral lean learned during the push-ups, which were done while leaning).

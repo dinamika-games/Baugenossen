@@ -41,7 +41,10 @@ func _run() -> void:
 
 
 ## The expectations of a recording (its expected.json): "push_ups", the least
-## number of push-ups to the ground over all of its screens.
+## number of push-ups to the ground over all of its screens, and optionally
+## "leans": stretches where the player's leans must move the hook, each
+## {"from": s, "to": s, "beyond": the lean in shoulder widths (negative: to the
+## left), "speed": the least mean speed in cells a second towards that side}.
 func _expected(directory: String) -> Dictionary:
     var text := FileAccess.get_file_as_string("%s/%s/expected.json" % [TEST_DATA, directory])
     var parsed: Variant = Json.parse(text)
@@ -66,6 +69,12 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
     var stuck_at := 0.0
     var fast_left := 0
     var fast_right := 0
+    var leans: Array = expected.get("leans", [])
+    var lean_speeds: Array[float] = []
+    var lean_frames: Array[int] = []
+    for i in range(leans.size()):
+        lean_speeds.append(0.0)
+        lean_frames.append(0)
     for record in records:
         if record.get("kind") == "start":
             controller = _controller()
@@ -94,6 +103,15 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
         var player := unit >= PoseController.MIN_SHOULDER_SHARE * float(frame["width"])
         var clear_lean := absf(controller.smoothed.x) >= CLEAR_LEAN
         var still := Vector2(output["velocity"]).x == 0.0
+        if player and controller.tracking == "ok" and controller.last_measures.has("h"):
+            var h := float(controller.last_measures["h"])
+            for i in range(leans.size()):
+                var lean: Dictionary = leans[i]
+                var beyond := float(lean["beyond"])
+                var leaning := h < beyond if beyond < 0.0 else h > beyond
+                if now >= float(lean["from"]) and now <= float(lean["to"]) and leaning:
+                    lean_speeds[i] += Vector2(output["velocity"]).x * signf(beyond)
+                    lean_frames[i] += 1
         if player and Vector2(output["velocity"]).x <= -FAST:
             fast_left += 1
         if player and Vector2(output["velocity"]).x >= FAST:
@@ -152,6 +170,19 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
             % [directory, fast_left, fast_right]
         )
     )
+    for i in range(leans.size()):
+        var lean: Dictionary = leans[i]
+        var speed := lean_speeds[i] / maxf(1.0, lean_frames[i])
+        check(
+            lean_frames[i] > 0 and speed >= float(lean["speed"]),
+            (
+                (
+                    "%s: from %.0f to %.0f s, the leans beyond %.2f move the hook"
+                    + " at %.2f cells a second (at least %.2f)"
+                )
+                % [directory, lean["from"], lean["to"], lean["beyond"], speed, lean["speed"]]
+            )
+        )
     check_equal(background_moves, 0, "%s: the background never moves the hook" % directory)
     check(
         background_events.is_empty(), "%s: nor places anything: %s" % [directory, background_events]
