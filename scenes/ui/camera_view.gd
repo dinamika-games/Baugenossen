@@ -101,10 +101,19 @@ func _draw() -> void:
 ## The middle of the shoulders as a yellow dot, so that the player sees that
 ## the camera follows them (no skeleton: it only clutters), and two dashed
 ## lines up and down to aim the dot at: there, the hook goes to that side at
-## full speed.
+## full speed; and two dashed lines across, how much further to go up for the
+## hook to be at the top and down for it to be on the ground.
 func _draw_guides(rect: Rect2) -> void:
     if guides.is_empty():
         return
+    for level in ["top", "bottom"]:
+        if not guides.has(level):
+            continue
+        var y := rect.position.y + float(guides[level]) * rect.size.y
+        var left := Vector2(maxf(rect.position.x, 0.0), y)
+        var right := Vector2(minf(rect.end.x, size.x), y)
+        draw_dashed_line(left, right, Color(0, 0, 0, 0.7), 4.0, 8.0)
+        draw_dashed_line(left, right, Color(1.0, 0.8, 0.1), 2.0, 8.0)
     for side in ["left", "right"]:
         if not guides.has(side):
             continue

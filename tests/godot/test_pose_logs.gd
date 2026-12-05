@@ -5,7 +5,9 @@ extends "res://tests/godot/godot_test.gd"
 ## are tracked nearly all the time, their push-ups bring the hook to the ground
 ## and back up, and a figure in the background (shoulders narrower than
 ## [constant PoseController.MIN_SHOULDER_SHARE] of the picture) never moves the
-## hook nor places anything.
+## hook nor places anything. The bottom line of the push-up (see
+## [method PoseController.guides]), drawn before a push-up, shows where the
+## shoulders are when it reaches the ground.
 
 const TEST_DATA := "res://dev/test_data"
 ## The least share of the players' frames which must be tracked.
@@ -28,6 +30,10 @@ const RESUME_SECONDS := 0.3
 ## as often as to the left, since a lean to the left was recentred).
 const FAST := 5.0
 const FAST_BALANCE := 2.0
+## The bottom line, drawn with straight arms, must be this near to the
+## shoulders when the dip reaches the ground, in shoulder widths (the median
+## over the push-ups of a recording).
+const MAX_BOTTOM_MISS := 0.3
 
 
 func _run() -> void:
@@ -70,6 +76,8 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
     var fast_left := 0
     var fast_right := 0
     var leans: Array = expected.get("leans", [])
+    var bottom_misses: Array[float] = []
+    var bottom := {}
     var lean_speeds: Array[float] = []
     var lean_frames: Array[int] = []
     for i in range(leans.size()):
@@ -82,6 +90,7 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
             lost_at = -1.0
             back_since = -1.0
             stuck_since = -1.0
+            bottom = {}
             continue
         if record.get("kind") != "sample" or controller == null:
             continue
@@ -133,6 +142,7 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
             continue
         if not PoseMeasure.confident(frame, controller.min_confidence):
             continue
+        _follow_bottom(controller, bottom, bottom_misses)
         players += 1
         if controller.tracking == "ok":
             tracked += 1
@@ -141,12 +151,6 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
             push_ups += 1
         elif down and controller.height > TOP:
             down = false
-    print(
-        (
-            "%s: %d frames of the players, %d tracked, %d push-ups; %d frames in the background"
-            % [directory, players, tracked, push_ups, background]
-        )
-    )
     check(players > 0, "%s has frames of the players" % directory)
     check(
         tracked >= MIN_TRACKED * players,
@@ -183,10 +187,52 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
                 % [directory, lean["from"], lean["to"], lean["beyond"], speed, lean["speed"]]
             )
         )
+    bottom_misses.sort()
+    var miss := bottom_misses[bottom_misses.size() / 2] if not bottom_misses.is_empty() else 0.0
+    print(
+        (
+            (
+                "%s: %d frames of the players, %d tracked, %d push-ups; %d frames in the"
+                + " background; the bottom line missed by %.2f shoulder widths"
+            )
+            % [directory, players, tracked, push_ups, background, miss]
+        )
+    )
+    check(
+        absf(miss) <= MAX_BOTTOM_MISS,
+        (
+            (
+                "%s: the bottom line shows where the push-ups reach the ground (missed by %.2f"
+                + " shoulder widths, the median of %d)"
+            )
+            % [directory, miss, bottom_misses.size()]
+        )
+    )
     check_equal(background_moves, 0, "%s: the background never moves the hook" % directory)
     check(
         background_events.is_empty(), "%s: nor places anything: %s" % [directory, background_events]
     )
+
+
+## Keep the bottom line drawn with straight arms in [param bottom] (its height
+## in pixels and the width of the shoulders then), and once the dip reaches the
+## ground, add how far the shoulders are below it to [param misses], in
+## shoulder widths.
+static func _follow_bottom(
+    controller: PoseController, bottom: Dictionary, misses: Array[float]
+) -> void:
+    var guides := controller.guides()
+    if controller.tracking != "ok" or not guides.has("bottom"):
+        return
+    var size: Vector2 = controller.last_measures["size"]
+    var unit := float(controller.last_measures["unit"])
+    if controller.dip == 0.0:
+        bottom["y"] = float(guides["bottom"]) * size.y
+        bottom["unit"] = unit
+    elif controller.dip >= PoseController.GROUND_DIP and bottom.has("y"):
+        var shoulders := (guides["shoulders"] as Vector2).y * size.y
+        misses.append((shoulders - float(bottom["y"])) / float(bottom["unit"]))
+        bottom.clear()
 
 
 static func _controller() -> PoseController:

@@ -77,6 +77,15 @@ const HEIGHT_BASELINE_NEAR_TOP := 0.5
 ## The hook reaches the ground at this share of the dip's range already, so
 ## that the player need not do the full push-up every time.
 const GROUND_DIP := 0.7
+## How far the middle of the shoulders drops in the picture over the dip's
+## range, in shoulder widths, for the guides of the push-up: 0.40 to 0.67 in
+## the pose logs, nearly linear, and a little before the dip starts (the
+## slack); 0.6 puts the bottom line best where the shoulders are when the hook
+## reaches the ground, over the pose logs (test_pose_logs.gd checks it). The
+## dip is the angle of the upper arms, so the shoulders and the elbows go down
+## and out together; a line from the angle with the elbows held where they
+## were lay far below the shoulders.
+const SHOULDER_DROP := 0.6
 ## With the height control, the neutral lean is the middle of the player's
 ## reach: how far they lean to the left and to the right lately (in shoulder
 ## widths). A reach grows over [constant LEAN_REACH_RISE] seconds when the
@@ -423,7 +432,9 @@ static func _large_enough(measures: Dictionary) -> bool:
 ## the picture, normalized to [0, 1]): "shoulders", the middle of the
 ## shoulders now, and "left" and "right", where to lean it to steer the hook
 ## to the left or to the right at full speed (with the elbows where they are,
-## [constant LEAN_RANGE] from the neutral lean). Empty without measures.
+## [constant LEAN_RANGE] from the neutral lean), and "top" and "bottom", how
+## high it must go up or down from here for the hook to be at the top or on
+## the ground (see [constant SHOULDER_DROP]). Empty without measures.
 func guides() -> Dictionary:
     var m := last_measures
     if m.is_empty() or not m.has("size"):
@@ -432,8 +443,15 @@ func guides() -> Dictionary:
     var shoulders: Vector2 = m["shoulders"]
     var elbows: Vector2 = m["elbows"]
     var unit := float(m["unit"])
-    return {
+    var result := {
         "shoulders": Vector2(shoulders.x / size.x, shoulders.y / size.y),
         "left": (elbows.x + (neutral_lean - LEAN_RANGE) * unit) / size.x,
         "right": (elbows.x + (neutral_lean + LEAN_RANGE) * unit) / size.x,
     }
+    # NOTE (mristin):
+    # How much further to go from here: the shoulders drop about
+    # SHOULDER_DROP shoulder widths over the dip's range.
+    var drop := SHOULDER_DROP * unit
+    result["top"] = (shoulders.y - dip * drop) / size.y
+    result["bottom"] = (shoulders.y + maxf(GROUND_DIP - dip, 0.0) * drop) / size.y
+    return result

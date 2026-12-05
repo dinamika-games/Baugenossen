@@ -480,7 +480,9 @@ func _test_guides() -> void:
     check(controller.guides().is_empty(), "no guides before a frame")
     _hold(controller, 0.0, STRAIGHT, 0.5)
     var guides := controller.guides()
-    check_equal(guides.keys(), ["shoulders", "left", "right"], "the shoulders are guided")
+    check_equal(
+        guides.keys(), ["shoulders", "left", "right", "top", "bottom"], "the shoulders are guided"
+    )
     check(
         (guides["shoulders"] as Vector2).is_equal_approx(Vector2(0.5, 0.4)),
         "the shoulders' middle in the picture"
@@ -494,4 +496,39 @@ func _test_guides() -> void:
             and absf(float(guides["right"]) - 0.525) < 0.0005
         ),
         "the full lean to the left and to the right: %s" % guides
+    )
+    # NOTE (mristin):
+    # The shoulders are 100 pixels wide in a picture 1000 pixels high: with
+    # straight arms, the hook is at the top here and on the ground 0.42
+    # shoulder widths further down.
+    check(
+        (
+            absf(float(guides["top"]) - 0.4) < 0.0005
+            and absf(float(guides["bottom"]) - 0.442) < 0.0005
+        ),
+        "the top and the bottom of the push-up: %s" % guides
+    )
+    _hold(controller, 0.0, _bent(0.4), 0.5)
+    guides = controller.guides()
+    var drop := PoseController.SHOULDER_DROP * 0.1
+    check(
+        (
+            controller.dip > 0.3
+            and absf(float(guides["top"]) - (0.4 - controller.dip * drop)) < 0.0005
+            and (
+                absf(
+                    (
+                        float(guides["bottom"])
+                        - (0.4 + (PoseController.GROUND_DIP - controller.dip) * drop)
+                    )
+                )
+                < 0.0005
+            )
+        ),
+        "down in the push-up, how much further up and down: %s" % guides
+    )
+    _hold(controller, 0.0, _bent(1.0), 1.0)
+    check(
+        absf(float(controller.guides()["bottom"]) - 0.4) < 0.0005,
+        "beyond the ground, the bottom is where the shoulders are"
     )
