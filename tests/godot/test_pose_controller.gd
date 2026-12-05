@@ -326,7 +326,18 @@ func _test_tracking() -> void:
         if controller.tracking == "lost" and lost == 0.0:
             lost = (i + 1) * STEP
     check(lost > 0.45 and lost < 0.6, "after 0.5 s the tracking is lost (%f)" % lost)
-    check(controller.needs_neutral, "and the neutral posture is asked for again")
+    check(
+        not controller.needs_neutral,
+        "with the height control, the neutral posture is not asked for again"
+    )
+    # NOTE (mristin):
+    # The pose log of 2026-12-05: the neutral lean had drifted, so that the
+    # upright posture read as a lean, and the hook never moved again.
+    controller.neutral_lean = -0.1
+    controller.rearm()
+    check(not controller.needs_neutral, "nor when the game resumes")
+    var leaning := _hold(controller, 0.2, STRAIGHT, 1.0)
+    check(_velocity(leaning).x > 0.0, "the hook follows the lean of the player who came back")
 
     var plain := _controller(false)
     _hold(plain, 0.0, STRAIGHT, 1.0)

@@ -31,8 +31,8 @@ extends RefCounted
 ##   [member stale_seconds], everything freezes at once;
 ##   after [member lost_seconds] the tracking counts as lost. After that, and
 ##   after a catalogue selection, the hook moves only once the player held the
-##   neutral posture for [member neutral_seconds]; a pending gesture is dropped,
-##   never queued.
+##   neutral posture for [member neutral_seconds] (with the height control, at
+##   once); a pending gesture is dropped, never queued.
 ##
 ## These are debounce values, not exercise targets.
 
@@ -141,9 +141,17 @@ static func _new_hand() -> Dictionary:
 
 
 ## Require the neutral posture before the hook moves again (after selecting in
-## the catalogue, or after the tracking was lost).
+## the catalogue, or after the tracking was lost); with the height control, the
+## hook follows the lean at once.
 func rearm() -> void:
-    needs_neutral = true
+    # NOTE (mristin):
+    # With the height control, the neutral lean follows the resting posture,
+    # and may have drifted far by the time the player comes back: the pose log
+    # of 2026-12-05 showed the hook stuck for 35 s after a lost tracking, since
+    # the upright posture read as a lean outside the dead zone, and the
+    # neutral lean does not follow a clear lean. The hook must rise again
+    # before it acts anyway (build_site.gd), so coming back puts nothing down.
+    needs_neutral = not height_control
     _neutral_since = -1.0
     # NOTE (mristin):
     # A hand still raised (e.g., pointing in the catalogue) must come down
@@ -302,9 +310,7 @@ func _lose(now: float, events: Array[String]) -> void:
     reset_gestures()
     # NOTE (mristin):
     # With the height control, a frame or two without the player (a freeze)
-    # does not ask for the neutral posture again: the pose logs showed the
-    # hook stuck for 12 s after one bad frame, since the player's resting lean
-    # had drifted out of the dead zone. A lost tracking pauses anyway.
+    # does not block the hands again: a lost tracking pauses anyway.
     if not height_control or tracking == "lost":
         rearm()
 
