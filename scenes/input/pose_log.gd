@@ -117,7 +117,6 @@ static func controller_fields(controller: PoseController, velocity: Vector2) -> 
         "neutral_lean": snappedf(controller.neutral_lean, 0.001),
         "hands": controller.hand_phases(),
         "needs_neutral": controller.needs_neutral,
-        "cursor": [snappedf(controller.cursor.x, 0.001), snappedf(controller.cursor.y, 0.001)],
     }
 
 

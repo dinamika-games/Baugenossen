@@ -2,8 +2,8 @@ extends "res://tests/godot/godot_test.gd"
 ## Check the raw body signals of one frame (DESIGN.md, 3.3): the lean and the
 ## lifts in shoulder widths, the bend of the arms in degrees, the mirrored
 ## picture, an unsure elbow (below 0.2) mirrored across the shoulders, the
-## confidence threshold, the pointing hand; the 1€ filter which smooths them; and the frames of
-## the synthetic body which drives the tests.
+## confidence threshold; the 1€ filter which smooths them; and the frames of the
+## synthetic body which drives the tests.
 
 const EPSILON := 0.0001
 
@@ -15,7 +15,6 @@ func _run() -> void:
     _test_lifted_elbow()
     _test_unsure_elbow()
     _test_confidence()
-    _test_pointing_hand()
     _test_one_euro_filter()
     _test_synthetic_body()
 
@@ -211,27 +210,6 @@ func _test_confidence() -> void:
     check(not PoseMeasure.confident(one_elbow, 0.4), "two unsure elbows are not")
     var wrists_unseen := _leaning_frame()
     check(PoseMeasure.all_confident(wrists_unseen, 0.4), "the unseen wrists are not required")
-
-
-func _test_pointing_hand() -> void:
-    var frame := _leaning_frame()
-    frame["keypoints"][PoseProvider.LEFT_WRIST] = Vector2(0.8, 0.2)
-    frame["scores"][PoseProvider.LEFT_WRIST] = 0.49
-    var measures := PoseMeasure.measure(frame)
-    check(
-        (measures["left_hand"] as Vector2).is_equal_approx(Vector2(0.1, 0.75)),
-        "an unsure wrist points with the elbow: %s" % measures["left_hand"]
-    )
-    frame["scores"][PoseProvider.LEFT_WRIST] = 0.5
-    measures = PoseMeasure.measure(frame)
-    check(
-        (measures["left_hand"] as Vector2).is_equal_approx(Vector2(1.0, -0.5)),
-        "a sure wrist points itself: %s" % measures["left_hand"]
-    )
-    check(
-        (measures["right_hand"] as Vector2).is_equal_approx(Vector2(0.1, 0.75)),
-        "the other hand points with its elbow: %s" % measures["right_hand"]
-    )
 
 
 func _test_one_euro_filter() -> void:

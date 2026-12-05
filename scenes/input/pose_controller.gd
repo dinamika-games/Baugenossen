@@ -22,8 +22,9 @@ extends RefCounted
 ##   the return [member return_seconds]; then a cooldown follows. One lift is
 ##   one event; a held hand repeats nothing; both hands at once do nothing.
 ##   While a lift is recognized, the hook stands still.
-## * In the catalogue, the raised hand points (see [member cursor]); the
-##   return of the hand completes the dwell selection.
+## * In the catalogue, the return of the hand completes the selection. The
+##   hands never point: the dialogues click with the hand cursor, which the
+##   hand detector drives (see hand_cursor.gd), never with the wrists.
 ## * If a required joint is less confident than [member min_confidence], the
 ##   body is too small to be the player (a figure in the background, see
 ##   [constant MIN_SHOULDER_SHARE]), or the frame is older than
@@ -119,8 +120,6 @@ var height_filter := OneEuroFilter.new(0.4, 0.8)
 ## The smoothed signal in [-1, 1]^2.
 var smoothed := Vector2.ZERO
 var tracking := "lost"
-## Where the raised hand points in the catalogue, in [0, 1]^2, or (-1, -1).
-var cursor := Vector2(-1, -1)
 var needs_neutral := true
 ## The raw measures of the latest usable frame (see [PoseMeasure]), or {}.
 var last_measures: Dictionary = {}
@@ -194,7 +193,6 @@ func update(frame: Dictionary, now: float, input_state: String) -> Dictionary:
     var raw_right := float(measures["lift_right"]) - RESTING_LIFT
     var lifts := {"left": raw_left - raw_right, "right": raw_right - raw_left}
     var both_up := minf(raw_left, raw_right) >= lift_threshold
-    _update_cursor(measures, lifts, input_state)
     var hand_events: Array[String] = events
     if not hand_gestures:
         hand_events = []
@@ -296,7 +294,6 @@ func _lose(now: float, events: Array[String]) -> void:
     tracking = "lost" if now - _bad_since >= lost_seconds else "frozen"
     smoothed = Vector2.ZERO
     lean_filter.reset()
-    cursor = Vector2(-1, -1)
     var pending := false
     for hand in _hands.values():
         pending = pending or hand["phase"] in ["rising", "qualified", "returning"]
@@ -310,23 +307,6 @@ func _lose(now: float, events: Array[String]) -> void:
     # had drifted out of the dead zone. A lost tracking pauses anyway.
     if not height_control or tracking == "lost":
         rearm()
-
-
-func _update_cursor(measures: Dictionary, lifts: Dictionary, input_state: String) -> void:
-    var side := ""
-    if input_state == InputDispatcher.CATALOGUE:
-        if float(lifts["left"]) >= lift_threshold:
-            side = "left"
-        elif float(lifts["right"]) >= lift_threshold:
-            side = "right"
-    if side == "":
-        cursor = Vector2(-1, -1)
-        return
-    # NOTE (mristin):
-    # The hand's offset from its shoulder, in shoulder widths, spans the
-    # catalogue: two widths to each side, one and a half up and down.
-    var offset: Vector2 = measures[side + "_hand"]
-    cursor = Vector2(clampf(0.5 + offset.x / 4.0, 0.0, 1.0), clampf(0.5 + offset.y / 3.0, 0.0, 1.0))
 
 
 func _update_hands(

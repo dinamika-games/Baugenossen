@@ -12,10 +12,10 @@ extends RefCounted
 ##   straight arms, about 60 at the bottom of a push-up (the elbows go out and
 ##   up); NAN unless both elbows are at least [constant ELBOW_THRESHOLD] sure,
 ## * "lift_left", "lift_right": how high each elbow is above its shoulder (a
-##   lifted arm lifts its elbow),
-## * "left_hand", "right_hand": where the hand points, from its shoulder: the wrist
-##   if the camera sees it (a raised hand comes into the picture), else the
-##   elbow.
+##   lifted arm lifts its elbow).
+##
+## The wrists point nowhere: the hand detector finds the hands for the hand
+## cursor of the dialogues (see hand_cursor.gd).
 ##
 ## No signal needs a calibration: each means the same for every player.
 
@@ -27,8 +27,6 @@ const REQUIRED := [
     PoseProvider.RIGHT_ELBOW,
 ]
 
-## A wrist counts for pointing when the model is this sure of it.
-const WRIST_THRESHOLD := 0.5
 ## An elbow counts when the model is this sure of it; else it is mirrored
 ## (for the lean), and the bend is not measured. In the pose logs, both elbows
 ## were above 0.4 in only half of the frames, but above 0.2 in 86 %, and placed
@@ -93,20 +91,12 @@ static func measure(frame: Dictionary) -> Dictionary:
         left_elbow = left_shoulder + _mirror(right_elbow - right_shoulder)
     var shoulders := (left_shoulder + right_shoulder) / 2.0
     var elbows := (left_elbow + right_elbow) / 2.0
-    var left_pointer := left_elbow
-    if float(scores[PoseProvider.LEFT_WRIST]) >= WRIST_THRESHOLD:
-        left_pointer = point(frame, PoseProvider.LEFT_WRIST)
-    var right_pointer := right_elbow
-    if float(scores[PoseProvider.RIGHT_WRIST]) >= WRIST_THRESHOLD:
-        right_pointer = point(frame, PoseProvider.RIGHT_WRIST)
     return {
         "unit": unit,
         "h": (shoulders.x - elbows.x) / unit,
         "bend": bend(frame),
         "lift_left": (left_shoulder.y - left_elbow.y) / unit,
         "lift_right": (right_shoulder.y - right_elbow.y) / unit,
-        "left_hand": (left_pointer - left_shoulder) / unit,
-        "right_hand": (right_pointer - right_shoulder) / unit,
         # NOTE (mristin):
         # In pixels, as the player sees the picture, for the guide dot.
         "size": Vector2(float(frame["width"]), float(frame["height"])),
