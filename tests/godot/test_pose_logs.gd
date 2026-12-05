@@ -14,6 +14,14 @@ const MIN_TRACKED := 0.9
 ## other.
 const GROUND := 0.1
 const TOP := 0.9
+## A clear lean (of the smoothed signal) must move the hook: it may stand still
+## at most this long while the player leans so (the 1€ filter and the
+## reacquisition take a moment).
+const CLEAR_LEAN := 0.5
+const MAX_STUCK_SECONDS := 1.0
+## The game resumes by itself once the body is tracked again for this long
+## after a lost tracking (build_site.gd), and rearms the controls.
+const RESUME_SECONDS := 0.3
 
 
 func _run() -> void:
@@ -45,18 +53,47 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
     var background_events: Array[String] = []
     var push_ups := 0
     var down := false
+    var lost_at := -1.0
+    var back_since := -1.0
+    var stuck_since := -1.0
+    var stuck_longest := 0.0
+    var stuck_at := 0.0
     for record in records:
         if record.get("kind") == "start":
             controller = _controller()
             down = false
+            lost_at = -1.0
+            back_since = -1.0
+            stuck_since = -1.0
             continue
         if record.get("kind") != "sample" or controller == null:
             continue
         var frame := PoseLog.frame_of(record)
         if frame.is_empty():
             continue
-        var output := controller.update(frame, float(record["t"]), InputDispatcher.BUILD)
+        var now := float(record["t"])
+        var output := controller.update(frame, now, InputDispatcher.BUILD)
+        if controller.tracking == "lost":
+            lost_at = now
+            back_since = -1.0
+        elif lost_at >= 0.0 and controller.tracking == "ok":
+            if back_since < 0.0:
+                back_since = now
+            if now - back_since >= RESUME_SECONDS:
+                controller.rearm()
+                lost_at = -1.0
         var unit := _unit(frame)
+        var player := unit >= PoseController.MIN_SHOULDER_SHARE * float(frame["width"])
+        var clear_lean := absf(controller.smoothed.x) >= CLEAR_LEAN
+        var still := Vector2(output["velocity"]).x == 0.0
+        if player and controller.tracking == "ok" and clear_lean and still:
+            if stuck_since < 0.0:
+                stuck_since = now
+            if now - stuck_since > stuck_longest:
+                stuck_longest = now - stuck_since
+                stuck_at = stuck_since
+        else:
+            stuck_since = -1.0
         if unit < PoseController.MIN_SHOULDER_SHARE * float(frame["width"]):
             if unit > 0.0:
                 background += 1
@@ -88,6 +125,13 @@ func _replay(directory: String, records: Array[Dictionary]) -> void:
     check(
         push_ups >= int(expected.get("push_ups", 1)),
         "%s: the push-ups bring the hook to the ground (%d)" % [directory, push_ups]
+    )
+    check(
+        stuck_longest <= MAX_STUCK_SECONDS,
+        (
+            "%s: the hook follows a clear lean (it stood still for %.1f s from %.1f s on)"
+            % [directory, stuck_longest, stuck_at]
+        )
     )
     check_equal(background_moves, 0, "%s: the background never moves the hook" % directory)
     check(
