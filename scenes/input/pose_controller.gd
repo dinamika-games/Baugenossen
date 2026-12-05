@@ -77,21 +77,24 @@ const HEIGHT_BASELINE_NEAR_TOP := 0.5
 ## The hook reaches the ground at this share of the dip's range already, so
 ## that the player need not do the full push-up every time.
 const GROUND_DIP := 0.7
-## With the height control, the neutral lean follows the player's resting
-## posture, since it drifts: over this time while the lean is within the dead
-## zone, and over the other during a push-up (deeper than [constant
-## LEAN_DIP_FROM]), when the player holds the hook still, unless they lean
-## clearly (from [constant LEAN_DIP_LIMIT] of the full lean on: the hook moves
-## sideways while the player is low). Else a lean which moves the hook is never
-## recentred: the pose log of 2026-12-05 (night_room) showed a
-## gentle lean to the left recentred until the hook barely moved to the left.
-const LEAN_ADAPT_SECONDS := 8.0
-const LEAN_DIP_SECONDS := 1.0
-const LEAN_DIP_FROM := 0.3
-const LEAN_DIP_LIMIT := 0.5
+## With the height control, the neutral lean is the middle of the player's
+## reach: how far they lean to the left and to the right lately (in shoulder
+## widths). A reach grows over [constant LEAN_REACH_RISE] seconds when the
+## player leans beyond it, and else goes towards their posture (to
+## [constant LEAN_REACH_MIN] beyond it) over [constant LEAN_REACH_REST] seconds
+## while they stand upright (within the dead zone), and over
+## [constant LEAN_REACH_SECONDS] while they lean. So the neutral lean follows
+## the resting posture, which drifts, but neither a lean nor a push-up done
+## while leaning is taken for the rest: the pose log of 2026-12-05 (night_room)
+## showed both recentred until the hook barely moved to the left, while
+## coming back upright sent it to the right at full speed.
+const LEAN_REACH_MIN := 0.2
+const LEAN_REACH_RISE := 1.0
+const LEAN_REACH_REST := 10.0
+const LEAN_REACH_SECONDS := 200.0
 
 ## The neutral lean, in shoulder widths: the shoulders right above the elbows
-## at first; with the height control, it follows the player's resting posture.
+## at first; with the height control, the middle of the player's reach.
 var neutral_lean := 0.0
 var dead_zone := 0.15
 var max_speed := 10.0
@@ -138,6 +141,10 @@ var _bad_since := -1.0
 var _neutral_since := -1.0
 var _hands := {"left": _new_hand(), "right": _new_hand()}
 var _baseline := STRAIGHT_BEND
+## The player's reach to the left and to the right (see
+## [constant LEAN_REACH_MIN]).
+var _reach_left := -LEAN_REACH_MIN
+var _reach_right := LEAN_REACH_MIN
 ## "", "short" (deeper than a short dip) or "full" (placed) during a dip.
 var _dip_phase := ""
 var _both_lifted := false
@@ -198,13 +205,7 @@ func update(frame: Dictionary, now: float, input_state: String) -> Dictionary:
     var lean := clampf((float(measures["h"]) - neutral_lean) / LEAN_RANGE, -1.0, 1.0)
     smoothed = Vector2(lean_filter.filter(lean, now), 0.0)
     if height_control:
-        var adapt := 0.0
-        if dip > LEAN_DIP_FROM and absf(smoothed.x) < LEAN_DIP_LIMIT:
-            adapt = LEAN_DIP_SECONDS
-        elif absf(smoothed.x) < dead_zone:
-            adapt = LEAN_ADAPT_SECONDS
-        if adapt > 0.0:
-            neutral_lean += (float(measures["h"]) - neutral_lean) * minf(1.0, dt / adapt)
+        _follow_reach(float(measures["h"]), dt)
 
     # NOTE (mristin):
     # Raising or lowering the torso moves both wrists relative to the shoulders
@@ -253,6 +254,23 @@ func update(frame: Dictionary, now: float, input_state: String) -> Dictionary:
     if input_state == InputDispatcher.BUILD and resting and not needs_neutral and not still:
         output["velocity"] = Vector2(_curve(smoothed.x), 0.0) * max_speed * sensitivity
     return output
+
+
+## Follow the player's reach with the lean [param h], and put the neutral lean
+## in its middle.
+func _follow_reach(h: float, dt: float) -> void:
+    var rise := minf(1.0, dt / LEAN_REACH_RISE)
+    var seconds := LEAN_REACH_REST if absf(smoothed.x) < dead_zone else LEAN_REACH_SECONDS
+    var shrink := minf(1.0, dt / seconds)
+    if h > _reach_right:
+        _reach_right += (h - _reach_right) * rise
+    else:
+        _reach_right += (h + LEAN_REACH_MIN - _reach_right) * shrink
+    if h < _reach_left:
+        _reach_left += (h - _reach_left) * rise
+    else:
+        _reach_left += (h - LEAN_REACH_MIN - _reach_left) * shrink
+    neutral_lean = (_reach_left + _reach_right) / 2.0
 
 
 ## Follow the baseline of the straight arms and recognize the dips, from the

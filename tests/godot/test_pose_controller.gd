@@ -205,6 +205,10 @@ func _test_height() -> void:
     _hold(controller, 0.0, _bent(1.2), 6.0)
     check_equal(controller.dip, 1.0, "the dip is clamped to one")
     check(controller.height < 0.001, "and the hook stays on the ground")
+    # NOTE (mristin):
+    # The player leans to both sides first, so that the neutral lean is the
+    # middle of the reach.
+    _hold(controller, -0.25, _bent(0.8), 3.0)
     var low := _hold(controller, 0.25, _bent(0.8), 6.0)
     check(_velocity(low).x > 9.0, "the hook keeps moving sideways while the player is low")
     _hold(controller, 0.0, STRAIGHT, 6.0)
@@ -275,37 +279,44 @@ func _test_baseline_without_height_control() -> void:
 func _test_lean_follows_rest() -> void:
     var resting := _controller(true)
     _hold(resting, 0.0, STRAIGHT, 1.0)
-    _hold(resting, 0.03, STRAIGHT, 8.0)
+    _hold(resting, 0.03, STRAIGHT, 30.0)
     var h := resting.neutral_lean
     check(
-        h > 0.015 and h < 0.025,
-        "within the dead zone, the neutral lean follows the posture over 8 s: %f" % h
+        absf(h - 0.03) < 0.005,
+        "upright (within the dead zone), the neutral lean follows the posture: %f" % h
     )
     var leaning := _controller(true)
     _hold(leaning, 0.0, STRAIGHT, 1.0)
+    _hold(leaning, 0.2, STRAIGHT, 3.0)
+    _hold(leaning, -0.2, STRAIGHT, 3.0)
+    check(
+        absf(leaning.neutral_lean) < 0.01,
+        "the neutral lean is the middle of the reach: %f" % leaning.neutral_lean
+    )
     _hold(leaning, 0.2, STRAIGHT, 8.0)
     check(
         absf(leaning.neutral_lean) < 0.01,
-        "a clear lean is never recentred: %f" % leaning.neutral_lean
+        "a clear lean is not recentred: %f" % leaning.neutral_lean
     )
     # NOTE (mristin):
-    # The pose log of 2026-12-05 (night_room): a gentle lean to the left was
-    # recentred until the hook barely moved.
+    # The pose log of 2026-12-05 (night_room): a gentle lean to the left and
+    # push-ups done while leaning were taken for the rest, until the hook
+    # barely moved to the left.
     var gentle := _controller(true)
     _hold(gentle, 0.0, STRAIGHT, 1.0)
-    var first := _velocity(_hold(gentle, -0.08, STRAIGHT, 1.0)).x
-    var later := _velocity(_hold(gentle, -0.08, STRAIGHT, 20.0)).x
+    var first := _velocity(_hold(gentle, -0.08, STRAIGHT, 2.0)).x
+    _hold(gentle, -0.08, STRAIGHT, 20.0)
     check(first < -0.5, "a gentle lean moves the hook (%.2f)" % first)
     check(
-        absf(later - first) < 0.01,
-        "and keeps its speed while it is held (%.2f, then %.2f)" % [first, later]
+        absf(gentle.neutral_lean) < 0.01,
+        "and is hardly recentred while it is held for 20 s: %f" % gentle.neutral_lean
     )
     var dipping := _controller(true)
     _hold(dipping, 0.0, STRAIGHT, 1.0)
     _hold(dipping, -0.08, _bent(0.8), 3.0)
     check(
-        absf(dipping.neutral_lean + 0.08) < 0.015,
-        "during a push-up, the neutral lean follows the posture: %f" % dipping.neutral_lean
+        absf(dipping.neutral_lean) < 0.01,
+        "a push-up done while leaning is not taken for the rest: %f" % dipping.neutral_lean
     )
     var plain := _controller(false)
     _hold(plain, 0.05, STRAIGHT, 8.0)
