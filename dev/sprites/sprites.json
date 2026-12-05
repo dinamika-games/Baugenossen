@@ -1078,9 +1078,9 @@
           ],
           "size": [
             384,
-            256
+            208
           ],
-          "fit": "bottom",
+          "fit": "stretch",
           "dir": "parts"
         },
         {

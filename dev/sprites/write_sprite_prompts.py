@@ -622,13 +622,13 @@ def d_note(w, h):
 
 def d_workbench(w, h):
     return [
-        rect(w * 0.05, h * 0.45, w * 0.06, h * 0.55, WOOD_DARK),
-        rect(w * 0.89, h * 0.45, w * 0.06, h * 0.55, WOOD_DARK),
-        rect(w * 0.05, h * 0.78, w * 0.9, h * 0.06, WOOD_DARK),
-        rect(0, h * 0.36, w, h * 0.12, WOOD_LIGHT),
-        rect(w * 0.88, h * 0.26, w * 0.1, h * 0.12, STEEL),
-        rect(w * 0.2, h * 0.27, w * 0.25, h * 0.06, "#d9483b", rx=4),
-        rect(w * 0.6, h * 0.31, w * 0.18, h * 0.05, STEEL),
+        rect(w * 0.05, h * 0.3, w * 0.06, h * 0.7, WOOD_DARK),
+        rect(w * 0.89, h * 0.3, w * 0.06, h * 0.7, WOOD_DARK),
+        rect(w * 0.05, h * 0.85, w * 0.9, h * 0.06, WOOD_DARK),
+        rect(0, h * 0.19, w, h * 0.12, WOOD_LIGHT),
+        rect(w * 0.88, h * 0.03, w * 0.1, h * 0.16, STEEL),
+        rect(w * 0.2, h * 0.06, w * 0.25, h * 0.08, "#d9483b", rx=4),
+        rect(w * 0.6, h * 0.12, w * 0.18, h * 0.07, STEEL),
     ]
 
 
@@ -1246,10 +1246,10 @@ PROMPTS = [
             (
                 "workbench",
                 384,
-                256,
+                208,
                 d_workbench,
-                "Sam's carpenter's workbench (3×2 cells), built from leftover planks: a thick light-wood top "
-                "at about half height, sturdy dark legs with a cross rail low down, a small steel vice at the "
+                "Sam's carpenter's workbench (3 cells wide), built from leftover planks: a thick light-wood top "
+                "a fifth of the way down, the tools on it above, sturdy dark legs with a cross rail low down, a small steel vice at the "
                 "right end, a red-handled hand saw and a steel ruler lying on the top. Homemade, a little "
                 "rough, friendly.",
             ),

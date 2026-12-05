@@ -14,6 +14,9 @@ const LEAF_DARK := Color("367a33")
 const GLASS := Color(0.7, 0.88, 1.0, 0.85)
 const OUTLINE := Color("3b2a1c")
 const STEEL := Color("707b86")
+## How high the tools stand on the workbench, as a share of its height (the
+## sprite: 20 pixels of tools over 84 of the bench).
+const WORKBENCH_TOOLS := 20.0 / 84.0
 ## How many courses of tiles high a roof is drawn, each as high as a floor.
 const ROOF_COURSES := 3
 
@@ -55,6 +58,11 @@ static func draw_part(
         # NOTE (mristin):
         # A door is a little thicker than a wall, so that it shows in the wall.
         var target := rect.grow_individual(4, 0, 4, 0) if visual_id == "door_wood" else rect
+        # NOTE (mristin):
+        # The workbench's top is the top of its cells, so that a lamp stands
+        # on it; the tools on it stand above them.
+        if visual_id == "workbench":
+            target = rect.grow_individual(0, rect.size.y * WORKBENCH_TOOLS, 0, 0)
         canvas.draw_texture_rect(texture, flipped(target, mirrored), false, fade)
         return
     match visual_id:
