@@ -145,7 +145,7 @@ func set_checklist(report: MissionEvaluator.Report) -> void:
 
 ## A line of the checklist: a green tick or a red cross (an open circle for a
 ## wish not fulfilled yet) and the condition, in its colour, so that it is
-## readable without the colours, too.
+## readable without the colours, too, and why an unmet one fails.
 static func _objective_label(result: Dictionary, optional: bool) -> Control:
     var satisfied := bool(result["satisfied"])
     var mark := "✓" if satisfied else ("○" if optional else "✗")
@@ -154,6 +154,12 @@ static func _objective_label(result: Dictionary, optional: bool) -> Control:
         icon = null
     var row := Ui.hbox(6)
     var text := MissionText.result_line(result)
+    # NOTE (mristin):
+    # Why an unmet condition fails: without it, a player could not see that a
+    # wall cut the bench off from the entry.
+    if not satisfied and str(result.get("hint_key", "")) != "":
+        var part := TranslationServer.translate(str(result.get("hint_part", "")))
+        text += " — " + Grammar.format(Texts.of(str(result["hint_key"])), {"part": part})
     if icon != null:
         var picture := TextureRect.new()
         picture.texture = icon

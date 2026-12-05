@@ -276,7 +276,7 @@ func _test_usable_tag_count() -> void:
     check_equal(result["instances"], [], "nothing to highlight")
     result = _count(grid, {"tag": "seat_capacity", "minimum": 4})
     check(not result["satisfied"], "not enough for four")
-    check_equal(result["hint_key"], "HINT_UNREACHABLE", "because two chairs can not be reached")
+    check_equal(result["hint_key"], "HINT_WALL_IN_THE_WAY", "walls shut two chairs off")
     check_equal(
         result["instances"], [site["sealed_chair"], site["far_chair"]], "which are highlighted"
     )
@@ -310,7 +310,7 @@ func _test_usable_tag_count() -> void:
     check_equal(result["current"], 2, "in the east, the sealed and the far chair")
     result = _count(grid, {"tag": "seat_capacity", "minimum": 1, "zone": "east"})
     check_equal(result["current"], 0, "neither of which is within reach")
-    check_equal(result["hint_key"], "HINT_UNREACHABLE", "which is the hint")
+    check_equal(result["hint_key"], "HINT_WALL_IN_THE_WAY", "since walls are in the way")
     result = _count(grid, {"tag": "sleep_capacity", "minimum": 1})
     check_equal(result["current"], 0, "no beds")
     check_equal(result["hint_key"], "", "and nothing to explain")

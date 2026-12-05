@@ -5,7 +5,9 @@ extends RefCounted
 ##
 ## Every result is a dictionary with: "id", "satisfied", "current", "required",
 ## "text" (with the placeholders {current} and {required}), "hint_key" (why
-## it is not satisfied, or ""), "cells" and "instances" to highlight.
+## it is not satisfied, or ""), "cells" and "instances" to highlight, and for
+## a support problem "hint_part" (the name of the part, for the {part} of the
+## hint).
 ##
 ## An unknown or not yet implemented type fails the content load (see
 ## [method validate]); it never passes silently.
@@ -155,7 +157,13 @@ static func evaluate(
             for id in analysis.support.problem_ids():
                 result["instances"].append(id)
             if not problems.is_empty():
-                result["hint_key"] = str(problems[analysis.support.problem_ids()[0]])
+                var first := analysis.support.problem_ids()[0]
+                result["hint_key"] = str(problems[first])
+                # NOTE (mristin):
+                # The hint names the part (the {part} of ERROR_UNSUPPORTED).
+                result["hint_part"] = (
+                    analysis.grid.definition_of(analysis.grid.instances[first]).name
+                )
         "all_of":
             result = _all_of(objective, analysis, mission)
         _:
@@ -197,7 +205,15 @@ static func _usable_tag_count(
             continue
         if must_reach and not analysis.is_usable(id):
             missed.append(id)
-            hint = "HINT_UNREACHABLE"
+            # NOTE (mristin):
+            # A player put a wall between the entry and the bench, and could
+            # not see why the seats did not count: name the wall.
+            if hint != "HINT_WALL_IN_THE_WAY":
+                hint = (
+                    "HINT_WALL_IN_THE_WAY"
+                    if _wall_in_the_way(analysis, instance, definition)
+                    else "HINT_UNREACHABLE"
+                )
             continue
         count += 1 if by_instance else definition.tag_value(tag)
     var required := int(objective["minimum"])
@@ -206,6 +222,28 @@ static func _usable_tag_count(
         result["instances"] = missed
         result["hint_key"] = hint
     return result
+
+
+## Whether a wall stands on the way from the part towards the entry, on the
+## row where people would use it.
+static func _wall_in_the_way(
+    analysis: SiteAnalysis, instance: PartInstance, definition: PartDef
+) -> bool:
+    var grid := analysis.grid
+    var navigation := analysis.navigation
+    for offset in definition.interaction_offsets:
+        var cell := instance.anchor + definition.mirror_offset(offset, instance.mirrored)
+        if not navigation.is_standing(cell) or cell.x == grid.entry.x:
+            continue
+        var towards_right := grid.entry.x > cell.x
+        var step := Vector2i(1, 0) if towards_right else Vector2i(-1, 0)
+        while grid.cell_in_bounds(cell) and navigation.is_standing(cell):
+            if navigation.wall_between(cell, towards_right):
+                return true
+            if cell.x == grid.entry.x:
+                break
+            cell += step
+    return false
 
 
 static func _room_qualifies(

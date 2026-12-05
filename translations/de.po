@@ -636,6 +636,12 @@ msgstr "der Bau ist zu hoch"
 msgid "nobody can reach it: add a door, stairs or a way"
 msgstr "niemand kommt hin: Bau eine Tür, eine Treppe oder einen Weg"
 
+#. message HINT_WALL_IN_THE_WAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a wall stands in the way from the entry: move it, or put a door in it"
+msgstr "eine Wand steht im Weg vom Eingang: Versetz sie oder bau eine Tür ein"
+
 #. message HINT_ZONES_NOT_CONNECTED
 #: scenes/languages/texts.gd
 #, fuzzy

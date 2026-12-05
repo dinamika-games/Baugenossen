@@ -510,6 +510,11 @@ msgstr ""
 msgid "nobody can reach it: add a door, stairs or a way"
 msgstr ""
 
+#. message HINT_WALL_IN_THE_WAY
+#: scenes/languages/texts.gd
+msgid "a wall stands in the way from the entry: move it, or put a door in it"
+msgstr ""
+
 #. message HINT_ZONES_NOT_CONNECTED
 #: scenes/languages/texts.gd
 msgid "the places are not connected"

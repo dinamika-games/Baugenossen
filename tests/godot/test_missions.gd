@@ -241,7 +241,7 @@ func _test_first_steps_failures() -> void:
     builds.place_row(shut, "roof_flat", 4, 8, 6)
     report = MissionEvaluator.evaluate(hut, shut)
     check_equal(_result(report, "room")["hint_key"], "HINT_ROOM_NO_ENTRANCE", "a hut needs a door")
-    check_equal(_result(report, "seat")["hint_key"], "HINT_UNREACHABLE", "to reach the chair")
+    check_equal(_result(report, "seat")["hint_key"], "HINT_WALL_IN_THE_WAY", "to reach the chair")
 
     var lamp_outside := builds.new_site("meadow_20_12")
     steps.hut(lamp_outside)
@@ -250,6 +250,28 @@ func _test_first_steps_failures() -> void:
     report = MissionEvaluator.evaluate(hut, lamp_outside)
     check_equal(_failed_ids(report), ["lamp"] as Array[String], "a lamp outside the hut fails")
     check_equal(_result(report, "lamp")["hint_key"], "HINT_NOT_INDOORS", "as it is outdoors")
+
+    # NOTE (mristin):
+    # A player put the wind wall between the entry and the bench.
+    var walled_off := builds.new_site("meadow_20_12")
+    builds.place(walled_off, "wall_wood", 3, 0)
+    builds.place(walled_off, "bench_basic", 8, 0)
+    var wind := content.mission("wind_wall")
+    report = MissionEvaluator.evaluate(wind, walled_off)
+    check_equal(_failed_ids(report), ["seats"] as Array[String], "a bench behind the wall fails")
+    check_equal(
+        _result(report, "seats")["hint_key"], "HINT_WALL_IN_THE_WAY", "and the wall is named"
+    )
+    var high := builds.new_site("meadow_20_12")
+    builds.place(high, "wall_short", 2, 0)
+    builds.place(high, "wall_short", 6, 0)
+    builds.place(high, "floor_wood", 2, 2)
+    builds.place(high, "floor_wood", 4, 2)
+    builds.place(high, "bench_basic", 3, 2)
+    report = MissionEvaluator.evaluate(wind, high)
+    check_equal(
+        _result(report, "seats")["hint_key"], "HINT_UNREACHABLE", "a bench up high needs a way"
+    )
 
 
 ## The levels between the small home and the first home fail for what they
@@ -334,7 +356,7 @@ func _test_first_home_failures() -> void:
     var beds := _result(report, "beds")
     check(not report.can_submit(), "a bed in a room without a door fails")
     check_equal(_failed_ids(report), ["beds"] as Array[String], "only the beds fail")
-    check_equal(beds["hint_key"], "HINT_UNREACHABLE", "because the bed can not be reached")
+    check_equal(beds["hint_key"], "HINT_WALL_IN_THE_WAY", "because a wall shuts the bed in")
     check_equal(beds["instances"], [bed], "and the bed is highlighted")
 
     var unsupported := builds.new_site("flat_40_24")

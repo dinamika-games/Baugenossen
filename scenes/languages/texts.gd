@@ -39,6 +39,7 @@ const MESSAGES := {
     "HINT_ROOM_TOO_SMALL": "the room is too small",
     "HINT_TOO_HIGH": "the construction is too high",
     "HINT_UNREACHABLE": "nobody can reach it: add a door, stairs or a way",
+    "HINT_WALL_IN_THE_WAY": "a wall stands in the way from the entry: move it, or put a door in it",
     "HINT_ZONES_NOT_CONNECTED": "the places are not connected",
     "HINT_ZONE_MUST_STAY_FREE": "this place must stay free",
     "HINT_ZONE_UNREACHABLE": "nobody can get there yet",
