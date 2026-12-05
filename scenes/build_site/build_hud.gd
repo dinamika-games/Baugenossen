@@ -78,6 +78,9 @@ func _build_camera() -> void:
     camera.size = Vector2(240, 180)
     camera.cover = true
     camera.show_skeleton = false
+    # NOTE (mristin):
+    # The hard hat and the vest stay within the inset, never over the site.
+    camera.clip_contents = true
     camera.frame = frame
     frame.add_child(camera)
 
