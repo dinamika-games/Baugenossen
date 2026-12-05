@@ -100,7 +100,8 @@ func _draw() -> void:
 
 ## The middle of the shoulders as a yellow dot, so that the player sees that
 ## the camera follows them (no skeleton: it only clutters), and two dashed
-## lines up and down: beyond them, the hook goes to that side.
+## lines up and down to aim the dot at: there, the hook goes to that side at
+## full speed.
 func _draw_guides(rect: Rect2) -> void:
     if guides.is_empty():
         return

@@ -487,11 +487,11 @@ func _test_guides() -> void:
     )
     # NOTE (mristin):
     # The shoulders are 100 pixels wide, the elbows right under them: the hook
-    # moves beyond 0.15 of the full lean (0.25 shoulder widths) to each side.
+    # goes at full speed at a lean of 0.25 shoulder widths to each side.
     check(
         (
-            absf(float(guides["left"]) - 0.49625) < 0.0005
-            and absf(float(guides["right"]) - 0.50375) < 0.0005
+            absf(float(guides["left"]) - 0.475) < 0.0005
+            and absf(float(guides["right"]) - 0.525) < 0.0005
         ),
-        "the dead zone to the left and to the right: %s" % guides
+        "the full lean to the left and to the right: %s" % guides
     )
