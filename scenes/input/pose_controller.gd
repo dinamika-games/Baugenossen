@@ -421,11 +421,20 @@ static func _large_enough(measures: Dictionary) -> bool:
 
 ## The guides of the camera picture, as the player sees them (mirrored like
 ## the picture, normalized to [0, 1]): "shoulders", the middle of the
-## shoulders now. Empty without measures.
+## shoulders now, and "left" and "right", how far it must go to the left or
+## to the right (with the elbows where they are) for the hook to move: the
+## dead zone around the neutral lean. Empty without measures.
 func guides() -> Dictionary:
     var m := last_measures
     if m.is_empty() or not m.has("size"):
         return {}
     var size: Vector2 = m["size"]
     var shoulders: Vector2 = m["shoulders"]
-    return {"shoulders": Vector2(shoulders.x / size.x, shoulders.y / size.y)}
+    var elbows: Vector2 = m["elbows"]
+    var unit := float(m["unit"])
+    var reach := dead_zone * LEAN_RANGE
+    return {
+        "shoulders": Vector2(shoulders.x / size.x, shoulders.y / size.y),
+        "left": (elbows.x + (neutral_lean - reach) * unit) / size.x,
+        "right": (elbows.x + (neutral_lean + reach) * unit) / size.x,
+    }

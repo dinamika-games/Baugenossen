@@ -101,6 +101,7 @@ static func measure(frame: Dictionary) -> Dictionary:
         # In pixels, as the player sees the picture, for the guide dot.
         "size": Vector2(float(frame["width"]), float(frame["height"])),
         "shoulders": shoulders,
+        "elbows": elbows,
     }
 
 

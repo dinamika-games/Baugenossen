@@ -99,10 +99,19 @@ func _draw() -> void:
 
 
 ## The middle of the shoulders as a yellow dot, so that the player sees that
-## the camera follows them (no lines, no skeleton: they only clutter).
+## the camera follows them (no skeleton: it only clutters), and two dashed
+## lines up and down: beyond them, the hook goes to that side.
 func _draw_guides(rect: Rect2) -> void:
     if guides.is_empty():
         return
+    for side in ["left", "right"]:
+        if not guides.has(side):
+            continue
+        var x := rect.position.x + float(guides[side]) * rect.size.x
+        var top := Vector2(x, maxf(rect.position.y, 0.0))
+        var bottom := Vector2(x, minf(rect.end.y, size.y))
+        draw_dashed_line(top, bottom, Color(0, 0, 0, 0.7), 4.0, 8.0)
+        draw_dashed_line(top, bottom, Color(1.0, 0.8, 0.1), 2.0, 8.0)
     var at: Vector2 = guides["shoulders"]
     draw_circle(rect.position + at * rect.size, 8.0, Color(1.0, 0.8, 0.1))
     draw_arc(rect.position + at * rect.size, 8.0, 0.0, TAU, 16, Color.BLACK, 2.0)

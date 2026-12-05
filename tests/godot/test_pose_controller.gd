@@ -480,8 +480,18 @@ func _test_guides() -> void:
     check(controller.guides().is_empty(), "no guides before a frame")
     _hold(controller, 0.0, STRAIGHT, 0.5)
     var guides := controller.guides()
-    check_equal(guides.keys(), ["shoulders"], "only the shoulders are guided")
+    check_equal(guides.keys(), ["shoulders", "left", "right"], "the shoulders are guided")
     check(
         (guides["shoulders"] as Vector2).is_equal_approx(Vector2(0.5, 0.4)),
         "the shoulders' middle in the picture"
+    )
+    # NOTE (mristin):
+    # The shoulders are 100 pixels wide, the elbows right under them: the hook
+    # moves beyond 0.15 of the full lean (0.25 shoulder widths) to each side.
+    check(
+        (
+            absf(float(guides["left"]) - 0.49625) < 0.0005
+            and absf(float(guides["right"]) - 0.50375) < 0.0005
+        ),
+        "the dead zone to the left and to the right: %s" % guides
     )
