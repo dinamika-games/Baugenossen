@@ -262,8 +262,8 @@ func _test_canonical_edges() -> void:
     )
     check_equal(
         WorldGrid.slot_keys(content.part("table_basic"), Vector2i(1, 2)),
-        [Vector2i(1, 2), Vector2i(2, 2), Vector2i(1, 3), Vector2i(2, 3)] as Array[Vector2i],
-        "a table covers its 2 x 2 cells, row by row"
+        [Vector2i(1, 2), Vector2i(2, 2)] as Array[Vector2i],
+        "a table covers its 2 x 1 cells"
     )
     check_equal(
         WorldGrid.slot_map_name(content.part("floor_wood")), WorldGrid.SLOT_EDGE_H, "floors"
@@ -327,7 +327,7 @@ func _geometry(grid: WorldGrid, part_id: String, x: int, y: int) -> PlacementRes
 func _test_slot_conflicts() -> void:
     var grid := _grid()
     grid.add_instance(PartInstance.create(1, "table_basic", Vector2i(5, 0)))
-    var lamp := _geometry(grid, "lamp_basic", 6, 1)
+    var lamp := _geometry(grid, "lamp_basic", 6, 0)
     check_equal(lamp.reason_key, "ERROR_OVERLAP", "decor and volume share the cells")
     check_equal(lamp.instance_ids, [1] as Array[int], "the table is in the way")
     check(_geometry(grid, "grass_patch", 5, 0).ok, "grass goes under a table")
@@ -392,10 +392,11 @@ func _test_crossings() -> void:
     )
     check(_geometry(walls, "ladder_basic", 22, 0).ok, "a ladder beside the floor")
     check(_geometry(walls, "table_basic", 20, 1).ok, "a table on the floor")
+    check(_geometry(walls, "chair_basic", 20, 1).ok, "a chair on the floor")
     check_equal(
-        _geometry(walls, "table_basic", 20, 2).reason_key,
+        _geometry(walls, "chair_basic", 20, 2).reason_key,
         "ERROR_CROSSES_PART",
-        "a table around the floor"
+        "a chair around the floor"
     )
 
 

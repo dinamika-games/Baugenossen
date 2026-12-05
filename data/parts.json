@@ -251,7 +251,7 @@
       "layer": "volume",
       "footprint": [
         2,
-        2
+        1
       ],
       "mass": 1,
       "tags": [

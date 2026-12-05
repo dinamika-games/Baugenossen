@@ -252,9 +252,9 @@
           ],
           "size": [
             256,
-            256
+            128
           ],
-          "fit": "bottom",
+          "fit": "stretch",
           "dir": "parts"
         },
         {

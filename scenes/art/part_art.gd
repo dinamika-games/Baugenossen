@@ -205,9 +205,9 @@ static func _draw_furniture(
             canvas.draw_rect(_flip(rect, Rect2(0, 0.15, 0.06, 0.85), mirrored), wood.darkened(0.2))
             canvas.draw_rect(_flip(rect, Rect2(0.94, 0.4, 0.06, 0.6), mirrored), wood.darkened(0.2))
         "table_basic":
-            canvas.draw_rect(_flip(rect, Rect2(0, 0.45, 1, 0.1), false), wood)
-            canvas.draw_rect(_flip(rect, Rect2(0.08, 0.55, 0.08, 0.45), false), wood.darkened(0.2))
-            canvas.draw_rect(_flip(rect, Rect2(0.84, 0.55, 0.08, 0.45), false), wood.darkened(0.2))
+            canvas.draw_rect(_flip(rect, Rect2(0, 0, 1, 0.18), false), wood)
+            canvas.draw_rect(_flip(rect, Rect2(0.08, 0.18, 0.08, 0.82), false), wood.darkened(0.2))
+            canvas.draw_rect(_flip(rect, Rect2(0.84, 0.18, 0.08, 0.82), false), wood.darkened(0.2))
         "chair_basic":
             canvas.draw_rect(_flip(rect, Rect2(0.1, 0.55, 0.8, 0.1), mirrored), wood)
             canvas.draw_rect(_flip(rect, Rect2(0.1, 0.1, 0.12, 0.9), mirrored), wood.darkened(0.2))

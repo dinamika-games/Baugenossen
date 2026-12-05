@@ -41,10 +41,10 @@ func _add(grid: WorldGrid, part_id: String, x: int, y: int, mirrored := false) -
 func _test_on_table() -> void:
     var grid := _grid()
     var table := _add(grid, "table_basic", 4, 0)
-    var lamp := _add(grid, "lamp_basic", 5, 2)
-    var street := _add(grid, "lamp_street", 4, 2)
+    var lamp := _add(grid, "lamp_basic", 5, 1)
+    var street := _add(grid, "lamp_street", 4, 1)
     var floating := _add(grid, "table_basic", 20, 3)
-    var lamp_up := _add(grid, "lamp_basic", 20, 5)
+    var lamp_up := _add(grid, "lamp_basic", 20, 4)
     var report := SupportEvaluator.evaluate(grid)
     check(report.is_supported(table), "a table on the ground")
     check(report.is_supported(lamp), "carries a table lamp on its top")
@@ -59,11 +59,11 @@ func _test_on_table() -> void:
     var beside := _grid()
     _add(beside, "table_basic", 4, 0)
     _add(beside, "table_basic", 6, 0)
-    var across := _add(beside, "lamp_basic", 5, 2)
+    var across := _add(beside, "lamp_basic", 5, 1)
     report = SupportEvaluator.evaluate(beside)
     check(report.is_supported(across), "a lamp on one table of two side by side")
     var valid := Placement.validate(
-        beside, content.part("lamp_basic"), Vector2i(6, 2), false, Placement.Context.new()
+        beside, content.part("lamp_basic"), Vector2i(6, 1), false, Placement.Context.new()
     )
     check(valid.ok, "the crane can put a lamp on a table")
 

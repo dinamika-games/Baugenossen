@@ -56,7 +56,7 @@ All listed pieces are available from the start (a mission may offer only some of
 | window_basic | window 2×2 | 1 | daylight; over the back wall |
 | stairs_basic | volume 6×6 | 3 | traversal, two landing anchors |
 | bed_single | volume 3×2 | 1 | sleep_capacity:1 |
-| table_basic | volume 2×2 | 1 | table |
+| table_basic | volume 2×1 (the tabletop at its top, so that a lamp stands on it) | 1 | table |
 | chair_basic | volume 1×2 | 1 | seat_capacity:1 |
 | sink_basic | volume 2×2 | 1 | hygiene |
 | toilet_basic | volume 1×2 | 1 | toilet |

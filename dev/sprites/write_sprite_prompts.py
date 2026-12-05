@@ -212,9 +212,9 @@ def d_bed(w, h):
 
 def d_table(w, h):
     return [
-        rect(w * 0.08, h * 0.55, w * 0.08, h * 0.45, WOOD_DARK),
-        rect(w * 0.84, h * 0.55, w * 0.08, h * 0.45, WOOD_DARK),
-        rect(0, h * 0.45, w, h * 0.1, WOOD),
+        rect(w * 0.08, h * 0.18, w * 0.08, h * 0.82, WOOD_DARK),
+        rect(w * 0.84, h * 0.18, w * 0.08, h * 0.82, WOOD_DARK),
+        rect(0, 0, w, h * 0.18, WOOD),
     ]
 
 
@@ -871,9 +871,9 @@ PROMPTS = [
             (
                 "table_basic",
                 256,
-                256,
+                128,
                 d_table,
-                "A simple wooden table (2×2 cells): tabletop at about half height, two legs.",
+                "A simple wooden table (2×1 cells): the tabletop at the very top, two legs.",
             ),
             (
                 "chair_basic",
