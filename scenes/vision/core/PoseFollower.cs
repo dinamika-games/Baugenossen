@@ -53,7 +53,9 @@ namespace Baugenossen.Vision
     /// picture), and once every <see cref="RecheckSeconds"/> anyway, so that a
     /// clearly larger person (see <see cref="PlayerSelection.ShouldSwitch"/>)
     /// takes over from a small figure in the background, which RTMPose-t would
-    /// otherwise follow for ever.
+    /// otherwise follow for ever. That recheck runs in the background (see
+    /// <see cref="BackgroundSearch"/>), and a later frame takes its result,
+    /// while RTMPose-t goes on following the player.
     /// </para>
     /// <para>The instance is not thread-safe; use it from a single thread only.</para>
     /// </remarks>
@@ -68,6 +70,7 @@ namespace Baugenossen.Vision
         private double _lastSearch = double.NegativeInfinity;
 
         private readonly RtmoPoseEstimator _finder;
+        private readonly BackgroundSearch _recheck;
         private readonly RtmPoseTracker[] _trackers;
         private readonly List<Pose> _found = new();
 
@@ -76,6 +79,7 @@ namespace Baugenossen.Vision
         public PoseFollower(byte[] rtmoModel, byte[] rtmPoseModel, int threads = 2)
         {
             _finder = new RtmoPoseEstimator(rtmoModel, threads);
+            _recheck = new BackgroundSearch(_finder.Estimate);
             _trackers = new RtmPoseTracker[PlayerSplit.MaxPlayers];
             try
             {
@@ -119,30 +123,28 @@ namespace Baugenossen.Vision
                 _trackers[i].Lose();
             }
 
-            bool recheck = frame.Timestamp - _lastSearch >= RecheckSeconds;
-            if (anyLost || recheck)
+            if (anyLost)
             {
+                // NOTE (mristin):
+                // Nobody to follow: we must wait for RTMO anyway. A recheck
+                // still running uses the same model, so it must end first; its
+                // older result is of no use now.
+                _recheck.Wait();
                 _lastSearch = frame.Timestamp;
                 _finder.Estimate(frame, _found);
-                for (int i = 0; i < count; i++)
+                Seed(_found, players, sources, frame.Width, count);
+            }
+            else
+            {
+                var found = _recheck.TryTake();
+                if (found != null)
                 {
-                    var pose = PlayerSelection.Pick(_found, KeypointThreshold, frame.Width, i, count);
-                    if (pose == null)
-                    {
-                        continue;
-                    }
-
-                    var followed = players[i];
-                    if (followed != null && !PlayerSelection.ShouldSwitch(followed, pose, KeypointThreshold))
-                    {
-                        continue;
-                    }
-
-                    if (_trackers[i].Seed(pose))
-                    {
-                        players[i] = pose;
-                        sources[i] = PoseSource.Rtmo;
-                    }
+                    Seed(found, players, sources, frame.Width, count);
+                }
+                else if (!_recheck.Pending && frame.Timestamp - _lastSearch >= RecheckSeconds)
+                {
+                    _lastSearch = frame.Timestamp;
+                    _recheck.Start(frame);
                 }
             }
 
@@ -155,6 +157,34 @@ namespace Baugenossen.Vision
                 Sources = sources,
                 InferenceMs = stopwatch.Elapsed.TotalMilliseconds,
             };
+        }
+
+        /// <summary>
+        /// Follow the people RTMO found: a player not followed, or a clearly
+        /// larger person than the one followed.
+        /// </summary>
+        private void Seed(List<Pose> found, Pose?[] players, PoseSource[] sources, int frameWidth, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var pose = PlayerSelection.Pick(found, KeypointThreshold, frameWidth, i, count);
+                if (pose == null)
+                {
+                    continue;
+                }
+
+                var followed = players[i];
+                if (followed != null && !PlayerSelection.ShouldSwitch(followed, pose, KeypointThreshold))
+                {
+                    continue;
+                }
+
+                if (_trackers[i].Seed(pose))
+                {
+                    players[i] = pose;
+                    sources[i] = PoseSource.Rtmo;
+                }
+            }
         }
 
         /// <summary>Whether the pose is still in the half of the player (any pose with one player).</summary>
@@ -172,6 +202,7 @@ namespace Baugenossen.Vision
 
         public void Dispose()
         {
+            _recheck?.Dispose();
             foreach (var tracker in _trackers)
             {
                 tracker?.Dispose();
