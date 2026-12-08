@@ -6,5 +6,53 @@
     {
         "code": "de",
         "name": "Deutsch"
+    },
+    {
+        "code": "fr",
+        "name": "Français"
+    },
+    {
+        "code": "it",
+        "name": "Italiano"
+    },
+    {
+        "code": "es",
+        "name": "Español"
+    },
+    {
+        "code": "sh",
+        "name": "Bosanski/Hrvatski/Srpski"
+    },
+    {
+        "code": "sq",
+        "name": "Shqip"
+    },
+    {
+        "code": "tr",
+        "name": "Türkçe"
+    },
+    {
+        "code": "ru",
+        "name": "Русский"
+    },
+    {
+        "code": "ar",
+        "name": "العربية"
+    },
+    {
+        "code": "hi",
+        "name": "हिन्दी"
+    },
+    {
+        "code": "zh",
+        "name": "中文"
+    },
+    {
+        "code": "ja",
+        "name": "日本語"
+    },
+    {
+        "code": "ko",
+        "name": "한국어"
     }
 ]

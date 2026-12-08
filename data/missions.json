@@ -326,7 +326,7 @@
     },
     {
       "id": "night_room",
-      "title": "A Room for the Night",
+      "title": "A Room to Sleep by Day",
       "brief": "Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and a lamp, behind a door.",
       "site_id": "meadow_20_12",
       "requester_ids": [
@@ -421,7 +421,7 @@
     {
       "id": "little_kitchen",
       "title": "A Small Home with a Kitchen",
-      "brief": "Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove and a sink, all in one room.",
+      "brief": "Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove and a kitchen sink, all in one room.",
       "site_id": "meadow_20_12",
       "requester_ids": [
         "yuki"
@@ -482,7 +482,7 @@
         {
           "id": "sink",
           "type": "usable_tag_count",
-          "text": "A sink inside ({current} of {required})",
+          "text": "A kitchen sink inside ({current} of {required})",
           "tag": "hygiene",
           "minimum": 1,
           "indoors": true
@@ -547,7 +547,7 @@
     {
       "id": "washroom",
       "title": "A Bedroom and a Washroom",
-      "brief": "Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind a door of its own, a little washroom with a toilet and a sink. A wall with a door between them makes two rooms of one.",
+      "brief": "Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind a door of its own, a little washroom with a toilet and a washbasin. A wall with a door between them makes two rooms of one.",
       "site_id": "meadow_20_12",
       "requester_ids": [
         "olga"
@@ -568,7 +568,7 @@
         {
           "id": "rooms",
           "type": "distinct_rooms_with_tags",
-          "text": "A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and a sink ({current} of {required})",
+          "text": "A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and a washbasin ({current} of {required})",
           "requirements": [
             {
               "tags": [
@@ -627,7 +627,7 @@
         "roof_flat": 6,
         "bed_single": 1,
         "toilet_basic": 1,
-        "sink_basic": 1,
+        "washbasin": 1,
         "lamp_basic": 2,
         "window_basic": 1,
         "tree_small": 1
@@ -1010,7 +1010,7 @@
         {
           "id": "sink",
           "type": "usable_tag_count",
-          "text": "A sink indoors ({current} of {required})",
+          "text": "A washbasin indoors ({current} of {required})",
           "tag": "hygiene",
           "minimum": 1,
           "indoors": true
@@ -1094,7 +1094,7 @@
         "table_basic": 1,
         "chair_basic": 2,
         "stove_basic": 1,
-        "sink_basic": 1,
+        "washbasin": 1,
         "toilet_basic": 1,
         "window_basic": 2,
         "bench_basic": 1,

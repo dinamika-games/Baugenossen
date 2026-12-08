@@ -3,6 +3,7 @@
     {
       "id": "vera",
       "name": "Vera",
+      "gender": "female",
       "skin": 2,
       "hair": 1,
       "clothing": 3,
@@ -11,6 +12,7 @@
     {
       "id": "tomas",
       "name": "Tomás",
+      "gender": "male",
       "skin": 0,
       "hair": 3,
       "clothing": 0,
@@ -19,6 +21,7 @@
     {
       "id": "amina",
       "name": "Amina",
+      "gender": "female",
       "skin": 4,
       "hair": 0,
       "clothing": 2,
@@ -27,6 +30,7 @@
     {
       "id": "leo",
       "name": "Leo",
+      "gender": "male",
       "skin": 1,
       "hair": 2,
       "clothing": 1,
@@ -35,6 +39,7 @@
     {
       "id": "ida",
       "name": "Ida",
+      "gender": "female",
       "skin": 3,
       "hair": 4,
       "clothing": 4,
@@ -43,6 +48,7 @@
     {
       "id": "karim",
       "name": "Karim",
+      "gender": "male",
       "skin": 5,
       "hair": 0,
       "clothing": 5,
@@ -51,6 +57,7 @@
     {
       "id": "noor",
       "name": "Noor",
+      "gender": "female",
       "skin": 2,
       "hair": 2,
       "clothing": 2,
@@ -59,6 +66,7 @@
     {
       "id": "priya",
       "name": "Priya",
+      "gender": "female",
       "skin": 2,
       "hair": 0,
       "clothing": 3,
@@ -67,6 +75,7 @@
     {
       "id": "mei",
       "name": "Mei",
+      "gender": "female",
       "skin": 1,
       "hair": 0,
       "clothing": 1,
@@ -75,6 +84,7 @@
     {
       "id": "yuki",
       "name": "Yuki",
+      "gender": "female",
       "skin": 0,
       "hair": 0,
       "clothing": 1,
@@ -83,6 +93,7 @@
     {
       "id": "sam",
       "name": "Sam",
+      "gender": "male",
       "skin": 1,
       "hair": 3,
       "clothing": 2,
@@ -91,6 +102,7 @@
     {
       "id": "maya",
       "name": "Maya",
+      "gender": "female",
       "skin": 2,
       "hair": 1,
       "clothing": 4,
@@ -99,6 +111,7 @@
     {
       "id": "fatima",
       "name": "Fatima",
+      "gender": "female",
       "skin": 2,
       "hair": 0,
       "clothing": 5,
@@ -107,6 +120,7 @@
     {
       "id": "olga",
       "name": "Olga",
+      "gender": "female",
       "skin": 0,
       "hair": 2,
       "clothing": 5,
@@ -115,6 +129,7 @@
     {
       "id": "kofi",
       "name": "Kofi",
+      "gender": "male",
       "skin": 5,
       "hair": 0,
       "clothing": 3,
@@ -123,6 +138,7 @@
     {
       "id": "lucia",
       "name": "Lucía",
+      "gender": "female",
       "skin": 1,
       "hair": 1,
       "clothing": 0,
@@ -131,6 +147,7 @@
     {
       "id": "nikola",
       "name": "Nikola",
+      "gender": "male",
       "skin": 0,
       "hair": 4,
       "clothing": 1,

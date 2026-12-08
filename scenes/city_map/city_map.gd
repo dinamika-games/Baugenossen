@@ -150,7 +150,7 @@ func _show(id: String) -> void:
         var titles: Array[String] = []
         for prerequisite in mission["prerequisite_ids"]:
             titles.append(tr(content.mission(prerequisite)["title"]))
-        var after := {"missions": ", ".join(titles)}
+        var after := {"missions": Texts.of("LIST_SEPARATOR").join(titles)}
         _panel_after.text = Grammar.format(tr("Opens after: {missions}"), after)
     else:
         _panel_action.text = Texts.of(ACTION_KEYS[status])

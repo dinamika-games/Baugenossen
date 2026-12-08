@@ -38,7 +38,7 @@ static func requesters(mission: Dictionary, content: ContentDb) -> String:
     var names: Array[String] = []
     for id in mission["requester_ids"]:
         names.append(TranslationServer.translate(content.residents[id]["name"]))
-    return ", ".join(names)
+    return Texts.of("LIST_SEPARATOR").join(names)
 
 
 ## Why an unmet result fails, with its placeholders filled in (such as the
@@ -48,6 +48,9 @@ static func hint(result: Dictionary) -> String:
         return ""
     var values := {}
     var given: Dictionary = result.get("hint_values", {})
+    # NOTE (mristin):
+    # The names stay English here: Grammar translates them, and picks their
+    # forms (e.g., {part@acc}) by the English name.
     for key in given:
-        values[key] = TranslationServer.translate(str(given[key]))
+        values[key] = str(given[key])
     return Grammar.format(Texts.of(str(result["hint_key"])), values)

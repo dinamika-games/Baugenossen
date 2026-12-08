@@ -14,7 +14,9 @@ func _run() -> void:
     _test_plural_english_and_german()
     _test_plural_slavic()
     _test_plural_french()
+    _test_plural_others()
     _test_format()
+    _test_forms_and_lists()
     _test_gender()
     _test_addressed_translation()
     _test_texts()
@@ -75,6 +77,51 @@ func _test_plural_slavic() -> void:
         "missing forms fall back to the last one"
     )
     TranslationServer.set_locale("en")
+
+
+## Arabic has six forms, Hindi counts zero as one, Chinese, Japanese and
+## Korean have one form, and the Bosnian, Croatian and Serbian translation
+## counts as Croatian.
+func _test_plural_others() -> void:
+    var counts := [0, 1, 2, 3, 10, 11, 99, 100, 102, 111]
+    check_equal(
+        _plurals("ar", counts), [0, 1, 2, 3, 3, 4, 4, 5, 5, 4], "Arabic: zero, one, two, few, many"
+    )
+    check_equal(_plurals("hi", counts), [0, 0, 1, 1, 1, 1, 1, 1, 1, 1], "Hindi counts zero as one")
+    for language in ["zh", "ja", "ko"]:
+        check_equal(_plurals(language, counts), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], language)
+    check_equal(_plurals("sh", counts), _plurals("hr", counts), "Serbo-Croatian as Croatian")
+    TranslationServer.set_locale("en")
+
+
+## A sentence picks a form of a part's name ({part@acc}), which the
+## translation of the name gives in the context "grammatical forms"; without
+## that form, the name shows as it is. Lists are joined by the translated
+## separator.
+func _test_forms_and_lists() -> void:
+    var translation := Translation.new()
+    translation.locale = "eo"
+    translation.add_message("Bed", "lito")
+    translation.add_message("Bed", "nom=la lito|acc=la liton", Grammar.FORMS_CONTEXT)
+    translation.add_message(", ", " kaj ")
+    TranslationServer.add_translation(translation)
+    TranslationServer.set_locale("eo")
+    check_equal(
+        Grammar.format("Prenu {part@acc}.", {"part": "Bed"}), "Prenu la liton.", "the accusative"
+    )
+    check_equal(
+        Grammar.format("{part@nom} falas.", {"part": "Bed"}), "la lito falas.", "nominative"
+    )
+    check_equal(Grammar.format("{part}", {"part": "Bed"}), "lito", "the name as it is")
+    check_equal(Grammar.format("{part@dat}", {"part": "Bed"}), "lito", "an unknown form: the name")
+    check_equal(Grammar.format("{part@acc}", {"part": "Chair"}), "Chair", "a name without forms")
+    check_equal(Grammar.forms_of("Bed"), {"nom": "la lito", "acc": "la liton"}, "the forms")
+    check_equal(Grammar.forms_of("Chair"), {}, "none")
+    check_equal(Grammar.format("{names}", {"names": ["Bed", "Chair"]}), "lito kaj Chair", "a list")
+    TranslationServer.remove_translation(translation)
+    TranslationServer.set_locale("en")
+    check_equal(Grammar.format("{names}", {"names": ["Bed", "Chair"]}), "Bed, Chair", "in English")
+    check_equal(Grammar.format("{part@acc}", {"part": "Bed"}), "Bed", "English has no forms")
 
 
 func _test_plural_french() -> void:
@@ -286,11 +333,18 @@ func _test_languages() -> void:
     DirAccess.make_dir_recursive_absolute(directory)
     var before: String = languages.settings_path
     languages.settings_path = directory.path_join("language.cfg")
-    check_equal(languages.codes(), ["en", "de"] as Array[String], "the codes of the list")
-    check_equal(languages.names(), ["English", "Deutsch"] as Array[String], "named in themselves")
+    check_equal(
+        languages.codes().slice(0, 2), ["en", "de"] as Array[String], "the codes of the list"
+    )
+    check_equal(
+        languages.names().slice(0, 2),
+        ["English", "Deutsch"] as Array[String],
+        "named in themselves"
+    )
+    check_equal(languages.names()[languages.codes().find("zh")], "中文", "also in their script")
     TranslationServer.set_locale("de_CH")
     check_equal(languages.current(), "de", "a region of a language is that language")
-    TranslationServer.set_locale("fr")
+    TranslationServer.set_locale("nl")
     check_equal(languages.current(), "en", "an unknown language falls back to English")
     languages.choose("de")
     check_equal(TranslationServer.get_locale(), "de", "choosing switches the language")

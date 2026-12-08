@@ -391,6 +391,11 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
+#. message LIST_SEPARATOR
+#: scenes/languages/texts.gd
+msgid ", "
+msgstr ""
+
 #. message CREATE_LOOK_CLOTHING
 #: scenes/languages/texts.gd
 msgid "Clothes"
@@ -762,51 +767,61 @@ msgid "Master builder"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
 #: data/gifts.json
 msgid "A knitted cover for the hook"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
 #: data/gifts.json
 msgid "Vera knitted a striped cover for the hook of your crane."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
 #: data/gifts.json
 msgid "A flower for the helmet"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
 #: data/gifts.json
 msgid "Vera pinned a flower from her flower bed onto your helmet."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
 #: data/gifts.json
 msgid "Bunting on the crane"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
 #: data/gifts.json
 msgid "Tomás hung the bunting of the housewarming party on your crane."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
 #: data/gifts.json
 msgid "A patch on the vest"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
 #: data/gifts.json
 msgid "Amina sewed the patch of the cooperative onto your vest."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
 #: data/gifts.json
 msgid "Two large windows"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
 #: data/gifts.json
 msgid ""
 "Tomás found two large windows for you: from now on, they wait in the yard wherever windows are "
@@ -814,11 +829,13 @@ msgid ""
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
 #: data/gifts.json
 msgid "A sofa for three"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
 #: data/gifts.json
 msgid ""
 "Amina gave you her old sofa for three: from now on, it waits in the yard wherever chairs are "
@@ -826,31 +843,37 @@ msgid ""
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
 #: data/gifts.json
 msgid "A flower box on the cab"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Ida is a woman
 #: data/gifts.json
 msgid "Ida planted a flower box on the cab of your crane."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
 #: data/gifts.json
 msgid "A large tree"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Leo is a man
 #: data/gifts.json
 msgid "Leo raised a large tree for you: from now on, it waits in the yard wherever trees are given."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
 #: data/gifts.json
 msgid "Three stone walls"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Karim is a man
 #: data/gifts.json
 msgid ""
 "Karim taught you to build stone walls: from now on, three wait in the yard wherever walls are "
@@ -858,11 +881,13 @@ msgid ""
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
 #: data/gifts.json
 msgid "Two steel beams"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Noor is a woman
 #: data/gifts.json
 msgid ""
 "Noor brought two steel beams from the old factory: from now on, they wait in the yard wherever "
@@ -870,21 +895,25 @@ msgid ""
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
 #: data/gifts.json
 msgid "A paper lantern on the crane"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Priya is a woman
 #: data/gifts.json
 msgid "Priya hung the paper lantern from her lunch in the open on the jib of your crane."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
 #: data/gifts.json
 msgid "A windsock on the crane"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Mei is a woman
 #: data/gifts.json
 msgid ""
 "Mei tied a striped windsock to the end of your crane's jib, so you always see where the wind "
@@ -892,11 +921,13 @@ msgid ""
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
 #: data/gifts.json
 msgid "A workbench"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Sam is a man
 #: data/gifts.json
 msgid ""
 "Sam built you a workbench from the leftover planks: from now on, it waits in the yard wherever "
@@ -904,41 +935,51 @@ msgid ""
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
 #: data/gifts.json
 msgid "Paintbrushes in the vest"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Maya is a woman
 #: data/gifts.json
 msgid "Maya tucked two of her paintbrushes into the pocket of your vest."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
 #: data/gifts.json
 msgid "A headlamp on the helmet"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
 #: data/gifts.json
 msgid "Fatima gave you her headlamp for the late shifts."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
 #: data/gifts.json
 msgid "A double bed"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
 #: data/gifts.json
-msgid "Fatima gave you a double bed: from now on, it waits in the yard wherever beds are given."
+msgid ""
+"Fatima passed her old double bed on to the cooperative: from now on, it waits in the yard wherever"
+" beds are given."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
 #: data/gifts.json
 msgid "A little kitchen"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Yuki is a woman
 #: data/gifts.json
 msgid ""
 "Yuki found you a little kitchen with a stove and a sink in one: from now on, it waits in the yard "
@@ -946,43 +987,51 @@ msgid ""
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
 #: data/gifts.json
 msgid "A bathtub"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Olga is a woman
 #: data/gifts.json
 msgid ""
 "Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
-"sinks are given."
+"washbasins are given."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
 #: data/gifts.json
 msgid "A birdhouse on the crane"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Kofi is a man
 #: data/gifts.json
 msgid "Kofi hung a birdhouse on the mast of your crane: a pair of sparrows already lives in it."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
 #: data/gifts.json
 msgid "A bell on the crane"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Lucía is a woman
 #: data/gifts.json
 msgid "Lucía hung a little brass bell under the cab of your crane. It rings in tune."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
 #: data/gifts.json
 msgid "A bunk bed"
 msgstr ""
 
 #. what a resident gives the builder as thanks, one or two sentences
+#. Nikola is a man
 #: data/gifts.json
 msgid ""
 "Nikola built a bunk bed like the one his grandchildren love: from now on, it waits in the yard "
@@ -990,11 +1039,13 @@ msgid ""
 msgstr ""
 
 #. the title of a project, a few words
+#. Vera is a woman
 #: data/missions.json
 msgid "A Place to Sit"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Vera is a woman
 #: data/missions.json
 msgid ""
 "Vera walks to the market every day and would love a pleasant spot to rest on the way: somewhere "
@@ -1002,6 +1053,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Vera is a woman
 #: data/missions.json
 msgid "What a lovely spot. Come and sit with me sometime!"
 msgstr ""
@@ -1032,11 +1084,13 @@ msgid "{required} flower beds ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Priya is a woman
 #: data/missions.json
 msgid "Lunch in the Open"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Priya is a woman
 #: data/missions.json
 msgid ""
 "Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and"
@@ -1044,6 +1098,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Priya is a woman
 #: data/missions.json
 msgid "Lunch tastes twice as good in the fresh air. Thank you!"
 msgstr ""
@@ -1064,11 +1119,13 @@ msgid "A tree for shade ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Mei is a woman
 #: data/missions.json
 msgid "A Wall Against the Wind"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Mei is a woman
 #: data/missions.json
 msgid ""
 "Mei loves to read on the meadow, but the wind blows the pages about. A wall with a bench in front "
@@ -1076,6 +1133,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Mei is a woman
 #: data/missions.json
 msgid "Not a single page blew away today. Thank you!"
 msgstr ""
@@ -1086,11 +1144,13 @@ msgid "A wall ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Sam is a man
 #: data/missions.json
 msgid "A Shed for the Tools"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Sam is a man
 #: data/missions.json
 msgid ""
 "Sam keeps the street's garden tools under an old tarp, and the rain gets in. Two walls with a roof"
@@ -1098,6 +1158,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Sam is a man
 #: data/missions.json
 msgid "The tools stay dry now, even in a storm. Thank you!"
 msgstr ""
@@ -1108,11 +1169,13 @@ msgid "A closed shed at least 2 cells wide ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Maya is a woman
 #: data/missions.json
 msgid "A Hut with a Door"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Maya is a woman
 #: data/missions.json
 msgid ""
 "Maya would like a little hut to paint in, with a chair and a lamp inside and a door to walk in. A "
@@ -1120,6 +1183,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Maya is a woman
 #: data/missions.json
 msgid "A hut of my own to paint in. I could not be happier!"
 msgstr ""
@@ -1145,11 +1209,13 @@ msgid "A window to the hut ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Fatima is a woman
 #: data/missions.json
-msgid "A Room for the Night"
+msgid "A Room to Sleep by Day"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Fatima is a woman
 #: data/missions.json
 msgid ""
 "Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and"
@@ -1157,6 +1223,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Fatima is a woman
 #: data/missions.json
 msgid "For the first time in years, I slept through the whole day. Thank you!"
 msgstr ""
@@ -1182,18 +1249,21 @@ msgid "A tree outside ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Yuki is a woman
 #: data/missions.json
 msgid "A Small Home with a Kitchen"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Yuki is a woman
 #: data/missions.json
 msgid ""
 "Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
-"and a sink, all in one room."
+"and a kitchen sink, all in one room."
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Yuki is a woman
 #: data/missions.json
 msgid "Come over tonight: the first dinner from my new kitchen is for all of us!"
 msgstr ""
@@ -1215,7 +1285,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A sink inside ({current} of {required})"
+msgid "A kitchen sink inside ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1234,19 +1304,22 @@ msgid "A bench outside ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Olga is a woman
 #: data/missions.json
 msgid "A Bedroom and a Washroom"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Olga is a woman
 #: data/missions.json
 msgid ""
 "Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
-"a door of its own, a little washroom with a toilet and a sink. A wall with a door between them "
-"makes two rooms of one."
+"a door of its own, a little washroom with a toilet and a washbasin. A wall with a door between "
+"them makes two rooms of one."
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Olga is a woman
 #: data/missions.json
 msgid "No more crossing the yard in my slippers. Thank you!"
 msgstr ""
@@ -1255,7 +1328,7 @@ msgstr ""
 #: data/missions.json
 msgid ""
 "A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
-" a sink ({current} of {required})"
+" a washbasin ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1264,11 +1337,13 @@ msgid "A lamp in each of the two rooms ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Kofi is a man
 #: data/missions.json
 msgid "A Lookout for the Birds"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Kofi is a man
 #: data/missions.json
 msgid ""
 "Kofi watches the birds over the meadow and would love a lookout one storey up, with seats for two."
@@ -1276,6 +1351,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Kofi is a man
 #: data/missions.json
 msgid "This morning I saw a kingfisher from up here. Come and look!"
 msgstr ""
@@ -1301,11 +1377,13 @@ msgid "A tree beside the lookout ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Lucía is a woman
 #: data/missions.json
 msgid "A Bedroom Upstairs"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Lucía is a woman
 #: data/missions.json
 msgid ""
 "Lucía teaches the cello and would love to sleep above her lessons: a house of two storeys with a "
@@ -1314,6 +1392,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Lucía is a woman
 #: data/missions.json
 msgid "My students play downstairs, and upstairs I sleep like a baby. Thank you!"
 msgstr ""
@@ -1354,11 +1433,13 @@ msgid "A lamp upstairs, inside ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Nikola is a man
 #: data/missions.json
 msgid "Two Bedrooms for the Summer"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Nikola is a man
 #: data/missions.json
 msgid ""
 "Nikola's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
@@ -1367,6 +1448,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Nikola is a man
 #: data/missions.json
 msgid "The children have arrived, and everyone has a bed. What a summer this will be!"
 msgstr ""
@@ -1392,11 +1474,13 @@ msgid "A tree and green outside ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Tomás is a man, Amina is a woman
 #: data/missions.json
 msgid "The First Home"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Tomás is a man, Amina is a woman
 #: data/missions.json
 msgid ""
 "Tomás and Amina need a weatherproof home: somewhere to sleep, cook, eat, wash and use the toilet, "
@@ -1404,6 +1488,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Tomás is a man, Amina is a woman
 #: data/missions.json
 msgid "A home of our own, and it is dry and warm. Thank you!"
 msgstr ""
@@ -1435,7 +1520,7 @@ msgstr ""
 
 #. an objective; {current} and {required} are numbers
 #: data/missions.json
-msgid "A sink indoors ({current} of {required})"
+msgid "A washbasin indoors ({current} of {required})"
 msgstr ""
 
 #. an objective; {current} and {required} are numbers
@@ -1454,11 +1539,13 @@ msgid "{required} windows to the rooms ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Leo is a man, Ida is a woman
 #: data/missions.json
 msgid "A Garden for Everyone"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Leo is a man, Ida is a woman
 #: data/missions.json
 msgid ""
 "Leo and Ida would like a garden for the whole neighbourhood, with seats, trees and plenty of "
@@ -1466,6 +1553,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Leo is a man, Ida is a woman
 #: data/missions.json
 msgid "The neighbours already meet here every evening!"
 msgstr ""
@@ -1511,11 +1599,13 @@ msgid "Seats in the east ({current} of {required})"
 msgstr ""
 
 #. the title of a project, a few words
+#. Karim is a man, Noor is a woman
 #: data/missions.json
 msgid "The Neighbourhood Workshop"
 msgstr ""
 
 #. the problem of the residents, two short sentences
+#. Karim is a man, Noor is a woman
 #: data/missions.json
 msgid ""
 "Karim and Noor want a workshop where neighbours repair and make things together: two rooms, each "
@@ -1523,6 +1613,7 @@ msgid ""
 msgstr ""
 
 #. what the residents say after moving in, one or two short sentences
+#. Karim is a man, Noor is a woman
 #: data/missions.json
 msgid "Two rooms full of ideas. We will fix the whole street's bicycles here!"
 msgstr ""
@@ -1680,12 +1771,22 @@ msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/parts.json
-msgid "Sink"
+msgid "Kitchen sink"
 msgstr ""
 
 #. what a part, an attribute or a perk does, one short sentence
 #: data/parts.json
-msgid "A sink for washing."
+msgid "A sink for washing up."
+msgstr ""
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+msgid "Washbasin"
+msgstr ""
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+msgid "A basin for washing hands and face."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
@@ -1889,86 +1990,103 @@ msgid "Two beds, one above the other."
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
 #: data/residents.json
 msgid "Vera"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
 #: data/residents.json
 msgid "Tomás"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
 #: data/residents.json
 msgid "Amina"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
 #: data/residents.json
 msgid "Leo"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
 #: data/residents.json
 msgid "Ida"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
 #: data/residents.json
 msgid "Karim"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
 #: data/residents.json
 msgid "Noor"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
 #: data/residents.json
 msgid "Priya"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
 #: data/residents.json
 msgid "Mei"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
 #: data/residents.json
 msgid "Yuki"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
 #: data/residents.json
 msgid "Sam"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
 #: data/residents.json
 msgid "Maya"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
 #: data/residents.json
 msgid "Fatima"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
 #: data/residents.json
 msgid "Olga"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
 #: data/residents.json
 msgid "Kofi"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
 #: data/residents.json
 msgid "Lucía"
 msgstr ""
 
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
 #: data/residents.json
 msgid "Nikola"
 msgstr ""
@@ -1981,4 +2099,301 @@ msgstr ""
 #. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
 #: data/sites.json
 msgid "The flat plot"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Wooden floor"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Wooden wall"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Short wall"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Flat roof"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Wooden door"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Back wall"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Window"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Stairs"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Bed"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Table"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Chair"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Kitchen sink"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Washbasin"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Toilet"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Stove"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Lamp"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Street lamp"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Bench"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Flower bed"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Small tree"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Grass"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Ladder"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Wooden beam"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Stone wall"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Large window"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Large tree"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Sofa"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Steel beam"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Workbench"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Double bed"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Little kitchen"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Bathtub"
+msgstr ""
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+msgctxt "grammatical forms"
+msgid "Bunk bed"
 msgstr ""

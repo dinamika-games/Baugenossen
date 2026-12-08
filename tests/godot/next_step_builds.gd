@@ -18,7 +18,7 @@ func washroom(grid: WorldGrid) -> void:
     builds.place(grid, "bed_single", 5, 0)
     builds.wall_with_door(grid, 10, 0)
     builds.place(grid, "toilet_basic", 11, 0)
-    builds.place(grid, "sink_basic", 12, 0)
+    builds.place(grid, "washbasin", 12, 0)
     builds.place(grid, "wall_wood", 16, 0)
     builds.place_row(grid, "roof_flat", 4, 16, 6)
 
@@ -28,7 +28,7 @@ func washroom(grid: WorldGrid) -> void:
 func washroom_first(grid: WorldGrid) -> void:
     builds.wall_with_door(grid, 4, 0)
     builds.place(grid, "toilet_basic", 5, 0)
-    builds.place(grid, "sink_basic", 6, 0)
+    builds.place(grid, "washbasin", 6, 0)
     builds.place(grid, "lamp_basic", 8, 0)
     builds.wall_with_door(grid, 10, 0)
     builds.place(grid, "lamp_basic", 11, 0)

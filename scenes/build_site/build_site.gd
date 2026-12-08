@@ -630,18 +630,20 @@ func _show_hook() -> void:
 
 
 func _show_message() -> void:
-    var name := tr(content.part(carried).name) if carried != "" else ""
+    # NOTE (mristin):
+    # The English names: Grammar translates them and picks their forms (e.g.,
+    # {part@acc}; see Grammar.forms_of).
+    var name := content.part(carried).name if carried != "" else ""
     match touch["kind"]:
         "yard":
             var part := content.part(supply.kinds[int(touch["index"])])
             hud.set_message(
-                Grammar.format(tr("Go down to grab {part}."), {"part": tr(part.name)}), Ui.INK
+                Grammar.format(tr("Go down to grab {part}."), {"part": part.name}), Ui.INK
             )
         "part":
             var part := grid.definition_of(grid.instances[int(touch["id"])])
             hud.set_message(
-                Grammar.format(tr("Go down to lift {part} up again."), {"part": tr(part.name)}),
-                Ui.INK
+                Grammar.format(tr("Go down to lift {part} up again."), {"part": part.name}), Ui.INK
             )
         "return":
             hud.set_message(
@@ -801,7 +803,7 @@ func _refresh_status() -> void:
         return
     hud.set_tool(
         (
-            Grammar.format(tr("Carrying: {part}"), {"part": tr(content.part(carried).name)})
+            Grammar.format(tr("Carrying: {part}"), {"part": content.part(carried).name})
             if carried != ""
             else tr("The empty hook")
         )

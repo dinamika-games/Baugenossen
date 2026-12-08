@@ -31,7 +31,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import extract  # noqa: E402  # pylint: disable=wrong-import-position
 
-PLACEHOLDER_RE = re.compile(r"\{([a-z_]+)\}")
+PLACEHOLDER_RE = re.compile(r"\{([a-z_]+)(?:@[a-z_]+)?\}")
+FORM_RE = re.compile(r"\{([a-z_]+)@([a-z_]+)\}")
 AGREEMENT_RE = re.compile(r"\{([a-z_]+)\|[^{}]*\}")
 BUILDER_RE = re.compile(r"\{builder\|([^{}]*)\}")
 LIMIT_RE = re.compile(r"at most (\d+) characters")
@@ -42,6 +43,35 @@ def _where(entry: polib.POEntry) -> str:
         path, line = entry.occurrences[0]
         return f"{path}:{line}" if line else path
     return "?"
+
+
+def _check_forms(language: str, po: polib.POFile) -> List[str]:
+    """Check that every part name gives the forms which the sentences pick."""
+    errors: List[str] = []
+    used = set()
+    for entry in po:
+        if not entry.obsolete and entry.msgstr:
+            used.update(form for _, form in FORM_RE.findall(entry.msgstr))
+    for entry in po:
+        if entry.obsolete or entry.msgctxt != extract.FORMS_CONTEXT or not entry.msgstr:
+            continue
+        given = {}
+        if "=" in entry.msgstr:
+            for piece in entry.msgstr.split("|"):
+                name, sep, form = piece.partition("=")
+                if not sep or not name.strip() or not form.strip():
+                    errors.append(
+                        f"{language}: the forms of {entry.msgid!r} need name=form pairs "
+                        f"separated by |: {entry.msgstr!r}"
+                    )
+                    break
+                given[name.strip()] = form.strip()
+        for form in sorted(used - set(given)):
+            errors.append(
+                f"{language}: the sentences use {{part@{form}}}, but {entry.msgid!r} has no "
+                f"form {form!r} (its forms: {entry.msgstr!r})"
+            )
+    return errors
 
 
 def check(language: str, verbose: bool) -> List[str]:
@@ -94,6 +124,8 @@ def check(language: str, verbose: bool) -> List[str]:
                 f"{language}: {_where(entry)}: the translation is {len(shown)} characters "
                 f"long, but at most {limit.group(1)} fit: {shown!r}"
             )
+
+    errors.extend(_check_forms(language, po))
 
     total = done + len(fuzzy) + len(missing)
     print(

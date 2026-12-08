@@ -1,0 +1,2972 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Baugenossen\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your journeyman's book"
+msgstr "Il tuo libretto di viaggio"
+
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#, fuzzy
+msgid "Back"
+msgstr "Indietro"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your title: {title}"
+msgstr "Il tuo titolo: {title}"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{count} {count|stamp|stamps} in your book."
+msgstr "{count} {count|timbro|timbri} nel tuo libretto."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "You hold the highest title of the cooperative."
+msgstr "Hai il titolo più alto della cooperativa."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your book keeps a stamp for every project you built and every wish that came true."
+msgstr ""
+"Il tuo libretto conserva un timbro per ogni progetto che hai costruito e per ogni desiderio che si"
+" è avverato."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "There are no stamps in your book yet."
+msgstr "Nel tuo libretto non ci sono ancora timbri."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{project}: {fulfilled} of {wishes} {wishes|wish|wishes}"
+msgstr "{project}: {fulfilled} di {wishes} {wishes|desiderio|desideri}"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{name}: {amount} {amount|thank you|thank-yous}"
+msgstr "{name}: {amount} {amount|grazie|grazie}"
+
+#: scenes/build_site/build_hud.gd
+#, fuzzy
+msgid "Pause"
+msgstr "Pausa"
+
+#: scenes/build_site/build_hud.gd
+#, fuzzy
+msgid "Checklist"
+msgstr "Lista di controllo"
+
+#: scenes/build_site/build_hud.gd scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Wishes"
+msgstr "Desideri"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Paused"
+msgstr "In pausa"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Review"
+msgstr "Verifica"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Some needs are still open; you can keep building as long as you like."
+msgstr "Manca ancora qualcosa; puoi continuare a costruire quanto vuoi."
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Solved!"
+msgstr "Risolto!"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Hurrah!"
+msgstr "Urrà!"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "The next level starts in {seconds} {seconds|second|seconds}."
+msgstr "Il prossimo livello inizia tra {seconds} {seconds|secondo|secondi}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to grab {part}."
+msgstr "Scendi per afferrare {part@il}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to lift {part} up again."
+msgstr "Scendi per sollevare di nuovo {part@il}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to give {part} back to the yard."
+msgstr "Scendi per riportare {part@il} nel deposito."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "{part} lands here: go down to put it there."
+msgstr "Qui andrà {part@il}: scendi per posar{part@lo}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Lean over a part in the yard on the left, then go down to grab it."
+msgstr "Inclinati sopra un pezzo nel deposito a sinistra, poi scendi per afferrarlo."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Carry {part} over the site, then go down to put it there."
+msgstr "Porta {part@il} sopra il cantiere, poi scendi per posar{part@lo}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Carrying: {part}"
+msgstr "Al gancio: {part}"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "The empty hook"
+msgstr "Il gancio vuoto"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Body: {tracking}"
+msgstr "Corpo: {tracking}"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Starting the camera…"
+msgstr "Avvio della videocamera…"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "No camera"
+msgstr "Nessuna videocamera"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "The cooperative calls you {title} now."
+msgstr "Ora la cooperativa ti chiama {title}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "{count} new {count|stamp|stamps} in your journeyman's book."
+msgstr "{count} {count|nuovo timbro|nuovi timbri} nel tuo libretto di viaggio."
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "The cooperative's projects"
+msgstr "I progetti della cooperativa"
+
+#: scenes/city_map/city_map.gd scenes/office/office.gd
+#, fuzzy
+msgid "Your office"
+msgstr "Il tuo ufficio"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Save and exit"
+msgstr "Salva ed esci"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Asked by {names}"
+msgstr "Richiesto da {names}"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Opens after: {missions}"
+msgstr "Si apre dopo: {missions}"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "1/2: A push-up, done right"
+msgstr "1/2: Una flessione fatta bene"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Hello, builder! Let's learn the push-up."
+msgstr "Ciao, {builder|costruttore|costruttrice}! Impariamo la flessione."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Kneel and put your hands on the floor, a bit wider than your shoulders."
+msgstr "Inginocchiati e appoggia le mani a terra, un po' più larghe delle spalle."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "On your knees, it is easier."
+msgstr "Sulle ginocchia è più facile."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "On your toes, it is harder. Both are good."
+msgstr "Sulle punte dei piedi è più difficile. Vanno bene entrambe."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Keep your body straight, like a plank."
+msgstr "Tieni il corpo dritto, come un'asse."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Look at the floor, a little ahead of your hands."
+msgstr "Guarda il pavimento, poco davanti alle mani."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Bend your elbows slowly, down towards the floor..."
+msgstr "Piega lentamente i gomiti, giù verso il pavimento..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...and push yourself back up."
+msgstr "...e spingiti di nuovo su."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't let your hips sag..."
+msgstr "Non lasciar cadere i fianchi..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...keep your body straight."
+msgstr "...tieni il corpo dritto."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't stick your bottom up..."
+msgstr "Non alzare il sedere..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...keep it in line with your back."
+msgstr "...tienilo in linea con la schiena."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't let your head hang..."
+msgstr "Non lasciar penzolare la testa..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...look a little ahead of your hands."
+msgstr "...guarda poco davanti alle mani."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Rest whenever you like. Go slowly, and do as many as feel good."
+msgstr "Riposati quando vuoi. Vai piano e fanne quante ti fanno stare bene."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Not fast and jerky..."
+msgstr "Non veloce e a scatti..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...but slowly and calmly."
+msgstr "...ma piano e con calma."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "2/2: How you move the crane"
+msgstr "2/2: Come muovi la gru"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "This is you, as the camera sees you."
+msgstr "Questo sei tu, come ti vede la videocamera."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "The yellow dot sits between your shoulders."
+msgstr "Il punto giallo sta tra le tue spalle."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to the left, and the hook goes left."
+msgstr "Inclinati a sinistra e il gancio va a sinistra."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Hold still in the middle, and the hook stops."
+msgstr "Resta immobile al centro e il gancio si ferma."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to the right, and the hook goes right."
+msgstr "Inclinati a destra e il gancio va a destra."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean until the hook is above the bench in the yard."
+msgstr "Inclinati finché il gancio è sopra la panchina nel deposito."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Go down, and the hook goes down: it takes what it touches."
+msgstr "Scendi e il gancio scende: prende ciò che tocca."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Push up, and the hook lifts it."
+msgstr "Spingiti su e il gancio la solleva."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to carry it over the site..."
+msgstr "Inclinati per portarla sopra il cantiere..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...and go down to put it where you like."
+msgstr "...e scendi per posarla dove vuoi."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Need a break? Just get up: the game waits."
+msgstr "Ti serve una pausa? Alzati e basta: il gioco ti aspetta."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Back on your hands, and the game goes on by itself."
+msgstr "Torna sulle mani e il gioco riprende da solo."
+
+#. a button, at most 20 characters
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Skip"
+msgstr "Salta"
+
+#: scenes/main_menu/credits.gd scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Credits"
+msgstr "Riconoscimenti"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "A City Built Together"
+msgstr "Una città costruita insieme"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Continue"
+msgstr "Continua"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "New game"
+msgstr "Nuova partita"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "How to play"
+msgstr "Come si gioca"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Quit"
+msgstr "Esci"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your book"
+msgstr "Il tuo libretto"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The thank-you notes on your board"
+msgstr "I biglietti di ringraziamento sulla tua bacheca"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your board is still empty: there are no cards yet."
+msgstr "La tua bacheca è ancora vuota: non ci sono ancora biglietti."
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Older notes"
+msgstr "Biglietti più vecchi"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Newer notes"
+msgstr "Biglietti più recenti"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Page {page} of {pages}"
+msgstr "Pagina {page} di {pages}"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The gifts on your shelf"
+msgstr "I regali sul tuo scaffale"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your shelf is still empty."
+msgstr "Il tuo scaffale è ancora vuoto."
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Previous gifts"
+msgstr "Precedenti"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Next gifts"
+msgstr "Successivi"
+
+#: scenes/session/game.gd
+#, fuzzy
+msgid "Quit the game?"
+msgstr "Uscire dal gioco?"
+
+#: scenes/session/game.gd
+#, fuzzy
+msgid "Press Esc again to quit."
+msgstr "Premi di nuovo Esc per uscire."
+
+#. the signature of a resident under their thank-you note or on their gift
+#: scenes/ui/keepsakes.gd
+#, fuzzy
+msgid "— {name}"
+msgstr "— {name}"
+
+#. message ERROR_NO_LANDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Nothing to land on below the hook: move it over the ground or a floor."
+msgstr "Sotto il gancio non c'è niente su cui posarsi: spostalo sopra il terreno o un pavimento."
+
+#. message PAUSE_BODY_RESUME_HINT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "To go on, hold your posture, then do a push-up, or press P."
+msgstr "Per continuare, mantieni la posizione, poi fai una flessione, oppure premi P."
+
+#. message CREDITS_TEXT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n"
+"\n"
+"Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
+"\n"
+"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses."
+msgstr ""
+"Baugenossen è realizzato da Dinamika Games e da chi vi contribuisce, con licenza MIT.\n"
+"\n"
+"Realizzato con Godot Engine. Il rilevamento del corpo usa RTMO e RTMPose di OpenMMLab (Apache License 2.0) tramite ONNX Runtime (MIT); la videocamera funziona solo su questo computer e nulla viene registrato o inviato.\n"
+"\n"
+"Le immagini sono state dipinte per questo gioco con ChatGPT (OpenAI) a partire dalle nostre indicazioni. Gli abitanti scrivono con i caratteri Caveat, Bad Script, Shantell Sans e Pangolin (SIL Open Font License). Tutte le licenze sono in THIRD_PARTY_NOTICES.md."
+
+#. message CITY_CONTINUE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Continue building"
+msgstr "Continua a costruire"
+
+#. message CITY_REPLAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Play again"
+msgstr "Gioca di nuovo"
+
+#. message CITY_START
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Start"
+msgstr "Inizia"
+
+#. message LIST_SEPARATOR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ", "
+msgstr ", "
+
+#. message CREATE_LOOK_CLOTHING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Clothes"
+msgstr "Vestiti"
+
+#. message CREATE_LOOK_HAIR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hair"
+msgstr "Capelli"
+
+#. message CREATE_LOOK_SKIN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Skin"
+msgstr "Pelle"
+
+#. message ERROR_CANNOT_MIRROR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} can not be mirrored."
+msgstr "Non si può specchiare {part@il}."
+
+#. message ERROR_CROSSES_PART
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "It would cut through another part."
+msgstr "Taglierebbe un altro pezzo."
+
+#. message ERROR_DOORWAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Keep the doorway free: people walk through the door here."
+msgstr "Lascia libero il passaggio: qui la gente passa dalla porta."
+
+#. message ERROR_NOTHING_THERE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "There is nothing to pick here."
+msgstr "Qui non c'è niente da prendere."
+
+#. message ERROR_NOT_OFFERED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "This project does not use {part}."
+msgstr "In questo progetto non serve {part@il}."
+
+#. message ERROR_OUT_OF_BOUNDS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} does not fit on the site here."
+msgstr "Qui {part@il} non entra nel cantiere."
+
+#. message ERROR_OVERHANG
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "overhangs more than 2 cells; finish it with a wall or a beam below."
+msgstr "sporge di più di 2 caselle; aggiungi sotto un muro o una trave."
+
+#. message ERROR_OVERLAP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Something is already there."
+msgstr "Qui c'è già qualcosa."
+
+#. message ERROR_OVERWEIGHT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} weighs {mass}; your crane lifts {capacity}."
+msgstr "La tua gru solleva {capacity}, ma {part@il} pesa {mass}."
+
+#. message ERROR_PROTECTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "This part belongs to the site and stays."
+msgstr "Questo pezzo fa parte del cantiere e resta."
+
+#. message ERROR_TOP_LANDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the stairs need a floor at their top landing."
+msgstr "la scala ha bisogno di un pavimento in cima."
+
+#. message ERROR_UNKNOWN_PART
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Unknown part."
+msgstr "Pezzo sconosciuto."
+
+#. message ERROR_UNSUPPORTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} needs support: put it on the ground, a floor, a wall or a beam."
+msgstr ""
+"Serve un appoggio per {part@il}: metti{part@lo} sul terreno, su un pavimento, un muro o una trave."
+
+#. message HINT_DISTINCT_ROOMS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "each needs a room of its own"
+msgstr "ognuno ha bisogno di una stanza tutta sua"
+
+#. message HINT_MORE_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "more green is needed: lay more grass or flower beds"
+msgstr "serve più verde: stendi altra erba o altre aiuole"
+
+#. message HINT_MORE_ROOMS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "another closed room is needed: divide a room with a wall, or build one more"
+msgstr "serve un'altra stanza chiusa: dividi una stanza con un muro o costruiscine un'altra"
+
+#. message HINT_MUST_STAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a part of the site which must stay is gone"
+msgstr "manca un pezzo del cantiere che deve restare"
+
+#. message HINT_NONE_PLACED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nothing placed yet: bring one from the yard"
+msgstr "ancora niente: prendi il pezzo dal deposito"
+
+#. message HINT_NOT_ENOUGH
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "not enough yet: bring more from the yard"
+msgstr "non basta ancora: prendi altri pezzi dal deposito"
+
+#. message HINT_NOT_INDOORS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it must be inside a closed room"
+msgstr "deve stare in una stanza chiusa"
+
+#. message HINT_NOT_IN_ZONE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it is not where this line asks for it"
+msgstr "non è dove chiede questa riga"
+
+#. message HINT_NOT_OUTDOORS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it must stand outside, not in a closed room"
+msgstr "deve stare fuori, non in una stanza chiusa"
+
+#. message HINT_NO_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "no green yet: lay grass or a flower bed"
+msgstr "ancora niente verde: stendi erba o un'aiuola"
+
+#. message HINT_NO_ROOM
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "no closed room yet: close every wall and the roof"
+msgstr "ancora nessuna stanza chiusa: chiudi tutti i muri e il tetto"
+
+#. message HINT_NO_ROOM_TO_STAND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody has room to stand at it: keep the space free and three cells high"
+msgstr "nessuno ha spazio per starci davanti: lascia libero lo spazio, alto tre caselle"
+
+#. message HINT_NO_WAY_UP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can get up there: add stairs or a ladder"
+msgstr "nessuno può salire lassù: aggiungi una scala o una scala a pioli"
+
+#. message HINT_ROOM_LACKS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room still needs this: {part}"
+msgstr "alla stanza manca ancora {part@un}"
+
+#. message HINT_ROOM_MISSING_THINGS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a room still lacks something"
+msgstr "a una stanza manca ancora qualcosa"
+
+#. message HINT_ROOM_NO_ENTRANCE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room has no way in"
+msgstr "nella stanza non si può entrare"
+
+#. message HINT_ROOM_TOO_NARROW
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room is too narrow: move a wall outwards"
+msgstr "la stanza è troppo stretta: sposta un muro verso l'esterno"
+
+#. message HINT_SAME_ROOM
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the things must stand together in one room"
+msgstr "le cose devono stare insieme in una stanza"
+
+#. message HINT_TOO_HIGH
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the construction is too high"
+msgstr "la costruzione è troppo alta"
+
+#. message HINT_UNREACHABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can reach it: add a door, stairs or a way"
+msgstr "nessuno ci può arrivare: aggiungi una porta, una scala o un passaggio"
+
+#. message HINT_WALL_IN_THE_WAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a wall stands in the way from the entry: move it, or put a door in it"
+msgstr "un muro blocca la strada dall'ingresso: spostalo o mettici una porta"
+
+#. message HINT_ZONES_NOT_CONNECTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the places are not connected"
+msgstr "i luoghi non sono collegati"
+
+#. message HINT_ZONE_MUST_STAY_FREE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "this place must stay free"
+msgstr "questo luogo deve restare libero"
+
+#. message HINT_ZONE_NO_GROUND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "there is nothing to stand on there yet: lay a floor"
+msgstr "lì non c'è ancora niente su cui stare: posa un pavimento"
+
+#. message HINT_ZONE_UNREACHABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can get there yet"
+msgstr "nessuno può ancora arrivarci"
+
+#. message NEEDS_BODY_TITLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The crane listens to your body"
+msgstr "La gru ascolta il tuo corpo"
+
+#. message NEEDS_CAMERA
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The hook moves only when you move, and the camera does not work. Connect a camera and allow it."
+msgstr ""
+"Il gancio si muove solo quando ti muovi tu, e la videocamera non funziona. Collega una videocamera"
+" e consentine l'uso."
+
+#. message PAUSE_RESUME
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Resume"
+msgstr "Riprendi"
+
+#. message PAUSE_SAVE_AND_LEAVE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Save and go to the projects"
+msgstr "Salva e torna ai progetti"
+
+#. message PAUSE_SAVE_AND_QUIT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Save and quit"
+msgstr "Salva ed esci"
+
+#. message PAUSE_TRACKING_LOST
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The camera lost sight of you, so everything stopped. Take your time: the game goes on as soon as "
+"it sees you again."
+msgstr ""
+"La videocamera ti ha perso di vista, quindi è tutto fermo. Prenditi il tuo tempo: il gioco "
+"riprende appena ti rivede."
+
+#. message REVIEW_BACK
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Back to building"
+msgstr "Torna a costruire"
+
+#. message REVIEW_COMPLETE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hand over to the residents"
+msgstr "Consegna agli abitanti"
+
+#. message REVIEW_RESUBMIT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hand over again"
+msgstr "Consegna di nuovo"
+
+#. message SAVE_ERROR_CORRUPT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The save is damaged and no backup could be read. It is kept as it is; a new game sets it aside."
+msgstr ""
+"Il salvataggio è danneggiato e non è stato possibile leggere nessuna copia di riserva. Resta "
+"com'è; una nuova partita lo mette da parte."
+
+#. message SAVE_ERROR_LOCKED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The save on disk can not be overwritten (see the message when loading)."
+msgstr "Il salvataggio sul disco non può essere sovrascritto (vedi il messaggio al caricamento)."
+
+#. message SAVE_ERROR_UNKNOWN_VERSION
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The save comes from a newer version of the game; it is left untouched."
+msgstr "Il salvataggio viene da una versione più recente del gioco; resta intatto."
+
+#. message SAVE_ERROR_VERIFY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"Saving failed: the written file could not be read back. Your progress is still here; try again."
+msgstr ""
+"Salvataggio non riuscito: il file scritto non si è potuto rileggere. I tuoi progressi sono ancora "
+"qui; riprova."
+
+#. message SAVE_ERROR_WRITE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Saving failed. Your progress is still here; try again."
+msgstr "Salvataggio non riuscito. I tuoi progressi sono ancora qui; riprova."
+
+#. message SAVE_RECOVERED_FROM_BACKUP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The last save was damaged, so the one before it was loaded."
+msgstr "L'ultimo salvataggio era danneggiato, quindi è stato caricato quello precedente."
+
+#. message STATE_BUILD
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "building"
+msgstr "costruzione"
+
+#. message STATE_CALIBRATION
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "calibrating"
+msgstr "calibrazione"
+
+#. message STATE_CATALOGUE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "catalogue"
+msgstr "catalogo"
+
+#. message STATE_COMPLETE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "complete"
+msgstr "completato"
+
+#. message STATE_GESTURE_PENDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "gesture…"
+msgstr "gesto…"
+
+#. message STATE_PAUSED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "paused"
+msgstr "in pausa"
+
+#. message STATE_REVIEW
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "review"
+msgstr "verifica"
+
+#. message STATUS_AVAILABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "open"
+msgstr "aperto"
+
+#. message STATUS_COMPLETED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "completed"
+msgstr "completato"
+
+#. message STATUS_IN_PROGRESS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "in progress"
+msgstr "in corso"
+
+#. message STATUS_LOCKED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "not yet open"
+msgstr "non ancora aperto"
+
+#. message TRACKING_FROZEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "hold on…"
+msgstr "un attimo…"
+
+#. message TRACKING_LOST
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "tracking lost"
+msgstr "non ti vedo"
+
+#. message TRACKING_OK
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "tracking"
+msgstr "ti vedo"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Apprentice"
+msgstr "Apprendista"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Journeyman"
+msgstr "{builder|Muratore|Muratrice}"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Master builder"
+msgstr "{builder|Capomastro|Capomastra}"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A knitted cover for the hook"
+msgstr "Una fodera a maglia per il gancio"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Vera knitted a striped cover for the hook of your crane."
+msgstr "Vera ha fatto a maglia una fodera a righe per il gancio della tua gru."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A flower for the helmet"
+msgstr "Un fiore per il casco"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Vera pinned a flower from her flower bed onto your helmet."
+msgstr "Vera ti ha appuntato sul casco un fiore della sua aiuola."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Bunting on the crane"
+msgstr "Bandierine sulla gru"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Tomás hung the bunting of the housewarming party on your crane."
+msgstr "Tomás ha appeso alla tua gru le bandierine della festa di inaugurazione della casa."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A patch on the vest"
+msgstr "Una toppa sul gilet"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Amina sewed the patch of the cooperative onto your vest."
+msgstr "Amina ha cucito la toppa della cooperativa sul tuo gilet."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Two large windows"
+msgstr "Due grandi finestre"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Tomás found two large windows for you: from now on, they wait in the yard wherever windows are "
+"given."
+msgstr ""
+"Tomás ha trovato per te due grandi finestre: d'ora in poi ti aspettano nel deposito, ovunque ci "
+"siano finestre."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A sofa for three"
+msgstr "Un divano a tre posti"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Amina gave you her old sofa for three: from now on, it waits in the yard wherever chairs are "
+"given."
+msgstr ""
+"Amina ti ha regalato il suo vecchio divano a tre posti: d'ora in poi ti aspetta nel deposito, "
+"ovunque ci siano sedie."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A flower box on the cab"
+msgstr "Una fioriera sulla cabina"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Ida is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Ida planted a flower box on the cab of your crane."
+msgstr "Ida ha piantato una fioriera sulla cabina della tua gru."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A large tree"
+msgstr "Un grande albero"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Leo is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Leo raised a large tree for you: from now on, it waits in the yard wherever trees are given."
+msgstr ""
+"Leo ha fatto crescere per te un grande albero: d'ora in poi ti aspetta nel deposito, ovunque ci "
+"siano alberi."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Three stone walls"
+msgstr "Tre muri di pietra"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Karim is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Karim taught you to build stone walls: from now on, three wait in the yard wherever walls are "
+"given."
+msgstr ""
+"Karim ti ha insegnato a costruire muri di pietra: d'ora in poi tre ti aspettano nel deposito, "
+"ovunque ci siano muri."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Two steel beams"
+msgstr "Due travi d'acciaio"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Noor is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Noor brought two steel beams from the old factory: from now on, they wait in the yard wherever "
+"walls are given."
+msgstr ""
+"Noor ha portato due travi d'acciaio dalla vecchia fabbrica: d'ora in poi ti aspettano nel "
+"deposito, ovunque ci siano muri."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A paper lantern on the crane"
+msgstr "Una lanterna di carta sulla gru"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Priya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Priya hung the paper lantern from her lunch in the open on the jib of your crane."
+msgstr "Priya ha appeso al braccio della tua gru la lanterna di carta del suo pranzo all'aperto."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A windsock on the crane"
+msgstr "Una manica a vento sulla gru"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Mei is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Mei tied a striped windsock to the end of your crane's jib, so you always see where the wind "
+"blows."
+msgstr ""
+"Mei ha legato una manica a vento a righe in cima al braccio della tua gru, così vedi sempre da "
+"dove soffia il vento."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A workbench"
+msgstr "Un banco da lavoro"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Sam is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Sam built you a workbench from the leftover planks: from now on, it waits in the yard wherever "
+"tables are given."
+msgstr ""
+"Sam ti ha costruito un banco da lavoro con le assi avanzate: d'ora in poi ti aspetta nel deposito,"
+" ovunque ci siano tavoli."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Paintbrushes in the vest"
+msgstr "Pennelli nel gilet"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Maya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Maya tucked two of her paintbrushes into the pocket of your vest."
+msgstr "Maya ti ha messo due dei suoi pennelli nella tasca del gilet."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A headlamp on the helmet"
+msgstr "Una lampada frontale sul casco"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Fatima gave you her headlamp for the late shifts."
+msgstr "Fatima ti ha regalato la sua lampada frontale per i turni di notte."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A double bed"
+msgstr "Un letto matrimoniale"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Fatima passed her old double bed on to the cooperative: from now on, it waits in the yard wherever"
+" beds are given."
+msgstr ""
+"Fatima ha lasciato alla cooperativa il suo vecchio letto matrimoniale: d'ora in poi aspetta nel "
+"deposito, ovunque ci siano letti."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A little kitchen"
+msgstr "Un cucinino"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Yuki is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Yuki found you a little kitchen with a stove and a sink in one: from now on, it waits in the yard "
+"wherever stoves are given."
+msgstr ""
+"Yuki ha trovato per te un cucinino con fornello e lavello insieme: d'ora in poi ti aspetta nel "
+"deposito, ovunque ci siano fornelli."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A bathtub"
+msgstr "Una vasca da bagno"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Olga is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+"washbasins are given."
+msgstr ""
+"Olga ti ha regalato la vecchia vasca da bagno della casa di sua madre: d'ora in poi ti aspetta nel"
+" deposito, ovunque ci siano lavabi."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A birdhouse on the crane"
+msgstr "Una casetta per uccelli sulla gru"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Kofi is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Kofi hung a birdhouse on the mast of your crane: a pair of sparrows already lives in it."
+msgstr ""
+"Kofi ha appeso una casetta per uccelli alla torre della tua gru: ci abita già una coppia di "
+"passeri."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A bell on the crane"
+msgstr "Una campanella sulla gru"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Lucía is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Lucía hung a little brass bell under the cab of your crane. It rings in tune."
+msgstr "Lucía ha appeso una campanella d'ottone sotto la cabina della tua gru. Suona intonata."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A bunk bed"
+msgstr "Un letto a castello"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Nikola is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Nikola built a bunk bed like the one his grandchildren love: from now on, it waits in the yard "
+"wherever beds are given."
+msgstr ""
+"Nikola ha costruito un letto a castello come quello che adorano i suoi nipotini: d'ora in poi ti "
+"aspetta nel deposito, ovunque ci siano letti."
+
+#. the title of a project, a few words
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Place to Sit"
+msgstr "Un posto per sedersi"
+
+#. the problem of the residents, two short sentences
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Vera walks to the market every day and would love a pleasant spot to rest on the way: somewhere "
+"two people can sit, under a tree, with a bit of green."
+msgstr ""
+"Vera va al mercato ogni giorno e vorrebbe un bel posto dove riposare lungo la strada: dove possano"
+" sedersi in due, sotto un albero, con un po' di verde."
+
+#. what the residents say after moving in, one or two short sentences
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid "What a lovely spot. Come and sit with me sometime!"
+msgstr "Che posto delizioso. Vieni a sederti con me, qualche volta!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} people ({current} of {required})"
+msgstr "Posti a sedere per {required} ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree ({current} of {required})"
+msgstr "Un albero ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} cells of green ({current} of {required})"
+msgstr "{required} caselle di verde ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Everything stands safely"
+msgstr "Tutto è stabile"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} flower beds ({current} of {required})"
+msgstr "{required} aiuole ({current} di {required})"
+
+#. the title of a project, a few words
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Lunch in the Open"
+msgstr "Pranzo all'aperto"
+
+#. the problem of the residents, two short sentences
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and"
+" a street lamp for the dark winter days."
+msgstr ""
+"Priya fa il pane tutta la mattina e vorrebbe pranzare fuori: un tavolo con posti per due e un "
+"lampione per le buie giornate d'inverno."
+
+#. what the residents say after moving in, one or two short sentences
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Lunch tastes twice as good in the fresh air. Thank you!"
+msgstr "All'aria aperta il pranzo è due volte più buono. Grazie!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table ({current} of {required})"
+msgstr "Un tavolo ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A street lamp ({current} of {required})"
+msgstr "Un lampione ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree for shade ({current} of {required})"
+msgstr "Un albero per l'ombra ({current} di {required})"
+
+#. the title of a project, a few words
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Wall Against the Wind"
+msgstr "Un muro contro il vento"
+
+#. the problem of the residents, two short sentences
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Mei loves to read on the meadow, but the wind blows the pages about. A wall with a bench in front "
+"of it, on the side of the path, would keep the wind off."
+msgstr ""
+"Mei ama leggere sul prato, ma il vento le sfoglia le pagine. Un muro con una panchina davanti, sul"
+" lato del sentiero, la riparerebbe dal vento."
+
+#. what the residents say after moving in, one or two short sentences
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Not a single page blew away today. Thank you!"
+msgstr "Oggi non è volata via neanche una pagina. Grazie!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A wall ({current} of {required})"
+msgstr "Un muro ({current} di {required})"
+
+#. the title of a project, a few words
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid "A Shed for the Tools"
+msgstr "Un capanno per gli attrezzi"
+
+#. the problem of the residents, two short sentences
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Sam keeps the street's garden tools under an old tarp, and the rain gets in. Two walls with a roof"
+" across their tops would make a dry shed."
+msgstr ""
+"Sam tiene gli attrezzi da giardino della via sotto un vecchio telone, e la pioggia entra. Due muri"
+" con un tetto sopra farebbero un capanno asciutto."
+
+#. what the residents say after moving in, one or two short sentences
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid "The tools stay dry now, even in a storm. Thank you!"
+msgstr "Ora gli attrezzi restano asciutti, anche con la tempesta. Grazie!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed shed at least 2 cells wide ({current} of {required})"
+msgstr "Un capanno chiuso largo almeno 2 caselle ({current} di {required})"
+
+#. the title of a project, a few words
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Hut with a Door"
+msgstr "Una capanna con la porta"
+
+#. the problem of the residents, two short sentences
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Maya would like a little hut to paint in, with a chair and a lamp inside and a door to walk in. A "
+"short wall goes on top of the door, and the chair and the lamp go in before the roof."
+msgstr ""
+"Maya vorrebbe una capanna per dipingere, con dentro una sedia e una lampada e una porta per "
+"entrare. Sopra la porta va un muro corto, e sedia e lampada entrano prima del tetto."
+
+#. what the residents say after moving in, one or two short sentences
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A hut of my own to paint in. I could not be happier!"
+msgstr "Una capanna tutta mia per dipingere. Non potrei essere più felice!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed hut at least 2 cells wide, with a door ({current} of {required})"
+msgstr "Una capanna chiusa larga almeno 2 caselle, con porta ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A seat inside ({current} of {required})"
+msgstr "Un posto a sedere dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp inside ({current} of {required})"
+msgstr "Una lampada dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the hut ({current} of {required})"
+msgstr "Una finestra sulla capanna ({current} di {required})"
+
+#. the title of a project, a few words
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Room to Sleep by Day"
+msgstr "Una stanza per dormire di giorno"
+
+#. the problem of the residents, two short sentences
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and"
+" a lamp, behind a door."
+msgstr ""
+"Fatima lavora di notte e le serve una stanza tranquilla per dormire di giorno: un letto, una sedia"
+" e una lampada, dietro una porta."
+
+#. what the residents say after moving in, one or two short sentences
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid "For the first time in years, I slept through the whole day. Thank you!"
+msgstr "Per la prima volta da anni ho dormito tutto il giorno. Grazie!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 3 cells wide, with a door ({current} of {required})"
+msgstr "Una stanza chiusa larga almeno 3 caselle, con porta ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bed inside ({current} of {required})"
+msgstr "Un letto dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the room ({current} of {required})"
+msgstr "Una finestra sulla stanza ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree outside ({current} of {required})"
+msgstr "Un albero fuori ({current} di {required})"
+
+#. the title of a project, a few words
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Small Home with a Kitchen"
+msgstr "Una casetta con cucina"
+
+#. the problem of the residents, two short sentences
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+"and a kitchen sink, all in one room."
+msgstr ""
+"Yuki ama cucinare per i vicini e ha bisogno di una casetta: un letto, un tavolo con un posto a "
+"sedere, un fornello e un lavello, tutto in una stanza."
+
+#. what the residents say after moving in, one or two short sentences
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Come over tonight: the first dinner from my new kitchen is for all of us!"
+msgstr "Venite stasera: la prima cena della mia nuova cucina è per tutti noi!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 4 cells wide, with a door ({current} of {required})"
+msgstr "Una stanza chiusa larga almeno 4 caselle, con porta ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table inside ({current} of {required})"
+msgstr "Un tavolo dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A stove inside ({current} of {required})"
+msgstr "Un fornello dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A kitchen sink inside ({current} of {required})"
+msgstr "Un lavello dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} windows to the room ({current} of {required})"
+msgstr "{required} finestre sulla stanza ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench and green outside ({current} of {required})"
+msgstr "Una panchina e del verde fuori ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench outside ({current} of {required})"
+msgstr "Una panchina fuori ({current} di {required})"
+
+#. the title of a project, a few words
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Bedroom and a Washroom"
+msgstr "Una camera e un bagno"
+
+#. the problem of the residents, two short sentences
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
+"a door of its own, a little washroom with a toilet and a washbasin. A wall with a door between "
+"them makes two rooms of one."
+msgstr ""
+"Olga deve attraversare il cortile ogni mattina per lavarsi. Vorrebbe una camera con un letto e, "
+"dietro una porta tutta sua, un bagnetto con WC e lavabo. Un muro con una porta in mezzo fa di una "
+"stanza due."
+
+#. what the residents say after moving in, one or two short sentences
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid "No more crossing the yard in my slippers. Thank you!"
+msgstr "Mai più attraversare il cortile in pantofole. Grazie!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid ""
+"A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+" a washbasin ({current} of {required})"
+msgstr ""
+"Una camera larga almeno 3 caselle con un letto, e un bagno largo almeno 2 caselle con WC e lavabo "
+"({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp in each of the two rooms ({current} of {required})"
+msgstr "Una lampada in ognuna delle due stanze ({current} di {required})"
+
+#. the title of a project, a few words
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid "A Lookout for the Birds"
+msgstr "Un osservatorio per gli uccelli"
+
+#. the problem of the residents, two short sentences
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Kofi watches the birds over the meadow and would love a lookout one storey up, with seats for two."
+" A floor laid across the tops of two walls makes the platform, and a ladder leads up to it."
+msgstr ""
+"Kofi osserva gli uccelli sul prato e vorrebbe un osservatorio alto un piano, con posti per due. Un"
+" pavimento posato in cima a due muri fa da piattaforma, e una scala a pioli ci porta su."
+
+#. what the residents say after moving in, one or two short sentences
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid "This morning I saw a kingfisher from up here. Come and look!"
+msgstr "Stamattina da quassù ho visto un martin pescatore. Vieni a vedere!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the lookout"
+msgstr "l'osservatorio"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} people up on the lookout ({current} of {required})"
+msgstr "Posti a sedere per {required} sull'osservatorio ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp up on the lookout ({current} of {required})"
+msgstr "Una lampada sull'osservatorio ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree beside the lookout ({current} of {required})"
+msgstr "Un albero accanto all'osservatorio ({current} di {required})"
+
+#. the title of a project, a few words
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Bedroom Upstairs"
+msgstr "Una camera al piano di sopra"
+
+#. the problem of the residents, two short sentences
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Lucía teaches the cello and would love to sleep above her lessons: a house of two storeys with a "
+"seat downstairs and, on a floor across the walls, a bedroom with a bed. Stairs lead up inside the "
+"house."
+msgstr ""
+"Lucía insegna violoncello e vorrebbe dormire sopra le sue lezioni: una casa di due piani con un "
+"posto a sedere di sotto e, su un pavimento sopra i muri, una camera con un letto. Una scala sale "
+"dentro la casa."
+
+#. what the residents say after moving in, one or two short sentences
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid "My students play downstairs, and upstairs I sleep like a baby. Thank you!"
+msgstr "I miei allievi suonano di sotto, e di sopra dormo come un ghiro. Grazie!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "upstairs"
+msgstr "di sopra"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "downstairs"
+msgstr "di sotto"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bedroom at least 3 cells wide ({current} of {required})"
+msgstr "Una camera larga almeno 3 caselle ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bed upstairs, inside ({current} of {required})"
+msgstr "Un letto di sopra, dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A seat downstairs, inside ({current} of {required})"
+msgstr "Un posto a sedere di sotto, dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window upstairs ({current} of {required})"
+msgstr "Una finestra di sopra ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp upstairs, inside ({current} of {required})"
+msgstr "Una lampada di sopra, dentro ({current} di {required})"
+
+#. the title of a project, a few words
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid "Two Bedrooms for the Summer"
+msgstr "Due camere per l'estate"
+
+#. the problem of the residents, two short sentences
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Nikola's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
+"table with seats for three, where everyone eats together. The big plot has room for it: side by "
+"side, or one above the other."
+msgstr ""
+"I nipotini di Nikola vengono per tutta l'estate. Gli servono due camere con un letto ciascuna e un"
+" tavolo con posti per tre, dove mangiare tutti insieme. Il terreno grande ha spazio: una accanto "
+"all'altra o una sopra l'altra."
+
+#. what the residents say after moving in, one or two short sentences
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid "The children have arrived, and everyone has a bed. What a summer this will be!"
+msgstr "I bambini sono arrivati e ognuno ha un letto. Che estate sarà!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Two bedrooms at least 3 cells wide, each with a bed ({current} of {required})"
+msgstr "Due camere larghe almeno 3 caselle, ognuna con un letto ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} inside ({current} of {required})"
+msgstr "Posti a sedere per {required} dentro ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp in each bedroom ({current} of {required})"
+msgstr "Una lampada in ogni camera ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree and green outside ({current} of {required})"
+msgstr "Un albero e del verde fuori ({current} di {required})"
+
+#. the title of a project, a few words
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The First Home"
+msgstr "La prima casa"
+
+#. the problem of the residents, two short sentences
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Tomás and Amina need a weatherproof home: somewhere to sleep, cook, eat, wash and use the toilet, "
+"all under one roof. One storey or two: it is up to you."
+msgstr ""
+"Tomás e Amina hanno bisogno di una casa al riparo dal tempo: dove dormire, cucinare, mangiare, "
+"lavarsi e andare in bagno, tutto sotto un solo tetto. Un piano o due: decidi tu."
+
+#. what the residents say after moving in, one or two short sentences
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A home of our own, and it is dry and warm. Thank you!"
+msgstr "Una casa tutta nostra, asciutta e calda. Grazie!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 4 cells wide, with a way in ({current} of {required})"
+msgstr "Una stanza chiusa larga almeno 4 caselle, con un ingresso ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Beds for {required} indoors, within reach ({current} of {required})"
+msgstr "Letti per {required} dentro casa, raggiungibili ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table indoors ({current} of {required})"
+msgstr "Un tavolo dentro casa ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} indoors ({current} of {required})"
+msgstr "Posti a sedere per {required} dentro casa ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A stove indoors ({current} of {required})"
+msgstr "Un fornello dentro casa ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A washbasin indoors ({current} of {required})"
+msgstr "Un lavabo dentro casa ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A toilet indoors ({current} of {required})"
+msgstr "Un WC dentro casa ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Two separate bedrooms ({current} of {required})"
+msgstr "Due camere separate ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} windows to the rooms ({current} of {required})"
+msgstr "{required} finestre sulle stanze ({current} di {required})"
+
+#. the title of a project, a few words
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Garden for Everyone"
+msgstr "Un giardino per tutti"
+
+#. the problem of the residents, two short sentences
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Leo and Ida would like a garden for the whole neighbourhood, with seats, trees and plenty of "
+"green, that everyone can walk to."
+msgstr ""
+"Leo e Ida vorrebbero un giardino per tutto il quartiere, con posti a sedere, alberi e tanto verde,"
+" dove tutti possano arrivare a piedi."
+
+#. what the residents say after moving in, one or two short sentences
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The neighbours already meet here every evening!"
+msgstr "I vicini si trovano già qui ogni sera!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the garden"
+msgstr "il giardino"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the west"
+msgstr "l'ovest"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the east"
+msgstr "l'est"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} trees ({current} of {required})"
+msgstr "{required} alberi ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Everyone can walk into the garden"
+msgstr "Tutti possono entrare a piedi nel giardino"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the west and in the east ({current} of {required})"
+msgstr "Posti a sedere a ovest e a est ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the west ({current} of {required})"
+msgstr "Posti a sedere a ovest ({current} di {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the east ({current} of {required})"
+msgstr "Posti a sedere a est ({current} di {required})"
+
+#. the title of a project, a few words
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The Neighbourhood Workshop"
+msgstr "Il laboratorio di quartiere"
+
+#. the problem of the residents, two short sentences
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Karim and Noor want a workshop where neighbours repair and make things together: two rooms, each "
+"with a table, a seat and a lamp."
+msgstr ""
+"Karim e Noor vogliono un laboratorio dove i vicini riparano e creano cose insieme: due stanze, "
+"ognuna con un tavolo, un posto a sedere e una lampada."
+
+#. what the residents say after moving in, one or two short sentences
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Two rooms full of ideas. We will fix the whole street's bicycles here!"
+msgstr "Due stanze piene di idee. Qui ripareremo le biciclette di tutta la via!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Two rooms at least 3 cells wide, each with a table, a seat and a lamp ({current} of {required})"
+msgstr ""
+"Due stanze larghe almeno 3 caselle, ognuna con tavolo, posto a sedere e lampada ({current} di "
+"{required})"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Structure"
+msgstr "Struttura"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Access"
+msgstr "Accessi"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Furniture"
+msgstr "Arredi"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Utilities"
+msgstr "Impianti"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Nature"
+msgstr "Natura"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Recreation"
+msgstr "Svago"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Tools"
+msgstr "Attrezzi"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden floor"
+msgstr "Pavimento di legno"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A floor of 2 cells; people walk on it. Rests on walls or beams."
+msgstr "Un pavimento di 2 caselle su cui si cammina. Poggia su muri o travi."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden wall"
+msgstr "Muro di legno"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wall one storey (6 cells) high; keeps the weather out."
+msgstr "Un muro alto un piano (6 caselle); tiene fuori il maltempo."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Short wall"
+msgstr "Muro corto"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wall of 2 cells, e.g., above a door."
+msgstr "Un muro di 2 caselle, per esempio sopra una porta."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Flat roof"
+msgstr "Tetto piano"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A roof of 2 cells; keeps the weather out. Rests on walls or beams."
+msgstr "Un tetto di 2 caselle; tiene fuori il maltempo. Poggia su muri o travi."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden door"
+msgstr "Porta di legno"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A door of 4 cells; closed against the weather, open for people."
+msgstr "Una porta di 4 caselle; chiusa al maltempo, aperta alle persone."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Back wall"
+msgstr "Parete di fondo"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "The wall at the back of a room (2 × 6 cells), for the look."
+msgstr "La parete in fondo a una stanza (2 × 6 caselle), per l'aspetto."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Window"
+msgstr "Finestra"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A window (2 × 2 cells) over the back wall; brings daylight."
+msgstr "Una finestra (2 × 2 caselle) sulla parete di fondo; porta la luce del giorno."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stairs"
+msgstr "Scala"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Stairs up one storey (6 × 6 cells). They need a floor at the top."
+msgstr "Una scala che sale di un piano (6 × 6 caselle). In cima le serve un pavimento."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bed"
+msgstr "Letto"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bed for one person."
+msgstr "Un letto per una persona."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Table"
+msgstr "Tavolo"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A table."
+msgstr "Un tavolo."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Chair"
+msgstr "Sedia"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A seat for one."
+msgstr "Un posto a sedere per una persona."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Kitchen sink"
+msgstr "Lavello"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sink for washing up."
+msgstr "Un lavello per lavare i piatti."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Washbasin"
+msgstr "Lavabo"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A basin for washing hands and face."
+msgstr "Un lavabo per lavarsi mani e viso."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Toilet"
+msgstr "WC"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A toilet."
+msgstr "Un WC."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stove"
+msgstr "Fornello"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A stove for cooking."
+msgstr "Un fornello per cucinare."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Lamp"
+msgstr "Lampada"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A small lamp, for the floor or a table."
+msgstr "Una piccola lampada, per il pavimento o un tavolo."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Street lamp"
+msgstr "Lampione"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A lamp on a tall post, to light a garden or a path outside."
+msgstr "Una lampada su un palo alto, per illuminare fuori un giardino o un sentiero."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bench"
+msgstr "Panchina"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bench for two."
+msgstr "Una panchina per due."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Flower bed"
+msgstr "Aiuola"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Flowers on 2 cells."
+msgstr "Fiori su 2 caselle."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Small tree"
+msgstr "Alberello"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A young tree giving shade."
+msgstr "Un giovane albero che fa ombra."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Grass"
+msgstr "Erba"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Grass on 2 cells of ground."
+msgstr "Erba su 2 caselle di terreno."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Ladder"
+msgstr "Scala a pioli"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A ladder up one storey."
+msgstr "Una scala a pioli che sale di un piano."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden beam"
+msgstr "Trave di legno"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A beam of 4 cells; carries floors and roofs, fixed to a wall or on support."
+msgstr "Una trave di 4 caselle; regge pavimenti e tetti, fissata a un muro o appoggiata."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stone wall"
+msgstr "Muro di pietra"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sturdy stone wall one storey high."
+msgstr "Un solido muro di pietra alto un piano."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Large window"
+msgstr "Finestra grande"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wide window (4 × 2 cells)."
+msgstr "Una finestra larga (4 × 2 caselle)."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Large tree"
+msgstr "Albero grande"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A grown tree with a wide crown."
+msgstr "Un albero adulto con una chioma ampia."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Sofa"
+msgstr "Divano"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A comfortable seat for three."
+msgstr "Un comodo posto a sedere per tre."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Steel beam"
+msgstr "Trave d'acciaio"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A long beam of 6 cells."
+msgstr "Una trave lunga 6 caselle."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Workbench"
+msgstr "Banco da lavoro"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sturdy table for work."
+msgstr "Un tavolo robusto per lavorare."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Double bed"
+msgstr "Letto matrimoniale"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bed for two people."
+msgstr "Un letto per due persone."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Little kitchen"
+msgstr "Cucinino"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A stove and a sink in one."
+msgstr "Un fornello e un lavello insieme."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bathtub"
+msgstr "Vasca da bagno"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bathtub to wash in."
+msgstr "Una vasca da bagno per lavarsi."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bunk bed"
+msgstr "Letto a castello"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Two beds, one above the other."
+msgstr "Due letti, uno sopra l'altro."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Vera"
+msgstr "Vera"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/residents.json
+#, fuzzy
+msgid "Tomás"
+msgstr "Tomás"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Amina"
+msgstr "Amina"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
+#: data/residents.json
+#, fuzzy
+msgid "Leo"
+msgstr "Leo"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Ida"
+msgstr "Ida"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
+#: data/residents.json
+#, fuzzy
+msgid "Karim"
+msgstr "Karim"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Noor"
+msgstr "Noor"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Priya"
+msgstr "Priya"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Mei"
+msgstr "Mei"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Yuki"
+msgstr "Yuki"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
+#: data/residents.json
+#, fuzzy
+msgid "Sam"
+msgstr "Sam"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Maya"
+msgstr "Maya"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Fatima"
+msgstr "Fatima"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Olga"
+msgstr "Olga"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
+#: data/residents.json
+#, fuzzy
+msgid "Kofi"
+msgstr "Kofi"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Lucía"
+msgstr "Lucía"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
+#: data/residents.json
+#, fuzzy
+msgid "Nikola"
+msgstr "Nikola"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/sites.json
+#, fuzzy
+msgid "The meadow"
+msgstr "Il prato"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/sites.json
+#, fuzzy
+msgid "The flat plot"
+msgstr "Il terreno piano"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden floor"
+msgstr "il=il pavimento di legno|un=un pavimento di legno|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden wall"
+msgstr "il=il muro di legno|un=un muro di legno|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Short wall"
+msgstr "il=il muro corto|un=un muro corto|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Flat roof"
+msgstr "il=il tetto piano|un=un tetto piano|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden door"
+msgstr "il=la porta di legno|un=una porta di legno|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Back wall"
+msgstr "il=la parete di fondo|un=una parete di fondo|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Window"
+msgstr "il=la finestra|un=una finestra|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stairs"
+msgstr "il=la scala|un=una scala|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bed"
+msgstr "il=il letto|un=un letto|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Table"
+msgstr "il=il tavolo|un=un tavolo|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Chair"
+msgstr "il=la sedia|un=una sedia|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Kitchen sink"
+msgstr "il=il lavello|un=un lavello|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Washbasin"
+msgstr "il=il lavabo|un=un lavabo|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Toilet"
+msgstr "il=il WC|un=un WC|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stove"
+msgstr "il=il fornello|un=un fornello|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Lamp"
+msgstr "il=la lampada|un=una lampada|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Street lamp"
+msgstr "il=il lampione|un=un lampione|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bench"
+msgstr "il=la panchina|un=una panchina|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Flower bed"
+msgstr "il=l'aiuola|un=un'aiuola|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Small tree"
+msgstr "il=l'alberello|un=un alberello|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Grass"
+msgstr "il=l'erba|un=dell'erba|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Ladder"
+msgstr "il=la scala a pioli|un=una scala a pioli|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden beam"
+msgstr "il=la trave di legno|un=una trave di legno|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stone wall"
+msgstr "il=il muro di pietra|un=un muro di pietra|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Large window"
+msgstr "il=la finestra grande|un=una finestra grande|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Large tree"
+msgstr "il=l'albero grande|un=un albero grande|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Sofa"
+msgstr "il=il divano|un=un divano|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Steel beam"
+msgstr "il=la trave d'acciaio|un=una trave d'acciaio|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Workbench"
+msgstr "il=il banco da lavoro|un=un banco da lavoro|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Double bed"
+msgstr "il=il letto matrimoniale|un=un letto matrimoniale|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Little kitchen"
+msgstr "il=il cucinino|un=un cucinino|lo=lo"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bathtub"
+msgstr "il=la vasca da bagno|un=una vasca da bagno|lo=la"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bunk bed"
+msgstr "il=il letto a castello|un=un letto a castello|lo=lo"
+
+#, fuzzy
+#~ msgid "Fatima gave you a double bed: from now on, it waits in the yard wherever beds are given."
+#~ msgstr ""
+#~ "Fatima ti ha regalato un letto matrimoniale: d'ora in poi ti aspetta nel deposito, ovunque ci "
+#~ "siano letti."
+
+#, fuzzy
+#~ msgid ""
+#~ "Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+#~ "sinks are given."
+#~ msgstr ""
+#~ "Olga ti ha regalato la vecchia vasca da bagno della casa di sua madre: d'ora in poi ti aspetta nel"
+#~ " deposito, ovunque ci siano lavandini."
+
+#, fuzzy
+#~ msgid "A Room for the Night"
+#~ msgstr "Una stanza per la notte"
+
+#, fuzzy
+#~ msgid ""
+#~ "Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+#~ "and a sink, all in one room."
+#~ msgstr ""
+#~ "Yuki ama cucinare per i vicini e ha bisogno di una casetta: un letto, un tavolo con un posto a "
+#~ "sedere, un fornello e un lavandino, tutto in una stanza."
+
+#, fuzzy
+#~ msgid "A sink inside ({current} of {required})"
+#~ msgstr "Un lavandino dentro ({current} di {required})"
+
+#, fuzzy
+#~ msgid ""
+#~ "Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
+#~ "a door of its own, a little washroom with a toilet and a sink. A wall with a door between them "
+#~ "makes two rooms of one."
+#~ msgstr ""
+#~ "Olga deve attraversare il cortile ogni mattina per lavarsi. Vorrebbe una camera con un letto e, "
+#~ "dietro una porta tutta sua, un bagnetto con WC e lavandino. Un muro con una porta in mezzo fa di "
+#~ "una stanza due."
+
+#, fuzzy
+#~ msgid ""
+#~ "A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+#~ " a sink ({current} of {required})"
+#~ msgstr ""
+#~ "Una camera larga almeno 3 caselle con un letto, e un bagno largo almeno 2 caselle con WC e "
+#~ "lavandino ({current} di {required})"
+
+#, fuzzy
+#~ msgid "A sink indoors ({current} of {required})"
+#~ msgstr "Un lavandino dentro casa ({current} di {required})"
+
+#, fuzzy
+#~ msgid "Sink"
+#~ msgstr "Lavandino"
+
+#, fuzzy
+#~ msgid "A sink for washing."
+#~ msgstr "Un lavandino per lavarsi."

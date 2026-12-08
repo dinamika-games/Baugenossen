@@ -16,6 +16,7 @@ const MESSAGES := {
     "CITY_CONTINUE": "Continue building",
     "CITY_REPLAY": "Play again",
     "CITY_START": "Start",
+    "LIST_SEPARATOR": ", ",
     "CREATE_LOOK_CLOTHING": "Clothes",
     "CREATE_LOOK_HAIR": "Hair",
     "CREATE_LOOK_SKIN": "Skin",

@@ -163,7 +163,7 @@
       "resident_id": "fatima",
       "gratitude": 7,
       "name": "A double bed",
-      "given": "Fatima gave you a double bed: from now on, it waits in the yard wherever beds are given.",
+      "given": "Fatima passed her old double bed on to the cooperative: from now on, it waits in the yard wherever beds are given.",
       "parts": {
         "bed_double": 1
       },
@@ -185,11 +185,11 @@
       "resident_id": "olga",
       "gratitude": 5,
       "name": "A bathtub",
-      "given": "Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever sinks are given.",
+      "given": "Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever washbasins are given.",
       "parts": {
         "bathtub": 1
       },
-      "joins": "sink_basic"
+      "joins": "washbasin"
     },
     {
       "id": "birdhouse",

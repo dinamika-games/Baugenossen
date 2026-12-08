@@ -6,7 +6,15 @@ extends RefCounted
 ##
 ## * A placeholder: [code]{name}[/code] is replaced by the value of the
 ##   argument "name"; a string value is translated (a name of a part, of a
-##   resident...), a list of them is joined with commas, a number is shown.
+##   resident...), a list of them is joined (by the translated
+##   LIST_SEPARATOR of [Texts], ", " in English), a number is shown.
+## * A form of a name: [code]{part@acc}[/code] picks the form "acc" of the
+##   name, which the translation of the name gives in the context
+##   [constant FORMS_CONTEXT] as [code]nom=die Holzwand|acc=die Holzwand[/code]
+##   (a language needs the article or a case in a sentence, e.g., "Geh runter,
+##   um {part@acc} zu greifen."); the form names are the translation's own.
+##   Without that form, the name shows as it is. The value must be the English
+##   name (the message ID), so that its forms can be looked up.
 ## * A word which agrees with a number: [code]{count|seat|seats}[/code] picks
 ##   the form for the number of [code]{count}[/code] by the plural rule of the
 ##   language (English and German: one, other; Russian and Croatian: one, few,
@@ -17,12 +25,15 @@ extends RefCounted
 ##   the message is translated (see [AddressedTranslation]), so it works in
 ##   every text, not only in those with placeholders.
 
+## The context of the translations which give the forms of a name.
+const FORMS_CONTEXT := "grammatical forms"
+
 ## The gender of the builder, or empty for the first form.
 static var gender := ""
 
 static var _builder_choice := RegEx.create_from_string("\\{builder\\|([^{}]*)\\}")
 
-static var _placeholder := RegEx.create_from_string("\\{([a-z_]+)(\\|[^{}]*)?\\}")
+static var _placeholder := RegEx.create_from_string("\\{([a-z_]+)(?:@([a-z_]+))?(\\|[^{}]*)?\\}")
 
 
 ## The text with its placeholders filled (see the class description).
@@ -37,22 +48,40 @@ static func format(text: String, args: Dictionary) -> String:
         if not args.has(key):
             result += found.get_string()
             continue
-        result += _fill(args[key], found.get_string(2))
+        result += _fill(args[key], found.get_string(3), found.get_string(2))
     return result + text.substr(at)
 
 
-static func _fill(value: Variant, how: String) -> String:
+static func _fill(value: Variant, how: String, form := "") -> String:
     if how.begins_with("|"):
         var forms := how.substr(1).split("|")
         return forms[mini(plural_index(int(value)), forms.size() - 1)]
     if value is Array:
         var names: Array[String] = []
         for each in value:
-            names.append(_fill(each, how))
-        return ", ".join(names)
+            names.append(_fill(each, how, form))
+        return Texts.of("LIST_SEPARATOR").join(names)
     if not value is String:
         return str(value)
+    if form != "":
+        var chosen: String = forms_of(value).get(form, "")
+        if chosen != "":
+            return chosen
     return String(TranslationServer.translate(value))
+
+
+## The forms of the [param name] in the current language (form name -> the
+## name in that form; see the class description), empty if it has none.
+static func forms_of(name: String) -> Dictionary:
+    var result := {}
+    var text := String(TranslationServer.translate(name, FORMS_CONTEXT))
+    if text == name:
+        return result
+    for piece in text.split("|", false):
+        var parts := piece.split("=", true, 1)
+        if parts.size() == 2 and parts[0].strip_edges() != "":
+            result[parts[0].strip_edges()] = parts[1].strip_edges()
+    return result
 
 
 ## Replace every [code]{builder|...}[/code] choice with the form for the
@@ -79,11 +108,24 @@ static func builder_gender() -> String:
 
 ## Which form of a word goes with the number in the current language: 0 for
 ## one, 1 for a few (Russian and Croatian: 2 to 4) or for the other numbers,
-## 2 for many.
+## 2 for many. Chinese, Japanese and Korean have one form; Arabic has six
+## (zero, one, two, few, many, other), in the order of its Plural-Forms.
 static func plural_index(count: int) -> int:
     var language := TranslationServer.get_locale().left(2)
-    if language == "fr":
+    if language in ["zh", "ja", "ko"]:
+        return 0
+    if language in ["fr", "hi"]:
         return 0 if absi(count) <= 1 else 1
+    if language == "ar":
+        # NOTE (mristin):
+        # Arabic: zero, one, two, few (ends in 3 to 10), many (ends in 11 to
+        # 99) and other (CLDR, integers).
+        var n := absi(count)
+        if n <= 2:
+            return n
+        if n % 100 >= 3 and n % 100 <= 10:
+            return 3
+        return 4 if n % 100 >= 11 else 5
     if language == "cs":
         # NOTE (mristin):
         # Czech: one is only 1, few only 2 to 4 (CLDR, integers).
@@ -99,7 +141,7 @@ static func plural_index(count: int) -> int:
         if n % 10 >= 2 and n % 10 <= 4 and (n % 100 < 12 or n % 100 > 14):
             return 1
         return 2
-    if language in ["ru", "hr", "sr", "bs", "uk"]:
+    if language in ["ru", "hr", "sr", "bs", "sh", "uk"]:
         var last := absi(count) % 10
         var last_two := absi(count) % 100
         if last == 1 and last_two != 11:

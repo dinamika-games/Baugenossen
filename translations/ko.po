@@ -1,0 +1,2898 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Baugenossen\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your journeyman's book"
+msgstr "내 수련 수첩"
+
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#, fuzzy
+msgid "Back"
+msgstr "뒤로"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your title: {title}"
+msgstr "내 칭호: {title}"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{count} {count|stamp|stamps} in your book."
+msgstr "수첩에 도장이 {count}개 있어요."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "You hold the highest title of the cooperative."
+msgstr "조합에서 가장 높은 칭호를 받았어요."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your book keeps a stamp for every project you built and every wish that came true."
+msgstr "수첩에는 지은 프로젝트마다, 이루어진 소원마다 도장이 하나씩 찍혀요."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "There are no stamps in your book yet."
+msgstr "수첩에 아직 도장이 없어요."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{project}: {fulfilled} of {wishes} {wishes|wish|wishes}"
+msgstr "{project}: 소원 {wishes}개 중 {fulfilled}개"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{name}: {amount} {amount|thank you|thank-yous}"
+msgstr "{name}: 감사 {amount}번"
+
+#: scenes/build_site/build_hud.gd
+#, fuzzy
+msgid "Pause"
+msgstr "일시 정지"
+
+#: scenes/build_site/build_hud.gd
+#, fuzzy
+msgid "Checklist"
+msgstr "체크리스트"
+
+#: scenes/build_site/build_hud.gd scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Wishes"
+msgstr "소원"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Paused"
+msgstr "일시 정지됨"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Review"
+msgstr "검토"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Some needs are still open; you can keep building as long as you like."
+msgstr "아직 채우지 못한 조건이 있어요. 원하는 만큼 계속 지어도 돼요."
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Solved!"
+msgstr "해결!"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Hurrah!"
+msgstr "만세!"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "The next level starts in {seconds} {seconds|second|seconds}."
+msgstr "{seconds}초 뒤에 다음 레벨이 시작돼요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to grab {part}."
+msgstr "몸을 내려 {part@eul} 잡으세요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to lift {part} up again."
+msgstr "몸을 내려 {part@eul} 다시 들어 올리세요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to give {part} back to the yard."
+msgstr "몸을 내려 {part@eul} 자재 마당에 돌려주세요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "{part} lands here: go down to put it there."
+msgstr "{part@i} 여기 놓여요. 몸을 내려 내려놓으세요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Lean over a part in the yard on the left, then go down to grab it."
+msgstr "왼쪽 자재 마당의 부품 위로 몸을 기울인 뒤, 몸을 내려 잡으세요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Carry {part} over the site, then go down to put it there."
+msgstr "{part@eul} 공사장 위로 옮긴 뒤, 몸을 내려 내려놓으세요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Carrying: {part}"
+msgstr "옮기는 중: {part}"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "The empty hook"
+msgstr "빈 갈고리"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Body: {tracking}"
+msgstr "몸 인식: {tracking}"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Starting the camera…"
+msgstr "카메라를 켜는 중…"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "No camera"
+msgstr "카메라 없음"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "The cooperative calls you {title} now."
+msgstr "이제 조합에서 {title}이라고 불러요."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "{count} new {count|stamp|stamps} in your journeyman's book."
+msgstr "수련 수첩에 새 도장이 {count}개 찍혔어요."
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "The cooperative's projects"
+msgstr "조합의 프로젝트"
+
+#: scenes/city_map/city_map.gd scenes/office/office.gd
+#, fuzzy
+msgid "Your office"
+msgstr "내 사무실"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Save and exit"
+msgstr "저장하고 나가기"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Asked by {names}"
+msgstr "부탁한 사람: {names}"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Opens after: {missions}"
+msgstr "먼저 끝낼 프로젝트: {missions}"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "1/2: A push-up, done right"
+msgstr "1/2: 바른 팔굽혀펴기"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Hello, builder! Let's learn the push-up."
+msgstr "안녕하세요, 건축가님! 팔굽혀펴기를 배워 봐요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Kneel and put your hands on the floor, a bit wider than your shoulders."
+msgstr "무릎을 꿇고, 어깨보다 조금 넓게 바닥에 손을 짚으세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "On your knees, it is easier."
+msgstr "무릎을 대면 더 쉬워요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "On your toes, it is harder. Both are good."
+msgstr "발끝으로 하면 더 어려워요. 둘 다 좋아요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Keep your body straight, like a plank."
+msgstr "판자처럼 몸을 곧게 펴세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Look at the floor, a little ahead of your hands."
+msgstr "손보다 조금 앞쪽 바닥을 보세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Bend your elbows slowly, down towards the floor..."
+msgstr "팔꿈치를 천천히 굽혀 바닥 쪽으로 내려갔다가..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...and push yourself back up."
+msgstr "...다시 밀어 올라오세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't let your hips sag..."
+msgstr "엉덩이가 처지지 않게..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...keep your body straight."
+msgstr "...몸을 곧게 펴세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't stick your bottom up..."
+msgstr "엉덩이를 치켜들지 말고..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...keep it in line with your back."
+msgstr "...등과 일직선으로 맞추세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't let your head hang..."
+msgstr "고개를 떨구지 말고..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...look a little ahead of your hands."
+msgstr "...손보다 조금 앞을 보세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Rest whenever you like. Go slowly, and do as many as feel good."
+msgstr "언제든 쉬어도 돼요. 천천히, 기분 좋은 만큼만 하세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Not fast and jerky..."
+msgstr "빠르고 거칠게 말고..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...but slowly and calmly."
+msgstr "...천천히 차분하게."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "2/2: How you move the crane"
+msgstr "2/2: 크레인 움직이는 법"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "This is you, as the camera sees you."
+msgstr "카메라에 보이는 내 모습이에요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "The yellow dot sits between your shoulders."
+msgstr "노란 점은 두 어깨 사이에 있어요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to the left, and the hook goes left."
+msgstr "왼쪽으로 기울이면 갈고리가 왼쪽으로 가요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Hold still in the middle, and the hook stops."
+msgstr "가운데에서 가만히 있으면 갈고리가 멈춰요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to the right, and the hook goes right."
+msgstr "오른쪽으로 기울이면 갈고리가 오른쪽으로 가요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean until the hook is above the bench in the yard."
+msgstr "갈고리가 자재 마당의 벤치 위에 올 때까지 기울이세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Go down, and the hook goes down: it takes what it touches."
+msgstr "몸을 내리면 갈고리도 내려가요. 닿은 것을 잡아요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Push up, and the hook lifts it."
+msgstr "밀어 올라오면 갈고리가 그것을 들어 올려요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to carry it over the site..."
+msgstr "몸을 기울여 공사장 위로 옮기고..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...and go down to put it where you like."
+msgstr "...몸을 내려 원하는 곳에 내려놓으세요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Need a break? Just get up: the game waits."
+msgstr "쉬고 싶나요? 그냥 일어나세요. 게임이 기다려요."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Back on your hands, and the game goes on by itself."
+msgstr "다시 손을 짚으면 게임이 알아서 이어져요."
+
+#. a button, at most 20 characters
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Skip"
+msgstr "건너뛰기"
+
+#: scenes/main_menu/credits.gd scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Credits"
+msgstr "만든 사람들"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "A City Built Together"
+msgstr "함께 짓는 도시"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Continue"
+msgstr "계속하기"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "New game"
+msgstr "새 게임"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "How to play"
+msgstr "게임 방법"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Quit"
+msgstr "종료"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your book"
+msgstr "내 수첩"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The thank-you notes on your board"
+msgstr "게시판의 감사 쪽지"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your board is still empty: there are no cards yet."
+msgstr "게시판이 아직 비어 있어요. 카드가 하나도 없어요."
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Older notes"
+msgstr "이전 쪽지"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Newer notes"
+msgstr "최근 쪽지"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Page {page} of {pages}"
+msgstr "{page} / {pages}쪽"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The gifts on your shelf"
+msgstr "선반 위의 선물"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your shelf is still empty."
+msgstr "선반이 아직 비어 있어요."
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Previous gifts"
+msgstr "이전 선물"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Next gifts"
+msgstr "다음 선물"
+
+#: scenes/session/game.gd
+#, fuzzy
+msgid "Quit the game?"
+msgstr "게임을 끝낼까요?"
+
+#: scenes/session/game.gd
+#, fuzzy
+msgid "Press Esc again to quit."
+msgstr "끝내려면 Esc를 한 번 더 누르세요."
+
+#. the signature of a resident under their thank-you note or on their gift
+#: scenes/ui/keepsakes.gd
+#, fuzzy
+msgid "— {name}"
+msgstr "— {name}"
+
+#. message ERROR_NO_LANDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Nothing to land on below the hook: move it over the ground or a floor."
+msgstr "갈고리 아래에 놓을 곳이 없어요. 땅이나 바닥 위로 옮기세요."
+
+#. message PAUSE_BODY_RESUME_HINT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "To go on, hold your posture, then do a push-up, or press P."
+msgstr "계속하려면 자세를 잡고 팔굽혀펴기를 하거나 P를 누르세요."
+
+#. message CREDITS_TEXT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n"
+"\n"
+"Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
+"\n"
+"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses."
+msgstr ""
+"Baugenossen은 Dinamika Games와 기여자들이 MIT 라이선스로 만들어요.\n"
+"\n"
+"Godot Engine으로 만들었어요. 몸 인식에는 OpenMMLab의 RTMO와 RTMPose(Apache License 2.0)를 ONNX Runtime(MIT)으로 써요. 카메라는 이 컴퓨터에서만 작동하고, 아무것도 녹화하거나 보내지 않아요.\n"
+"\n"
+"그림은 우리가 쓴 프롬프트로 ChatGPT(OpenAI)를 써서 이 게임을 위해 그렸어요. 주민들은 Caveat, Bad Script, Shantell Sans, Pangolin 글꼴(SIL Open Font License)로 글을 써요. 모든 라이선스는 THIRD_PARTY_NOTICES.md에 있어요."
+
+#. message CITY_CONTINUE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Continue building"
+msgstr "계속 짓기"
+
+#. message CITY_REPLAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Play again"
+msgstr "다시 하기"
+
+#. message CITY_START
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Start"
+msgstr "시작"
+
+#. message LIST_SEPARATOR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ", "
+msgstr ", "
+
+#. message CREATE_LOOK_CLOTHING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Clothes"
+msgstr "옷"
+
+#. message CREATE_LOOK_HAIR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hair"
+msgstr "머리"
+
+#. message CREATE_LOOK_SKIN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Skin"
+msgstr "피부"
+
+#. message ERROR_CANNOT_MIRROR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} can not be mirrored."
+msgstr "{part@eun} 뒤집을 수 없어요."
+
+#. message ERROR_CROSSES_PART
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "It would cut through another part."
+msgstr "다른 부품을 뚫고 지나가요."
+
+#. message ERROR_DOORWAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Keep the doorway free: people walk through the door here."
+msgstr "문 앞을 비워 두세요. 사람들이 여기로 드나들어요."
+
+#. message ERROR_NOTHING_THERE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "There is nothing to pick here."
+msgstr "여기에는 집을 것이 없어요."
+
+#. message ERROR_NOT_OFFERED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "This project does not use {part}."
+msgstr "이 프로젝트에는 {part@eul} 쓰지 않아요."
+
+#. message ERROR_OUT_OF_BOUNDS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} does not fit on the site here."
+msgstr "{part@i} 여기서는 공사장에 들어가지 않아요."
+
+#. message ERROR_OVERHANG
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "overhangs more than 2 cells; finish it with a wall or a beam below."
+msgstr "2칸 넘게 튀어나와요. 아래에 벽이나 들보를 받치세요."
+
+#. message ERROR_OVERLAP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Something is already there."
+msgstr "이미 무언가 있어요."
+
+#. message ERROR_OVERWEIGHT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} weighs {mass}; your crane lifts {capacity}."
+msgstr "{part}의 무게는 {mass}인데, 크레인은 {capacity}까지 들어요."
+
+#. message ERROR_PROTECTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "This part belongs to the site and stays."
+msgstr "이 부품은 원래 공사장에 있던 것이라 그대로 둬요."
+
+#. message ERROR_TOP_LANDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the stairs need a floor at their top landing."
+msgstr "계단 위쪽 끝에 바닥이 있어야 해요."
+
+#. message ERROR_UNKNOWN_PART
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Unknown part."
+msgstr "알 수 없는 부품이에요."
+
+#. message ERROR_UNSUPPORTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} needs support: put it on the ground, a floor, a wall or a beam."
+msgstr "{part@eul} 받쳐야 해요. 땅, 바닥, 벽이나 들보 위에 놓으세요."
+
+#. message HINT_DISTINCT_ROOMS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "each needs a room of its own"
+msgstr "저마다 방이 따로 있어야 해요"
+
+#. message HINT_MORE_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "more green is needed: lay more grass or flower beds"
+msgstr "초록이 더 필요해요. 잔디나 꽃밭을 더 까세요"
+
+#. message HINT_MORE_ROOMS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "another closed room is needed: divide a room with a wall, or build one more"
+msgstr "닫힌 방이 하나 더 필요해요. 벽으로 방을 나누거나 하나 더 지으세요"
+
+#. message HINT_MUST_STAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a part of the site which must stay is gone"
+msgstr "남아 있어야 할 공사장 부품이 사라졌어요"
+
+#. message HINT_NONE_PLACED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nothing placed yet: bring one from the yard"
+msgstr "아직 놓은 게 없어요. 자재 마당에서 가져오세요"
+
+#. message HINT_NOT_ENOUGH
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "not enough yet: bring more from the yard"
+msgstr "아직 모자라요. 자재 마당에서 더 가져오세요"
+
+#. message HINT_NOT_INDOORS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it must be inside a closed room"
+msgstr "닫힌 방 안에 있어야 해요"
+
+#. message HINT_NOT_IN_ZONE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it is not where this line asks for it"
+msgstr "이 줄에서 말하는 곳에 있지 않아요"
+
+#. message HINT_NOT_OUTDOORS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it must stand outside, not in a closed room"
+msgstr "닫힌 방 안이 아니라 바깥에 있어야 해요"
+
+#. message HINT_NO_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "no green yet: lay grass or a flower bed"
+msgstr "아직 초록이 없어요. 잔디나 꽃밭을 까세요"
+
+#. message HINT_NO_ROOM
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "no closed room yet: close every wall and the roof"
+msgstr "아직 닫힌 방이 없어요. 벽과 지붕을 빈틈없이 막으세요"
+
+#. message HINT_NO_ROOM_TO_STAND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody has room to stand at it: keep the space free and three cells high"
+msgstr "앞에 설 자리가 없어요. 높이 3칸만큼 비워 두세요"
+
+#. message HINT_NO_WAY_UP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can get up there: add stairs or a ladder"
+msgstr "아무도 올라갈 수 없어요. 계단이나 사다리를 놓으세요"
+
+#. message HINT_ROOM_LACKS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room still needs this: {part}"
+msgstr "방에 아직 필요해요: {part}"
+
+#. message HINT_ROOM_MISSING_THINGS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a room still lacks something"
+msgstr "어떤 방에 아직 빠진 게 있어요"
+
+#. message HINT_ROOM_NO_ENTRANCE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room has no way in"
+msgstr "방에 들어갈 길이 없어요"
+
+#. message HINT_ROOM_TOO_NARROW
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room is too narrow: move a wall outwards"
+msgstr "방이 너무 좁아요. 벽을 바깥쪽으로 옮기세요"
+
+#. message HINT_SAME_ROOM
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the things must stand together in one room"
+msgstr "모두 한 방에 함께 있어야 해요"
+
+#. message HINT_TOO_HIGH
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the construction is too high"
+msgstr "건물이 너무 높아요"
+
+#. message HINT_UNREACHABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can reach it: add a door, stairs or a way"
+msgstr "아무도 갈 수 없어요. 문이나 계단, 길을 만드세요"
+
+#. message HINT_WALL_IN_THE_WAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a wall stands in the way from the entry: move it, or put a door in it"
+msgstr "입구에서 오는 길을 벽이 막고 있어요. 벽을 옮기거나 문을 다세요"
+
+#. message HINT_ZONES_NOT_CONNECTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the places are not connected"
+msgstr "두 곳이 이어져 있지 않아요"
+
+#. message HINT_ZONE_MUST_STAY_FREE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "this place must stay free"
+msgstr "이곳은 비워 두어야 해요"
+
+#. message HINT_ZONE_NO_GROUND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "there is nothing to stand on there yet: lay a floor"
+msgstr "아직 거기에 설 곳이 없어요. 바닥을 까세요"
+
+#. message HINT_ZONE_UNREACHABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can get there yet"
+msgstr "아직 아무도 거기에 갈 수 없어요"
+
+#. message NEEDS_BODY_TITLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The crane listens to your body"
+msgstr "크레인은 몸을 따라 움직여요"
+
+#. message NEEDS_CAMERA
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The hook moves only when you move, and the camera does not work. Connect a camera and allow it."
+msgstr "갈고리는 몸을 움직여야만 움직이는데, 카메라가 작동하지 않아요. 카메라를 연결하고 사용을 허용해 주세요."
+
+#. message PAUSE_RESUME
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Resume"
+msgstr "계속하기"
+
+#. message PAUSE_SAVE_AND_LEAVE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Save and go to the projects"
+msgstr "저장하고 프로젝트로"
+
+#. message PAUSE_SAVE_AND_QUIT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Save and quit"
+msgstr "저장하고 종료"
+
+#. message PAUSE_TRACKING_LOST
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The camera lost sight of you, so everything stopped. Take your time: the game goes on as soon as "
+"it sees you again."
+msgstr "카메라가 몸을 놓쳐서 모두 멈췄어요. 서두르지 마세요. 다시 보이면 바로 이어져요."
+
+#. message REVIEW_BACK
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Back to building"
+msgstr "건축으로 돌아가기"
+
+#. message REVIEW_COMPLETE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hand over to the residents"
+msgstr "주민에게 넘겨주기"
+
+#. message REVIEW_RESUBMIT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hand over again"
+msgstr "다시 넘겨주기"
+
+#. message SAVE_ERROR_CORRUPT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The save is damaged and no backup could be read. It is kept as it is; a new game sets it aside."
+msgstr "저장 파일이 손상되었고 백업도 읽을 수 없어요. 파일은 그대로 두고, 새 게임을 하면 따로 보관해요."
+
+#. message SAVE_ERROR_LOCKED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The save on disk can not be overwritten (see the message when loading)."
+msgstr "디스크의 저장 파일을 덮어쓸 수 없어요(불러올 때 나온 메시지를 보세요)."
+
+#. message SAVE_ERROR_UNKNOWN_VERSION
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The save comes from a newer version of the game; it is left untouched."
+msgstr "더 새로운 버전의 게임에서 만든 저장 파일이에요. 건드리지 않고 그대로 둬요."
+
+#. message SAVE_ERROR_VERIFY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"Saving failed: the written file could not be read back. Your progress is still here; try again."
+msgstr "저장 실패: 쓴 파일을 다시 읽을 수 없어요. 진행 상황은 그대로 있으니 다시 해 보세요."
+
+#. message SAVE_ERROR_WRITE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Saving failed. Your progress is still here; try again."
+msgstr "저장 실패. 진행 상황은 그대로 있으니 다시 해 보세요."
+
+#. message SAVE_RECOVERED_FROM_BACKUP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The last save was damaged, so the one before it was loaded."
+msgstr "마지막 저장 파일이 손상되어 그 전 파일을 불러왔어요."
+
+#. message STATE_BUILD
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "building"
+msgstr "짓는 중"
+
+#. message STATE_CALIBRATION
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "calibrating"
+msgstr "보정 중"
+
+#. message STATE_CATALOGUE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "catalogue"
+msgstr "목록"
+
+#. message STATE_COMPLETE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "complete"
+msgstr "완료"
+
+#. message STATE_GESTURE_PENDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "gesture…"
+msgstr "동작…"
+
+#. message STATE_PAUSED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "paused"
+msgstr "일시 정지"
+
+#. message STATE_REVIEW
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "review"
+msgstr "검토"
+
+#. message STATUS_AVAILABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "open"
+msgstr "열림"
+
+#. message STATUS_COMPLETED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "completed"
+msgstr "완료"
+
+#. message STATUS_IN_PROGRESS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "in progress"
+msgstr "진행 중"
+
+#. message STATUS_LOCKED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "not yet open"
+msgstr "아직 잠김"
+
+#. message TRACKING_FROZEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "hold on…"
+msgstr "잠깐만요…"
+
+#. message TRACKING_LOST
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "tracking lost"
+msgstr "인식 끊김"
+
+#. message TRACKING_OK
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "tracking"
+msgstr "인식 중"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Apprentice"
+msgstr "견습생"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Journeyman"
+msgstr "숙련공"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Master builder"
+msgstr "건축 장인"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A knitted cover for the hook"
+msgstr "갈고리 뜨개 덮개"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Vera knitted a striped cover for the hook of your crane."
+msgstr "베라가 크레인 갈고리에 씌울 줄무늬 덮개를 떠 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A flower for the helmet"
+msgstr "안전모에 꽂은 꽃"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Vera pinned a flower from her flower bed onto your helmet."
+msgstr "베라가 자기 꽃밭의 꽃을 안전모에 꽂아 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Bunting on the crane"
+msgstr "크레인의 깃발 장식"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Tomás hung the bunting of the housewarming party on your crane."
+msgstr "토마스가 집들이 잔치 때 쓴 깃발 장식을 크레인에 걸어 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A patch on the vest"
+msgstr "조끼의 패치"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Amina sewed the patch of the cooperative onto your vest."
+msgstr "아미나가 조합 패치를 조끼에 꿰매 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Two large windows"
+msgstr "큰 창문 두 개"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Tomás found two large windows for you: from now on, they wait in the yard wherever windows are "
+"given."
+msgstr "토마스가 큰 창문 두 개를 찾아 주었어요. 이제부터 창문이 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A sofa for three"
+msgstr "3인용 소파"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Amina gave you her old sofa for three: from now on, it waits in the yard wherever chairs are "
+"given."
+msgstr "아미나가 쓰던 3인용 소파를 주었어요. 이제부터 의자가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A flower box on the cab"
+msgstr "운전석의 꽃상자"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Ida is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Ida planted a flower box on the cab of your crane."
+msgstr "이다가 크레인 운전석에 꽃상자를 심어 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A large tree"
+msgstr "큰 나무"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Leo is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Leo raised a large tree for you: from now on, it waits in the yard wherever trees are given."
+msgstr "레오가 큰 나무를 길러 주었어요. 이제부터 나무가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Three stone walls"
+msgstr "돌벽 세 개"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Karim is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Karim taught you to build stone walls: from now on, three wait in the yard wherever walls are "
+"given."
+msgstr "카림이 돌벽 쌓는 법을 가르쳐 주었어요. 이제부터 벽이 나오는 곳이면 어디서든 돌벽 세 개가 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Two steel beams"
+msgstr "강철 들보 두 개"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Noor is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Noor brought two steel beams from the old factory: from now on, they wait in the yard wherever "
+"walls are given."
+msgstr "누르가 옛 공장에서 강철 들보 두 개를 가져왔어요. 이제부터 벽이 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A paper lantern on the crane"
+msgstr "크레인의 종이 등"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Priya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Priya hung the paper lantern from her lunch in the open on the jib of your crane."
+msgstr "프리야가 야외 점심 때 걸었던 종이 등을 크레인 팔에 걸어 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A windsock on the crane"
+msgstr "크레인의 바람자루"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Mei is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Mei tied a striped windsock to the end of your crane's jib, so you always see where the wind "
+"blows."
+msgstr "메이가 크레인 팔 끝에 줄무늬 바람자루를 묶어 주었어요. 이제 바람이 어디로 부는지 늘 보여요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A workbench"
+msgstr "작업대"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Sam is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Sam built you a workbench from the leftover planks: from now on, it waits in the yard wherever "
+"tables are given."
+msgstr "샘이 남은 판자로 작업대를 만들어 주었어요. 이제부터 탁자가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Paintbrushes in the vest"
+msgstr "조끼에 꽂은 붓"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Maya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Maya tucked two of her paintbrushes into the pocket of your vest."
+msgstr "마야가 자기 붓 두 자루를 조끼 주머니에 꽂아 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A headlamp on the helmet"
+msgstr "안전모의 헤드램프"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Fatima gave you her headlamp for the late shifts."
+msgstr "파티마가 늦은 근무 때 쓰던 헤드램프를 주었어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A double bed"
+msgstr "2인용 침대"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Fatima passed her old double bed on to the cooperative: from now on, it waits in the yard wherever"
+" beds are given."
+msgstr "파티마가 쓰던 2인용 침대를 조합에 물려주었어요. 이제부터 침대가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A little kitchen"
+msgstr "작은 부엌"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Yuki is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Yuki found you a little kitchen with a stove and a sink in one: from now on, it waits in the yard "
+"wherever stoves are given."
+msgstr "유키가 가스레인지와 싱크대가 하나로 된 작은 부엌을 찾아 주었어요. 이제부터 가스레인지가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A bathtub"
+msgstr "욕조"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Olga is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+"washbasins are given."
+msgstr "올가가 어머니 집에 있던 낡은 욕조를 주었어요. 이제부터 세면대가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A birdhouse on the crane"
+msgstr "크레인의 새집"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Kofi is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Kofi hung a birdhouse on the mast of your crane: a pair of sparrows already lives in it."
+msgstr "코피가 크레인 기둥에 새집을 달아 주었어요. 벌써 참새 한 쌍이 살고 있어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A bell on the crane"
+msgstr "크레인의 종"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Lucía is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Lucía hung a little brass bell under the cab of your crane. It rings in tune."
+msgstr "루시아가 크레인 운전석 아래에 작은 놋쇠 종을 달아 주었어요. 음이 딱 맞게 울려요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A bunk bed"
+msgstr "2층 침대"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Nikola is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Nikola built a bunk bed like the one his grandchildren love: from now on, it waits in the yard "
+"wherever beds are given."
+msgstr "니콜라가 손주들이 좋아하는 것과 똑같은 2층 침대를 만들어 주었어요. 이제부터 침대가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#. the title of a project, a few words
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Place to Sit"
+msgstr "앉아 쉴 곳"
+
+#. the problem of the residents, two short sentences
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Vera walks to the market every day and would love a pleasant spot to rest on the way: somewhere "
+"two people can sit, under a tree, with a bit of green."
+msgstr "베라는 매일 시장까지 걸어가요. 가는 길에 쉬어 갈 아늑한 곳이 있으면 좋겠대요. 나무 아래 두 사람이 앉을 수 있고 초록이 조금 있는 곳이요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid "What a lovely spot. Come and sit with me sometime!"
+msgstr "정말 멋진 곳이에요. 언제 와서 같이 앉아요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} people ({current} of {required})"
+msgstr "{required}명이 앉을 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree ({current} of {required})"
+msgstr "나무 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} cells of green ({current} of {required})"
+msgstr "초록 {required}칸 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Everything stands safely"
+msgstr "모두 안전하게 서 있기"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} flower beds ({current} of {required})"
+msgstr "꽃밭 {required}개 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Lunch in the Open"
+msgstr "야외에서 먹는 점심"
+
+#. the problem of the residents, two short sentences
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and"
+" a street lamp for the dark winter days."
+msgstr "프리야는 아침 내내 빵을 구워요. 점심은 밖에서 먹고 싶대요. 두 사람이 앉을 탁자와, 어두운 겨울날을 밝힐 가로등이 있으면 좋겠대요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Lunch tastes twice as good in the fresh air. Thank you!"
+msgstr "바깥에서 먹으니 점심이 두 배로 맛있어요. 고마워요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table ({current} of {required})"
+msgstr "탁자 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A street lamp ({current} of {required})"
+msgstr "가로등 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree for shade ({current} of {required})"
+msgstr "그늘을 만들 나무 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Wall Against the Wind"
+msgstr "바람막이 벽"
+
+#. the problem of the residents, two short sentences
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Mei loves to read on the meadow, but the wind blows the pages about. A wall with a bench in front "
+"of it, on the side of the path, would keep the wind off."
+msgstr "메이는 풀밭에서 책 읽기를 좋아하는데, 바람에 책장이 자꾸 넘어가요. 길가에 벽을 세우고 그 앞에 벤치를 두면 바람을 막을 수 있어요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Not a single page blew away today. Thank you!"
+msgstr "오늘은 책장이 한 장도 날아가지 않았어요. 고마워요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A wall ({current} of {required})"
+msgstr "벽 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid "A Shed for the Tools"
+msgstr "공구 창고"
+
+#. the problem of the residents, two short sentences
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Sam keeps the street's garden tools under an old tarp, and the rain gets in. Two walls with a roof"
+" across their tops would make a dry shed."
+msgstr "샘은 거리의 정원 공구를 낡은 방수포 밑에 두는데, 비가 새어 들어와요. 벽 두 개 위에 지붕을 걸치면 비를 피할 창고가 돼요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid "The tools stay dry now, even in a storm. Thank you!"
+msgstr "이제 폭풍이 와도 공구가 젖지 않아요. 고마워요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed shed at least 2 cells wide ({current} of {required})"
+msgstr "너비 2칸 이상의 닫힌 창고 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Hut with a Door"
+msgstr "문 달린 오두막"
+
+#. the problem of the residents, two short sentences
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Maya would like a little hut to paint in, with a chair and a lamp inside and a door to walk in. A "
+"short wall goes on top of the door, and the chair and the lamp go in before the roof."
+msgstr "마야는 그림 그릴 작은 오두막을 원해요. 안에는 의자와 램프, 드나들 문이 있어야 해요. 문 위에는 짧은 벽을 올리고, 지붕을 덮기 전에 의자와 램프를 넣으세요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A hut of my own to paint in. I could not be happier!"
+msgstr "그림 그릴 나만의 오두막이라니, 더할 나위 없이 행복해요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed hut at least 2 cells wide, with a door ({current} of {required})"
+msgstr "너비 2칸 이상, 문이 있는 닫힌 오두막 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A seat inside ({current} of {required})"
+msgstr "실내 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp inside ({current} of {required})"
+msgstr "실내 램프 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the hut ({current} of {required})"
+msgstr "오두막 창문 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Room to Sleep by Day"
+msgstr "낮에 잠자는 방"
+
+#. the problem of the residents, two short sentences
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and"
+" a lamp, behind a door."
+msgstr "파티마는 밤에 일해서 낮에 잠잘 조용한 방이 필요해요. 문 안쪽에 침대와 의자, 램프가 있는 방이요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid "For the first time in years, I slept through the whole day. Thank you!"
+msgstr "몇 년 만에 처음으로 낮 내내 푹 잤어요. 고마워요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 3 cells wide, with a door ({current} of {required})"
+msgstr "너비 3칸 이상, 문이 있는 닫힌 방 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bed inside ({current} of {required})"
+msgstr "실내 침대 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the room ({current} of {required})"
+msgstr "방 창문 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree outside ({current} of {required})"
+msgstr "바깥 나무 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Small Home with a Kitchen"
+msgstr "부엌 딸린 작은 집"
+
+#. the problem of the residents, two short sentences
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+"and a kitchen sink, all in one room."
+msgstr "유키는 이웃에게 요리해 주는 걸 좋아해요. 침대, 탁자와 자리, 가스레인지와 싱크대가 모두 한 방에 있는 작은 집이 필요해요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Come over tonight: the first dinner from my new kitchen is for all of us!"
+msgstr "오늘 밤 놀러 오세요. 새 부엌에서 만든 첫 저녁은 우리 모두를 위한 거예요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 4 cells wide, with a door ({current} of {required})"
+msgstr "너비 4칸 이상, 문이 있는 닫힌 방 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table inside ({current} of {required})"
+msgstr "실내 탁자 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A stove inside ({current} of {required})"
+msgstr "실내 가스레인지 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A kitchen sink inside ({current} of {required})"
+msgstr "실내 싱크대 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} windows to the room ({current} of {required})"
+msgstr "방 창문 {required}개 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench and green outside ({current} of {required})"
+msgstr "바깥 벤치와 초록 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench outside ({current} of {required})"
+msgstr "바깥 벤치 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Bedroom and a Washroom"
+msgstr "침실과 화장실"
+
+#. the problem of the residents, two short sentences
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
+"a door of its own, a little washroom with a toilet and a washbasin. A wall with a door between "
+"them makes two rooms of one."
+msgstr ""
+"올가는 씻으려고 아침마다 마당을 건너가야 해요. 침대가 있는 침실과, 따로 문이 달린 작은 화장실(변기와 세면대)이 있으면 좋겠대요. 사이에 문 달린 벽을 세우면 방 하나가 "
+"둘이 돼요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid "No more crossing the yard in my slippers. Thank you!"
+msgstr "이제 슬리퍼 끌고 마당을 건널 일이 없어요. 고마워요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid ""
+"A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+" a washbasin ({current} of {required})"
+msgstr "침대가 있는 너비 3칸 이상의 침실, 변기와 세면대가 있는 너비 2칸 이상의 화장실 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp in each of the two rooms ({current} of {required})"
+msgstr "두 방에 램프 하나씩 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid "A Lookout for the Birds"
+msgstr "새를 보는 전망대"
+
+#. the problem of the residents, two short sentences
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Kofi watches the birds over the meadow and would love a lookout one storey up, with seats for two."
+" A floor laid across the tops of two walls makes the platform, and a ladder leads up to it."
+msgstr "코피는 풀밭 위를 나는 새를 지켜봐요. 한 층 높이에 두 사람이 앉을 전망대가 있으면 좋겠대요. 벽 두 개 위에 바닥을 걸치면 발판이 되고, 사다리로 올라가요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid "This morning I saw a kingfisher from up here. Come and look!"
+msgstr "오늘 아침 여기서 물총새를 봤어요. 와서 보세요!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the lookout"
+msgstr "전망대"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} people up on the lookout ({current} of {required})"
+msgstr "전망대 위 {required}명이 앉을 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp up on the lookout ({current} of {required})"
+msgstr "전망대 위 램프 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree beside the lookout ({current} of {required})"
+msgstr "전망대 옆 나무 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Bedroom Upstairs"
+msgstr "위층 침실"
+
+#. the problem of the residents, two short sentences
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Lucía teaches the cello and would love to sleep above her lessons: a house of two storeys with a "
+"seat downstairs and, on a floor across the walls, a bedroom with a bed. Stairs lead up inside the "
+"house."
+msgstr ""
+"루시아는 첼로를 가르치는데, 수업하는 곳 위에서 자고 싶대요. 아래층에는 자리가, 벽 위에 걸친 바닥에는 침대 놓인 침실이 있는 2층 집이요. 계단은 집 안에서 위로 이어져요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid "My students play downstairs, and upstairs I sleep like a baby. Thank you!"
+msgstr "아래층에선 학생들이 연주하고, 위층에선 제가 아기처럼 푹 자요. 고마워요!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "upstairs"
+msgstr "위층"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "downstairs"
+msgstr "아래층"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bedroom at least 3 cells wide ({current} of {required})"
+msgstr "너비 3칸 이상의 침실 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bed upstairs, inside ({current} of {required})"
+msgstr "위층 실내 침대 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A seat downstairs, inside ({current} of {required})"
+msgstr "아래층 실내 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window upstairs ({current} of {required})"
+msgstr "위층 창문 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp upstairs, inside ({current} of {required})"
+msgstr "위층 실내 램프 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid "Two Bedrooms for the Summer"
+msgstr "여름을 위한 침실 두 개"
+
+#. the problem of the residents, two short sentences
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Nikola's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
+"table with seats for three, where everyone eats together. The big plot has room for it: side by "
+"side, or one above the other."
+msgstr ""
+"니콜라의 손주들이 여름 내내 놀러 와요. 침대가 하나씩 있는 침실 두 개와, 다 같이 밥 먹을 세 사람 자리의 탁자가 필요해요. 넓은 부지라 자리는 충분해요. 나란히 지어도, "
+"위아래로 지어도 돼요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid "The children have arrived, and everyone has a bed. What a summer this will be!"
+msgstr "아이들이 왔고, 모두 침대가 있어요. 멋진 여름이 될 거예요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Two bedrooms at least 3 cells wide, each with a bed ({current} of {required})"
+msgstr "침대가 하나씩 있는 너비 3칸 이상의 침실 두 개 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} inside ({current} of {required})"
+msgstr "실내 {required}명 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp in each bedroom ({current} of {required})"
+msgstr "침실마다 램프 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree and green outside ({current} of {required})"
+msgstr "바깥 나무와 초록 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The First Home"
+msgstr "첫 번째 집"
+
+#. the problem of the residents, two short sentences
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Tomás and Amina need a weatherproof home: somewhere to sleep, cook, eat, wash and use the toilet, "
+"all under one roof. One storey or two: it is up to you."
+msgstr "토마스와 아미나에게는 비바람을 막는 집이 필요해요. 자고, 요리하고, 먹고, 씻고, 화장실도 쓸 수 있게 모두 한 지붕 아래요. 1층이든 2층이든 마음대로 하세요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A home of our own, and it is dry and warm. Thank you!"
+msgstr "비 안 새고 따뜻한 우리 집이 생겼어요. 고마워요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 4 cells wide, with a way in ({current} of {required})"
+msgstr "너비 4칸 이상, 들어갈 길이 있는 닫힌 방 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Beds for {required} indoors, within reach ({current} of {required})"
+msgstr "갈 수 있는 실내 침대 {required}명분 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table indoors ({current} of {required})"
+msgstr "실내 탁자 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} indoors ({current} of {required})"
+msgstr "실내 {required}명 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A stove indoors ({current} of {required})"
+msgstr "실내 가스레인지 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A washbasin indoors ({current} of {required})"
+msgstr "실내 세면대 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A toilet indoors ({current} of {required})"
+msgstr "실내 변기 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Two separate bedrooms ({current} of {required})"
+msgstr "따로 떨어진 침실 두 개 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} windows to the rooms ({current} of {required})"
+msgstr "방 창문 {required}개 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Garden for Everyone"
+msgstr "모두의 정원"
+
+#. the problem of the residents, two short sentences
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Leo and Ida would like a garden for the whole neighbourhood, with seats, trees and plenty of "
+"green, that everyone can walk to."
+msgstr "레오와 이다는 온 동네를 위한 정원을 원해요. 자리와 나무, 초록이 넉넉하고 누구나 걸어서 갈 수 있는 곳이요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The neighbours already meet here every evening!"
+msgstr "이웃들이 벌써 저녁마다 여기서 만나요!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the garden"
+msgstr "정원"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the west"
+msgstr "서쪽"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the east"
+msgstr "동쪽"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} trees ({current} of {required})"
+msgstr "나무 {required}그루 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Everyone can walk into the garden"
+msgstr "누구나 걸어서 정원에 들어가기"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the west and in the east ({current} of {required})"
+msgstr "서쪽과 동쪽의 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the west ({current} of {required})"
+msgstr "서쪽 자리 ({current}/{required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the east ({current} of {required})"
+msgstr "동쪽 자리 ({current}/{required})"
+
+#. the title of a project, a few words
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The Neighbourhood Workshop"
+msgstr "동네 공방"
+
+#. the problem of the residents, two short sentences
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Karim and Noor want a workshop where neighbours repair and make things together: two rooms, each "
+"with a table, a seat and a lamp."
+msgstr "카림과 누르는 이웃들이 함께 고치고 만드는 공방을 원해요. 방 두 개에 각각 탁자, 자리, 램프가 있어야 해요."
+
+#. what the residents say after moving in, one or two short sentences
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Two rooms full of ideas. We will fix the whole street's bicycles here!"
+msgstr "아이디어 가득한 방이 두 개나! 여기서 온 동네 자전거를 다 고칠 거예요!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Two rooms at least 3 cells wide, each with a table, a seat and a lamp ({current} of {required})"
+msgstr "탁자, 자리, 램프가 하나씩 있는 너비 3칸 이상의 방 두 개 ({current}/{required})"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Structure"
+msgstr "구조"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Access"
+msgstr "통로"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Furniture"
+msgstr "가구"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Utilities"
+msgstr "설비"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Nature"
+msgstr "자연"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Recreation"
+msgstr "휴식"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Tools"
+msgstr "도구"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden floor"
+msgstr "나무 바닥"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A floor of 2 cells; people walk on it. Rests on walls or beams."
+msgstr "2칸짜리 바닥. 사람이 걸어 다녀요. 벽이나 들보 위에 얹어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden wall"
+msgstr "나무 벽"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wall one storey (6 cells) high; keeps the weather out."
+msgstr "한 층(6칸) 높이의 벽. 비바람을 막아요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Short wall"
+msgstr "짧은 벽"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wall of 2 cells, e.g., above a door."
+msgstr "2칸짜리 벽. 예를 들어 문 위에 써요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Flat roof"
+msgstr "평지붕"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A roof of 2 cells; keeps the weather out. Rests on walls or beams."
+msgstr "2칸짜리 지붕. 비바람을 막아요. 벽이나 들보 위에 얹어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden door"
+msgstr "나무 문"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A door of 4 cells; closed against the weather, open for people."
+msgstr "4칸짜리 문. 비바람은 막고, 사람은 드나들어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Back wall"
+msgstr "뒷벽"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "The wall at the back of a room (2 × 6 cells), for the look."
+msgstr "방 뒤쪽의 벽(2 × 6칸). 보기 좋으라고 있어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Window"
+msgstr "창문"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A window (2 × 2 cells) over the back wall; brings daylight."
+msgstr "뒷벽 위에 다는 창문(2 × 2칸). 햇빛이 들어와요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stairs"
+msgstr "계단"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Stairs up one storey (6 × 6 cells). They need a floor at the top."
+msgstr "한 층 올라가는 계단(6 × 6칸). 위쪽에 바닥이 있어야 해요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bed"
+msgstr "침대"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bed for one person."
+msgstr "한 사람용 침대."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Table"
+msgstr "탁자"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A table."
+msgstr "탁자."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Chair"
+msgstr "의자"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A seat for one."
+msgstr "한 사람이 앉는 자리."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Kitchen sink"
+msgstr "싱크대"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sink for washing up."
+msgstr "설거지하는 싱크대."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Washbasin"
+msgstr "세면대"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A basin for washing hands and face."
+msgstr "손과 얼굴을 씻는 세면대."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Toilet"
+msgstr "변기"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A toilet."
+msgstr "변기."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stove"
+msgstr "가스레인지"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A stove for cooking."
+msgstr "요리하는 가스레인지."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Lamp"
+msgstr "램프"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A small lamp, for the floor or a table."
+msgstr "바닥이나 탁자에 두는 작은 램프."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Street lamp"
+msgstr "가로등"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A lamp on a tall post, to light a garden or a path outside."
+msgstr "높은 기둥 위의 등. 바깥 정원이나 길을 밝혀요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bench"
+msgstr "벤치"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bench for two."
+msgstr "두 사람용 벤치."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Flower bed"
+msgstr "꽃밭"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Flowers on 2 cells."
+msgstr "2칸에 핀 꽃."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Small tree"
+msgstr "작은 나무"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A young tree giving shade."
+msgstr "그늘을 드리우는 어린 나무."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Grass"
+msgstr "잔디"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Grass on 2 cells of ground."
+msgstr "땅 2칸을 덮는 잔디."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Ladder"
+msgstr "사다리"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A ladder up one storey."
+msgstr "한 층 올라가는 사다리."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden beam"
+msgstr "나무 들보"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A beam of 4 cells; carries floors and roofs, fixed to a wall or on support."
+msgstr "4칸짜리 들보. 바닥과 지붕을 받쳐요. 벽에 고정하거나 받침 위에 놓아요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stone wall"
+msgstr "돌벽"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sturdy stone wall one storey high."
+msgstr "한 층 높이의 튼튼한 돌벽."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Large window"
+msgstr "큰 창문"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wide window (4 × 2 cells)."
+msgstr "넓은 창문(4 × 2칸)."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Large tree"
+msgstr "큰 나무"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A grown tree with a wide crown."
+msgstr "가지가 넓게 퍼진 다 자란 나무."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Sofa"
+msgstr "소파"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A comfortable seat for three."
+msgstr "세 사람이 앉는 편한 자리."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Steel beam"
+msgstr "강철 들보"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A long beam of 6 cells."
+msgstr "6칸짜리 긴 들보."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Workbench"
+msgstr "작업대"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sturdy table for work."
+msgstr "일할 때 쓰는 튼튼한 탁자."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Double bed"
+msgstr "2인용 침대"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bed for two people."
+msgstr "두 사람용 침대."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Little kitchen"
+msgstr "작은 부엌"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A stove and a sink in one."
+msgstr "가스레인지와 싱크대를 하나로 합쳤어요."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bathtub"
+msgstr "욕조"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bathtub to wash in."
+msgstr "몸을 씻는 욕조."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bunk bed"
+msgstr "2층 침대"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Two beds, one above the other."
+msgstr "위아래로 겹친 침대 두 개."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Vera"
+msgstr "베라"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/residents.json
+#, fuzzy
+msgid "Tomás"
+msgstr "토마스"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Amina"
+msgstr "아미나"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
+#: data/residents.json
+#, fuzzy
+msgid "Leo"
+msgstr "레오"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Ida"
+msgstr "이다"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
+#: data/residents.json
+#, fuzzy
+msgid "Karim"
+msgstr "카림"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Noor"
+msgstr "누르"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Priya"
+msgstr "프리야"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Mei"
+msgstr "메이"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Yuki"
+msgstr "유키"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
+#: data/residents.json
+#, fuzzy
+msgid "Sam"
+msgstr "샘"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Maya"
+msgstr "마야"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Fatima"
+msgstr "파티마"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Olga"
+msgstr "올가"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
+#: data/residents.json
+#, fuzzy
+msgid "Kofi"
+msgstr "코피"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Lucía"
+msgstr "루시아"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
+#: data/residents.json
+#, fuzzy
+msgid "Nikola"
+msgstr "니콜라"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/sites.json
+#, fuzzy
+msgid "The meadow"
+msgstr "풀밭"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/sites.json
+#, fuzzy
+msgid "The flat plot"
+msgstr "평평한 부지"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden floor"
+msgstr "eul=나무 바닥을|i=나무 바닥이|eun=나무 바닥은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden wall"
+msgstr "eul=나무 벽을|i=나무 벽이|eun=나무 벽은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Short wall"
+msgstr "eul=짧은 벽을|i=짧은 벽이|eun=짧은 벽은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Flat roof"
+msgstr "eul=평지붕을|i=평지붕이|eun=평지붕은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden door"
+msgstr "eul=나무 문을|i=나무 문이|eun=나무 문은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Back wall"
+msgstr "eul=뒷벽을|i=뒷벽이|eun=뒷벽은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Window"
+msgstr "eul=창문을|i=창문이|eun=창문은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stairs"
+msgstr "eul=계단을|i=계단이|eun=계단은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bed"
+msgstr "eul=침대를|i=침대가|eun=침대는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Table"
+msgstr "eul=탁자를|i=탁자가|eun=탁자는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Chair"
+msgstr "eul=의자를|i=의자가|eun=의자는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Kitchen sink"
+msgstr "eul=싱크대를|i=싱크대가|eun=싱크대는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Washbasin"
+msgstr "eul=세면대를|i=세면대가|eun=세면대는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Toilet"
+msgstr "eul=변기를|i=변기가|eun=변기는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stove"
+msgstr "eul=가스레인지를|i=가스레인지가|eun=가스레인지는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Lamp"
+msgstr "eul=램프를|i=램프가|eun=램프는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Street lamp"
+msgstr "eul=가로등을|i=가로등이|eun=가로등은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bench"
+msgstr "eul=벤치를|i=벤치가|eun=벤치는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Flower bed"
+msgstr "eul=꽃밭을|i=꽃밭이|eun=꽃밭은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Small tree"
+msgstr "eul=작은 나무를|i=작은 나무가|eun=작은 나무는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Grass"
+msgstr "eul=잔디를|i=잔디가|eun=잔디는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Ladder"
+msgstr "eul=사다리를|i=사다리가|eun=사다리는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden beam"
+msgstr "eul=나무 들보를|i=나무 들보가|eun=나무 들보는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stone wall"
+msgstr "eul=돌벽을|i=돌벽이|eun=돌벽은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Large window"
+msgstr "eul=큰 창문을|i=큰 창문이|eun=큰 창문은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Large tree"
+msgstr "eul=큰 나무를|i=큰 나무가|eun=큰 나무는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Sofa"
+msgstr "eul=소파를|i=소파가|eun=소파는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Steel beam"
+msgstr "eul=강철 들보를|i=강철 들보가|eun=강철 들보는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Workbench"
+msgstr "eul=작업대를|i=작업대가|eun=작업대는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Double bed"
+msgstr "eul=2인용 침대를|i=2인용 침대가|eun=2인용 침대는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Little kitchen"
+msgstr "eul=작은 부엌을|i=작은 부엌이|eun=작은 부엌은"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bathtub"
+msgstr "eul=욕조를|i=욕조가|eun=욕조는"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bunk bed"
+msgstr "eul=2층 침대를|i=2층 침대가|eun=2층 침대는"
+
+#, fuzzy
+#~ msgid "Fatima gave you a double bed: from now on, it waits in the yard wherever beds are given."
+#~ msgstr "파티마가 2인용 침대를 주었어요. 이제부터 침대가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#, fuzzy
+#~ msgid ""
+#~ "Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+#~ "sinks are given."
+#~ msgstr "올가가 어머니 집에 있던 낡은 욕조를 주었어요. 이제부터 개수대가 나오는 곳이면 어디서든 자재 마당에서 기다려요."
+
+#, fuzzy
+#~ msgid "A Room for the Night"
+#~ msgstr "낮에 잠잘 방"
+
+#, fuzzy
+#~ msgid ""
+#~ "Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+#~ "and a sink, all in one room."
+#~ msgstr "유키는 이웃에게 요리해 주는 걸 좋아해요. 침대, 탁자와 자리, 레인지와 개수대가 모두 한 방에 있는 작은 집이 필요해요."
+
+#, fuzzy
+#~ msgid "A sink inside ({current} of {required})"
+#~ msgstr "실내 개수대 ({current}/{required})"
+
+#, fuzzy
+#~ msgid ""
+#~ "Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
+#~ "a door of its own, a little washroom with a toilet and a sink. A wall with a door between them "
+#~ "makes two rooms of one."
+#~ msgstr ""
+#~ "올가는 씻으려고 아침마다 마당을 건너가야 해요. 침대가 있는 침실과, 따로 문이 달린 작은 화장실(변기와 개수대)이 있으면 좋겠대요. 사이에 문 달린 벽을 세우면 방 하나가 "
+#~ "둘이 돼요."
+
+#, fuzzy
+#~ msgid ""
+#~ "A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+#~ " a sink ({current} of {required})"
+#~ msgstr "침대가 있는 너비 3칸 이상의 침실, 변기와 개수대가 있는 너비 2칸 이상의 화장실 ({current}/{required})"
+
+#, fuzzy
+#~ msgid "A sink indoors ({current} of {required})"
+#~ msgstr "실내 개수대 ({current}/{required})"
+
+#, fuzzy
+#~ msgid "Sink"
+#~ msgstr "개수대"
+
+#, fuzzy
+#~ msgid "A sink for washing."
+#~ msgstr "물로 씻는 개수대."

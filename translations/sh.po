@@ -1,0 +1,2950 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Baugenossen\n"
+"Language: sh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your journeyman's book"
+msgstr "Tvoja kalfina knjižica"
+
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#, fuzzy
+msgid "Back"
+msgstr "Nazad"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your title: {title}"
+msgstr "Tvoje zvanje: {title}"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{count} {count|stamp|stamps} in your book."
+msgstr "U knjižici imaš {count} {count|pečat|pečata|pečata}."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "You hold the highest title of the cooperative."
+msgstr "Imaš najviše zvanje u zadruzi."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "Your book keeps a stamp for every project you built and every wish that came true."
+msgstr ""
+"U tvojoj knjižici stoji pečat za svaku gradnju koju si {builder|završio|završila} i za svaku "
+"ispunjenu želju."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "There are no stamps in your book yet."
+msgstr "U tvojoj knjižici još nema pečata."
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{project}: {fulfilled} of {wishes} {wishes|wish|wishes}"
+msgstr "{project}: {fulfilled} od {wishes} {wishes|želje|želje|želja}"
+
+#: scenes/book/book.gd
+#, fuzzy
+msgid "{name}: {amount} {amount|thank you|thank-yous}"
+msgstr "{name}: {amount} {amount|put|puta|puta} hvala"
+
+#: scenes/build_site/build_hud.gd
+#, fuzzy
+msgid "Pause"
+msgstr "Pauza"
+
+#: scenes/build_site/build_hud.gd
+#, fuzzy
+msgid "Checklist"
+msgstr "Potrebe"
+
+#: scenes/build_site/build_hud.gd scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Wishes"
+msgstr "Želje"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Paused"
+msgstr "Pauza"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Review"
+msgstr "Pregled"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Some needs are still open; you can keep building as long as you like."
+msgstr "Neke potrebe još nisu ispunjene; gradi koliko god želiš."
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Solved!"
+msgstr "Riješeno!"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "Hurrah!"
+msgstr "Hura!"
+
+#: scenes/build_site/build_overlays.gd
+#, fuzzy
+msgid "The next level starts in {seconds} {seconds|second|seconds}."
+msgstr "Sljedeća gradnja počinje za {seconds} {seconds|sekundu|sekunde|sekundi}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to grab {part}."
+msgstr "Spusti se i uhvati {part@acc}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to lift {part} up again."
+msgstr "Spusti se i opet podigni {part@acc}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Go down to give {part} back to the yard."
+msgstr "Spusti se i vrati {part@acc} u skladište."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "{part} lands here: go down to put it there."
+msgstr "Ovdje ima mjesta za {part@acc}: spusti se i odloži."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Lean over a part in the yard on the left, then go down to grab it."
+msgstr "Nagni se iznad dijela u skladištu lijevo, pa se spusti i uhvati ga."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Carry {part} over the site, then go down to put it there."
+msgstr "Prenesi {part@acc} preko gradilišta, pa se spusti i odloži."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Carrying: {part}"
+msgstr "Na kuki: {part}"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "The empty hook"
+msgstr "Prazna kuka"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Body: {tracking}"
+msgstr "Tijelo: {tracking}"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "Starting the camera…"
+msgstr "Pokrećem kameru…"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "No camera"
+msgstr "Nema kamere"
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "The cooperative calls you {title} now."
+msgstr "Zadruga te sada zove: {title}."
+
+#: scenes/build_site/build_site.gd
+#, fuzzy
+msgid "{count} new {count|stamp|stamps} in your journeyman's book."
+msgstr "{count} {count|novi pečat|nova pečata|novih pečata} u tvojoj kalfinoj knjižici."
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "The cooperative's projects"
+msgstr "Projekti zadruge"
+
+#: scenes/city_map/city_map.gd scenes/office/office.gd
+#, fuzzy
+msgid "Your office"
+msgstr "Tvoj kutak"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Save and exit"
+msgstr "Sačuvaj i izađi"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Asked by {names}"
+msgstr "Na molbu: {names}"
+
+#: scenes/city_map/city_map.gd
+#, fuzzy
+msgid "Opens after: {missions}"
+msgstr "Otvara se nakon: {missions}"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "1/2: A push-up, done right"
+msgstr "1/2: Sklek, kako treba"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Hello, builder! Let's learn the push-up."
+msgstr "Zdravo, {builder|graditelju|graditeljice}! Naučimo sklek."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Kneel and put your hands on the floor, a bit wider than your shoulders."
+msgstr "Klekni i stavi ruke na pod, malo šire od ramena."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "On your knees, it is easier."
+msgstr "Na koljenima je lakše."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "On your toes, it is harder. Both are good."
+msgstr "Na prstima je teže. I jedno i drugo je dobro."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Keep your body straight, like a plank."
+msgstr "Drži tijelo ravno, kao dasku."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Look at the floor, a little ahead of your hands."
+msgstr "Gledaj u pod, malo ispred ruku."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Bend your elbows slowly, down towards the floor..."
+msgstr "Polako savij laktove, prema podu..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...and push yourself back up."
+msgstr "...i odgurni se natrag gore."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't let your hips sag..."
+msgstr "Ne daj da ti kukovi propadnu..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...keep your body straight."
+msgstr "...drži tijelo ravno."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't stick your bottom up..."
+msgstr "Ne diži stražnjicu..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...keep it in line with your back."
+msgstr "...drži je u liniji s leđima."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Don't let your head hang..."
+msgstr "Ne puštaj da ti glava visi..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...look a little ahead of your hands."
+msgstr "...gledaj malo ispred ruku."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Rest whenever you like. Go slowly, and do as many as feel good."
+msgstr "Odmori se kad god želiš. Polako, i napravi koliko ti odgovara."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Not fast and jerky..."
+msgstr "Ne brzo i trzavo..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...but slowly and calmly."
+msgstr "...nego polako i mirno."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "2/2: How you move the crane"
+msgstr "2/2: Kako upravljaš kranom"
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "This is you, as the camera sees you."
+msgstr "Ovo si ti, kako te vidi kamera."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "The yellow dot sits between your shoulders."
+msgstr "Žuti kružić je između tvojih ramena."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to the left, and the hook goes left."
+msgstr "Nagni se lijevo, i kuka ide lijevo."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Hold still in the middle, and the hook stops."
+msgstr "Miruj u sredini, i kuka stane."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to the right, and the hook goes right."
+msgstr "Nagni se desno, i kuka ide desno."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean until the hook is above the bench in the yard."
+msgstr "Nagni se dok kuka ne dođe iznad klupe u skladištu."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Go down, and the hook goes down: it takes what it touches."
+msgstr "Spusti se, i kuka se spušta: uzima ono što dotakne."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Push up, and the hook lifts it."
+msgstr "Odgurni se gore, i kuka je podiže."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Lean to carry it over the site..."
+msgstr "Nagni se da je preneseš preko gradilišta..."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "...and go down to put it where you like."
+msgstr "...i spusti se da je odložiš gdje želiš."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Need a break? Just get up: the game waits."
+msgstr "Treba ti pauza? Samo ustani: igra čeka."
+
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Back on your hands, and the game goes on by itself."
+msgstr "Vrati se na ruke, i igra sama nastavlja."
+
+#. a button, at most 20 characters
+#: scenes/instruction/instruction.gd
+#, fuzzy
+msgid "Skip"
+msgstr "Preskoči"
+
+#: scenes/main_menu/credits.gd scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Credits"
+msgstr "Autori"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "A City Built Together"
+msgstr "Grad koji gradimo zajedno"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Continue"
+msgstr "Nastavi"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "New game"
+msgstr "Nova igra"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "How to play"
+msgstr "Kako se igra"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Quit"
+msgstr "Izlaz"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your book"
+msgstr "Tvoja knjižica"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The thank-you notes on your board"
+msgstr "Poruke zahvale na tvojoj ploči"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your board is still empty: there are no cards yet."
+msgstr "Tvoja ploča je još prazna: još nema kartica."
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Older notes"
+msgstr "Starije poruke"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Newer notes"
+msgstr "Novije poruke"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Page {page} of {pages}"
+msgstr "Stranica {page} od {pages}"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "The gifts on your shelf"
+msgstr "Pokloni na tvojoj polici"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Your shelf is still empty."
+msgstr "Tvoja polica je još prazna."
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Previous gifts"
+msgstr "Prethodni pokloni"
+
+#: scenes/office/office.gd
+#, fuzzy
+msgid "Next gifts"
+msgstr "Sljedeći pokloni"
+
+#: scenes/session/game.gd
+#, fuzzy
+msgid "Quit the game?"
+msgstr "Izaći iz igre?"
+
+#: scenes/session/game.gd
+#, fuzzy
+msgid "Press Esc again to quit."
+msgstr "Pritisni Esc još jednom za izlaz."
+
+#. the signature of a resident under their thank-you note or on their gift
+#: scenes/ui/keepsakes.gd
+#, fuzzy
+msgid "— {name}"
+msgstr "— {name}"
+
+#. message ERROR_NO_LANDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Nothing to land on below the hook: move it over the ground or a floor."
+msgstr "Ispod kuke nema oslonca: dovedi je iznad tla ili poda."
+
+#. message PAUSE_BODY_RESUME_HINT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "To go on, hold your posture, then do a push-up, or press P."
+msgstr "Za nastavak zadrži položaj, pa napravi sklek, ili pritisni P."
+
+#. message CREDITS_TEXT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"Baugenossen is made by Dinamika Games and its contributors, under the MIT License.\n"
+"\n"
+"Made with Godot Engine. The body tracking uses RTMO and RTMPose by OpenMMLab (Apache License 2.0) through ONNX Runtime (MIT); the camera runs only on this computer and nothing is recorded or sent.\n"
+"\n"
+"The pictures were painted for this game with ChatGPT (OpenAI) from our prompts. The residents write in the fonts Caveat, Bad Script, Shantell Sans and Pangolin (SIL Open Font License). See THIRD_PARTY_NOTICES.md for all the licenses."
+msgstr ""
+"Baugenossen izrađuju Dinamika Games i svi koji mu doprinose, pod licencom MIT.\n"
+"\n"
+"Napravljeno u Godot Engineu. Praćenje tijela koristi RTMO i RTMPose tima OpenMMLab (Apache License 2.0) preko ONNX Runtimea (MIT); kamera radi samo na ovom uređaju i ništa se ne snima niti šalje.\n"
+"\n"
+"Slike su za ovu igru naslikane uz ChatGPT (OpenAI) prema našim uputama. Stanari pišu fontovima Caveat, Bad Script, Shantell Sans i Pangolin (SIL Open Font License). Sve licence su u THIRD_PARTY_NOTICES.md."
+
+#. message CITY_CONTINUE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Continue building"
+msgstr "Nastavi gradnju"
+
+#. message CITY_REPLAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Play again"
+msgstr "Igraj opet"
+
+#. message CITY_START
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Start"
+msgstr "Počni"
+
+#. message LIST_SEPARATOR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ", "
+msgstr ", "
+
+#. message CREATE_LOOK_CLOTHING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Clothes"
+msgstr "Odjeća"
+
+#. message CREATE_LOOK_HAIR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hair"
+msgstr "Kosa"
+
+#. message CREATE_LOOK_SKIN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Skin"
+msgstr "Koža"
+
+#. message ERROR_CANNOT_MIRROR
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} can not be mirrored."
+msgstr "Nije moguće preslikati {part@acc}."
+
+#. message ERROR_CROSSES_PART
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "It would cut through another part."
+msgstr "Prolazi kroz drugi dio."
+
+#. message ERROR_DOORWAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Keep the doorway free: people walk through the door here."
+msgstr "Ostavi vrata slobodna: ovuda ljudi prolaze."
+
+#. message ERROR_NOTHING_THERE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "There is nothing to pick here."
+msgstr "Ovdje nema ničega."
+
+#. message ERROR_NOT_OFFERED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "This project does not use {part}."
+msgstr "Ova gradnja ne koristi {part@acc}."
+
+#. message ERROR_OUT_OF_BOUNDS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} does not fit on the site here."
+msgstr "Ovdje na gradilištu nema mjesta za {part@acc}."
+
+#. message ERROR_OVERHANG
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "overhangs more than 2 cells; finish it with a wall or a beam below."
+msgstr "strši više od 2 polja; ispod dodaj zid ili gredu."
+
+#. message ERROR_OVERLAP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Something is already there."
+msgstr "Tu već nešto stoji."
+
+#. message ERROR_OVERWEIGHT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} weighs {mass}; your crane lifts {capacity}."
+msgstr "Težina {part@gen} je {mass}; tvoj kran diže najviše {capacity}."
+
+#. message ERROR_PROTECTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "This part belongs to the site and stays."
+msgstr "Ovaj dio pripada gradilištu i ostaje."
+
+#. message ERROR_TOP_LANDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the stairs need a floor at their top landing."
+msgstr "stepenicama na vrhu treba pod."
+
+#. message ERROR_UNKNOWN_PART
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Unknown part."
+msgstr "Nepoznat dio."
+
+#. message ERROR_UNSUPPORTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "{part} needs support: put it on the ground, a floor, a wall or a beam."
+msgstr "Nema oslonca za {part@acc}: postavi na tlo, pod, zid ili gredu."
+
+#. message HINT_DISTINCT_ROOMS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "each needs a room of its own"
+msgstr "svakom treba posebna soba"
+
+#. message HINT_MORE_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "more green is needed: lay more grass or flower beds"
+msgstr "treba više zelenila: dodaj travu ili cvjetnjake"
+
+#. message HINT_MORE_ROOMS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "another closed room is needed: divide a room with a wall, or build one more"
+msgstr "treba još jedna zatvorena soba: podijeli sobu zidom ili sagradi još jednu"
+
+#. message HINT_MUST_STAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a part of the site which must stay is gone"
+msgstr "nema dijela gradilišta koji mora ostati"
+
+#. message HINT_NONE_PLACED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nothing placed yet: bring one from the yard"
+msgstr "još ništa nije postavljeno: donesi iz skladišta"
+
+#. message HINT_NOT_ENOUGH
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "not enough yet: bring more from the yard"
+msgstr "još nije dovoljno: donesi još iz skladišta"
+
+#. message HINT_NOT_INDOORS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it must be inside a closed room"
+msgstr "mora biti u zatvorenoj sobi"
+
+#. message HINT_NOT_IN_ZONE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it is not where this line asks for it"
+msgstr "nije na mjestu koje ovaj red traži"
+
+#. message HINT_NOT_OUTDOORS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "it must stand outside, not in a closed room"
+msgstr "mora stajati vani, ne u zatvorenoj sobi"
+
+#. message HINT_NO_GREEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "no green yet: lay grass or a flower bed"
+msgstr "još nema zelenila: dodaj travu ili cvjetnjak"
+
+#. message HINT_NO_ROOM
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "no closed room yet: close every wall and the roof"
+msgstr "još nema zatvorene sobe: zatvori sve zidove i krov"
+
+#. message HINT_NO_ROOM_TO_STAND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody has room to stand at it: keep the space free and three cells high"
+msgstr "nema mjesta da se stane uz to: ostavi prostor slobodan, tri polja visoko"
+
+#. message HINT_NO_WAY_UP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can get up there: add stairs or a ladder"
+msgstr "gore se ne može doći: dodaj stepenice ili ljestve"
+
+#. message HINT_ROOM_LACKS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room still needs this: {part}"
+msgstr "u sobi još nema {part@gen}"
+
+#. message HINT_ROOM_MISSING_THINGS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a room still lacks something"
+msgstr "jednoj sobi još nešto nedostaje"
+
+#. message HINT_ROOM_NO_ENTRANCE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room has no way in"
+msgstr "u sobu se ne može ući"
+
+#. message HINT_ROOM_TOO_NARROW
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the room is too narrow: move a wall outwards"
+msgstr "soba je preuska: odmakni zid prema van"
+
+#. message HINT_SAME_ROOM
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the things must stand together in one room"
+msgstr "stvari moraju biti zajedno u jednoj sobi"
+
+#. message HINT_TOO_HIGH
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the construction is too high"
+msgstr "gradnja je previsoka"
+
+#. message HINT_UNREACHABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can reach it: add a door, stairs or a way"
+msgstr "ne može se doći do toga: dodaj vrata, stepenice ili prolaz"
+
+#. message HINT_WALL_IN_THE_WAY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "a wall stands in the way from the entry: move it, or put a door in it"
+msgstr "zid stoji na putu od ulaza: premjesti ga ili u njega stavi vrata"
+
+#. message HINT_ZONES_NOT_CONNECTED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "the places are not connected"
+msgstr "mjesta nisu povezana"
+
+#. message HINT_ZONE_MUST_STAY_FREE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "this place must stay free"
+msgstr "ovo mjesto mora ostati slobodno"
+
+#. message HINT_ZONE_NO_GROUND
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "there is nothing to stand on there yet: lay a floor"
+msgstr "tamo još nema na čemu stajati: postavi pod"
+
+#. message HINT_ZONE_UNREACHABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "nobody can get there yet"
+msgstr "tamo se još ne može doći"
+
+#. message NEEDS_BODY_TITLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The crane listens to your body"
+msgstr "Kran sluša tvoje tijelo"
+
+#. message NEEDS_CAMERA
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The hook moves only when you move, and the camera does not work. Connect a camera and allow it."
+msgstr ""
+"Kuka se miče samo kad se ti mičeš, a kamera ne radi. Priključi kameru i dozvoli joj pristup."
+
+#. message PAUSE_RESUME
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Resume"
+msgstr "Nastavi"
+
+#. message PAUSE_SAVE_AND_LEAVE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Save and go to the projects"
+msgstr "Sačuvaj i idi na projekte"
+
+#. message PAUSE_SAVE_AND_QUIT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Save and quit"
+msgstr "Sačuvaj i izađi"
+
+#. message PAUSE_TRACKING_LOST
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The camera lost sight of you, so everything stopped. Take your time: the game goes on as soon as "
+"it sees you again."
+msgstr "Kamera te izgubila iz vida, pa je sve stalo. Ne žuri: igra se nastavlja čim te opet vidi."
+
+#. message REVIEW_BACK
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Back to building"
+msgstr "Nazad na gradnju"
+
+#. message REVIEW_COMPLETE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hand over to the residents"
+msgstr "Predaj stanarima"
+
+#. message REVIEW_RESUBMIT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Hand over again"
+msgstr "Predaj opet"
+
+#. message SAVE_ERROR_CORRUPT
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"The save is damaged and no backup could be read. It is kept as it is; a new game sets it aside."
+msgstr ""
+"Sačuvana igra je oštećena, a nijedna rezervna kopija nije čitljiva. Ostaje kakva je; nova igra je "
+"stavlja na stranu."
+
+#. message SAVE_ERROR_LOCKED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The save on disk can not be overwritten (see the message when loading)."
+msgstr "Sačuvana igra na disku ne može se prepisati (vidi poruku pri učitavanju)."
+
+#. message SAVE_ERROR_UNKNOWN_VERSION
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The save comes from a newer version of the game; it is left untouched."
+msgstr "Sačuvana igra dolazi iz novije verzije igre; ostaje netaknuta."
+
+#. message SAVE_ERROR_VERIFY
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid ""
+"Saving failed: the written file could not be read back. Your progress is still here; try again."
+msgstr ""
+"Čuvanje nije uspjelo: zapisana datoteka nije se mogla pročitati. Tvoj napredak je još tu; pokušaj "
+"opet."
+
+#. message SAVE_ERROR_WRITE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "Saving failed. Your progress is still here; try again."
+msgstr "Čuvanje nije uspjelo. Tvoj napredak je još tu; pokušaj opet."
+
+#. message SAVE_RECOVERED_FROM_BACKUP
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "The last save was damaged, so the one before it was loaded."
+msgstr "Posljednja sačuvana igra bila je oštećena, pa je učitana prethodna."
+
+#. message STATE_BUILD
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "building"
+msgstr "gradnja"
+
+#. message STATE_CALIBRATION
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "calibrating"
+msgstr "kalibracija"
+
+#. message STATE_CATALOGUE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "catalogue"
+msgstr "katalog"
+
+#. message STATE_COMPLETE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "complete"
+msgstr "završeno"
+
+#. message STATE_GESTURE_PENDING
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "gesture…"
+msgstr "gesta…"
+
+#. message STATE_PAUSED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "paused"
+msgstr "pauza"
+
+#. message STATE_REVIEW
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "review"
+msgstr "pregled"
+
+#. message STATUS_AVAILABLE
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "open"
+msgstr "otvoreno"
+
+#. message STATUS_COMPLETED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "completed"
+msgstr "završeno"
+
+#. message STATUS_IN_PROGRESS
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "in progress"
+msgstr "u izradi"
+
+#. message STATUS_LOCKED
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "not yet open"
+msgstr "još zatvoreno"
+
+#. message TRACKING_FROZEN
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "hold on…"
+msgstr "čekaj…"
+
+#. message TRACKING_LOST
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "tracking lost"
+msgstr "praćenje izgubljeno"
+
+#. message TRACKING_OK
+#: scenes/languages/texts.gd
+#, fuzzy
+msgid "tracking"
+msgstr "praćenje"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Apprentice"
+msgstr "Šegrt"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Journeyman"
+msgstr "Kalfa"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/gifts.json
+#, fuzzy
+msgid "Master builder"
+msgstr "Majstor graditelj"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A knitted cover for the hook"
+msgstr "Pletena navlaka za kuku"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Vera knitted a striped cover for the hook of your crane."
+msgstr "Vera je isplela prugastu navlaku za kuku tvog krana."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A flower for the helmet"
+msgstr "Cvijet za kacigu"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Vera is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Vera pinned a flower from her flower bed onto your helmet."
+msgstr "Vera ti je na kacigu zakačila cvijet iz svog cvjetnjaka."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Bunting on the crane"
+msgstr "Zastavice na kranu"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Tomás hung the bunting of the housewarming party on your crane."
+msgstr "Tomás je na tvoj kran objesio zastavice s proslave useljenja."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A patch on the vest"
+msgstr "Amblem na prsluku"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Amina sewed the patch of the cooperative onto your vest."
+msgstr "Amina ti je na prsluk našila amblem zadruge."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Two large windows"
+msgstr "Dva velika prozora"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Tomás is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Tomás found two large windows for you: from now on, they wait in the yard wherever windows are "
+"given."
+msgstr "Tomás ti je našao dva velika prozora: odsad čekaju u skladištu gdje god ima prozora."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A sofa for three"
+msgstr "Trosjed"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Amina is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Amina gave you her old sofa for three: from now on, it waits in the yard wherever chairs are "
+"given."
+msgstr "Amina ti je dala svoj stari trosjed: odsad čeka u skladištu gdje god ima stolica."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A flower box on the cab"
+msgstr "Cvijeće na kabini"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Ida is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Ida planted a flower box on the cab of your crane."
+msgstr "Ida ti je na kabini krana posadila sandučić cvijeća."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A large tree"
+msgstr "Veliko drvo"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Leo is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Leo raised a large tree for you: from now on, it waits in the yard wherever trees are given."
+msgstr "Leo ti je uzgojio veliko drvo: odsad čeka u skladištu gdje god ima drveća."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Three stone walls"
+msgstr "Tri kamena zida"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Karim is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Karim taught you to build stone walls: from now on, three wait in the yard wherever walls are "
+"given."
+msgstr "Karim te je naučio graditi kamene zidove: odsad tri čekaju u skladištu gdje god ima zidova."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Two steel beams"
+msgstr "Dvije čelične grede"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Noor is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Noor brought two steel beams from the old factory: from now on, they wait in the yard wherever "
+"walls are given."
+msgstr ""
+"Noor ti je donijela dvije čelične grede iz starog pogona: odsad čekaju u skladištu gdje god ima "
+"zidova."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A paper lantern on the crane"
+msgstr "Papirnati lampion na kranu"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Priya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Priya hung the paper lantern from her lunch in the open on the jib of your crane."
+msgstr "Priya je papirnati lampion sa svog ručka na otvorenom objesila na krak tvog krana."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A windsock on the crane"
+msgstr "Vjetrokaz na kranu"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Mei is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Mei tied a striped windsock to the end of your crane's jib, so you always see where the wind "
+"blows."
+msgstr ""
+"Mei ti je na kraj kraka krana vezala prugasti vjetrokaz, da uvijek vidiš odakle vjetar puše."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A workbench"
+msgstr "Radni stol"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Sam is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Sam built you a workbench from the leftover planks: from now on, it waits in the yard wherever "
+"tables are given."
+msgstr ""
+"Sam ti je od preostalih dasaka napravio radni stol: odsad čeka u skladištu gdje god ima stolova."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Paintbrushes in the vest"
+msgstr "Četkice u prsluku"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Maya is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Maya tucked two of her paintbrushes into the pocket of your vest."
+msgstr "Maya ti je u džep prsluka zataknula dvije svoje četkice."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A headlamp on the helmet"
+msgstr "Čeona lampa na kacigi"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Fatima gave you her headlamp for the late shifts."
+msgstr "Fatima ti je dala svoju čeonu lampu za kasne smjene."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A double bed"
+msgstr "Krevet za dvoje"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Fatima is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Fatima passed her old double bed on to the cooperative: from now on, it waits in the yard wherever"
+" beds are given."
+msgstr ""
+"Fatima je svoj stari krevet za dvoje predala zadruzi: odsad čeka u skladištu gdje god ima kreveta."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A little kitchen"
+msgstr "Mala kuhinja"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Yuki is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Yuki found you a little kitchen with a stove and a sink in one: from now on, it waits in the yard "
+"wherever stoves are given."
+msgstr ""
+"Yuki ti je našla malu kuhinju sa štednjakom i sudoperom u jednom: odsad čeka u skladištu gdje god "
+"ima štednjaka."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A bathtub"
+msgstr "Kada"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Olga is a woman
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+"washbasins are given."
+msgstr "Olga ti je dala staru kadu iz majčine kuće: odsad čeka u skladištu gdje god ima umivaonika."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A birdhouse on the crane"
+msgstr "Kućica za ptice na kranu"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Kofi is a man
+#: data/gifts.json
+#, fuzzy
+msgid "Kofi hung a birdhouse on the mast of your crane: a pair of sparrows already lives in it."
+msgstr "Kofi je na tvoj kran objesio kućicu za ptice: u njoj već živi par vrabaca."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "A bell on the crane"
+msgstr "Zvonce na kranu"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Lucía is a woman
+#: data/gifts.json
+#, fuzzy
+msgid "Lucía hung a little brass bell under the cab of your crane. It rings in tune."
+msgstr "Lucía je ispod kabine tvog krana objesila malo mjedeno zvonce. Zvoni čisto i lijepo."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
+#: data/gifts.json
+#, fuzzy
+msgid "A bunk bed"
+msgstr "Dvoetažni krevet"
+
+#. what a resident gives the builder as thanks, one or two sentences
+#. Nikola is a man
+#: data/gifts.json
+#, fuzzy
+msgid ""
+"Nikola built a bunk bed like the one his grandchildren love: from now on, it waits in the yard "
+"wherever beds are given."
+msgstr ""
+"Nikola je napravio dvoetažni krevet kakav vole njegovi unuci: odsad čeka u skladištu gdje god ima "
+"kreveta."
+
+#. the title of a project, a few words
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Place to Sit"
+msgstr "Mjesto za odmor"
+
+#. the problem of the residents, two short sentences
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Vera walks to the market every day and would love a pleasant spot to rest on the way: somewhere "
+"two people can sit, under a tree, with a bit of green."
+msgstr ""
+"Vera svaki dan pješice ide u grad i voljela bi usput ugodno mjesto za odmor: gdje dvoje može "
+"sjesti, pod drvetom, uz malo zelenila."
+
+#. what the residents say after moving in, one or two short sentences
+#. Vera is a woman
+#: data/missions.json
+#, fuzzy
+msgid "What a lovely spot. Come and sit with me sometime!"
+msgstr "Kako lijepo mjesto. Dođi nekad i sjedni sa mnom!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} people ({current} of {required})"
+msgstr "Sjedišta za {required} {required|osobu|osobe|osoba} ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree ({current} of {required})"
+msgstr "Drvo ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} cells of green ({current} of {required})"
+msgstr "Zelenilo: {required} {required|polje|polja|polja} ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Everything stands safely"
+msgstr "Sve stoji sigurno"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} flower beds ({current} of {required})"
+msgstr "{required} {required|cvjetnjak|cvjetnjaka|cvjetnjaka} ({current} od {required})"
+
+#. the title of a project, a few words
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Lunch in the Open"
+msgstr "Ručak na otvorenom"
+
+#. the problem of the residents, two short sentences
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Priya bakes bread all morning and would love to eat lunch outside: a table with seats for two, and"
+" a street lamp for the dark winter days."
+msgstr ""
+"Priya cijelo jutro mijesi i peče, a voljela bi ručati vani: treba joj stol sa sjedištima za dvoje "
+"i ulična lampa za tamne zimske dane."
+
+#. what the residents say after moving in, one or two short sentences
+#. Priya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Lunch tastes twice as good in the fresh air. Thank you!"
+msgstr "Ručak na otvorenom je dvaput slađi. Hvala ti!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table ({current} of {required})"
+msgstr "Stol ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A street lamp ({current} of {required})"
+msgstr "Ulična lampa ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree for shade ({current} of {required})"
+msgstr "Drvo za hlad ({current} od {required})"
+
+#. the title of a project, a few words
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Wall Against the Wind"
+msgstr "Zid protiv vjetra"
+
+#. the problem of the residents, two short sentences
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Mei loves to read on the meadow, but the wind blows the pages about. A wall with a bench in front "
+"of it, on the side of the path, would keep the wind off."
+msgstr ""
+"Mei voli čitati na livadi, ali vjetar razbacuje stranice. Zid s klupom ispred njega, sa strane "
+"staze, zaustavio bi vjetar."
+
+#. what the residents say after moving in, one or two short sentences
+#. Mei is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Not a single page blew away today. Thank you!"
+msgstr "Danas mi nije odletjela nijedna stranica. Hvala ti!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A wall ({current} of {required})"
+msgstr "Zid ({current} od {required})"
+
+#. the title of a project, a few words
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid "A Shed for the Tools"
+msgstr "Šupa za alat"
+
+#. the problem of the residents, two short sentences
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Sam keeps the street's garden tools under an old tarp, and the rain gets in. Two walls with a roof"
+" across their tops would make a dry shed."
+msgstr ""
+"Sam čuva alat cijele ulice pod starom ceradom, a kiša prodire unutra. Dva zida s krovom preko "
+"vrhova napravila bi šupu u koju kiša ne ulazi."
+
+#. what the residents say after moving in, one or two short sentences
+#. Sam is a man
+#: data/missions.json
+#, fuzzy
+msgid "The tools stay dry now, even in a storm. Thank you!"
+msgstr "Sad alat ostaje na suhom, čak i u oluji. Hvala ti!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed shed at least 2 cells wide ({current} of {required})"
+msgstr "Zatvorena šupa, široka najmanje 2 polja ({current} od {required})"
+
+#. the title of a project, a few words
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Hut with a Door"
+msgstr "Koliba s vratima"
+
+#. the problem of the residents, two short sentences
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Maya would like a little hut to paint in, with a chair and a lamp inside and a door to walk in. A "
+"short wall goes on top of the door, and the chair and the lamp go in before the roof."
+msgstr ""
+"Maya bi htjela kolibu za slikanje, sa stolicom i lampom unutra i vratima za ulaz. Iznad vrata ide "
+"kratki zid, a stolica i lampa unose se prije krova."
+
+#. what the residents say after moving in, one or two short sentences
+#. Maya is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A hut of my own to paint in. I could not be happier!"
+msgstr "Imam svoju kolibu za slikanje. Ljepše ne može!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed hut at least 2 cells wide, with a door ({current} of {required})"
+msgstr "Zatvorena koliba, široka najmanje 2 polja, s vratima ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A seat inside ({current} of {required})"
+msgstr "Sjedište unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp inside ({current} of {required})"
+msgstr "Lampa unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the hut ({current} of {required})"
+msgstr "Prozor na kolibi ({current} od {required})"
+
+#. the title of a project, a few words
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Room to Sleep by Day"
+msgstr "Soba za spavanje danju"
+
+#. the problem of the residents, two short sentences
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Fatima works the night shift and needs a quiet room to sleep in during the day: a bed, a chair and"
+" a lamp, behind a door."
+msgstr ""
+"Fatima radi noćnu smjenu i treba joj mirna soba da danju spava: krevet, stolica i lampa, iza "
+"vrata."
+
+#. what the residents say after moving in, one or two short sentences
+#. Fatima is a woman
+#: data/missions.json
+#, fuzzy
+msgid "For the first time in years, I slept through the whole day. Thank you!"
+msgstr "Prvi put nakon mnogo godina prespavala sam cijeli dan. Hvala ti!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 3 cells wide, with a door ({current} of {required})"
+msgstr "Zatvorena soba, široka najmanje 3 polja, s vratima ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bed inside ({current} of {required})"
+msgstr "Krevet unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window to the room ({current} of {required})"
+msgstr "Prozor na sobi ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree outside ({current} of {required})"
+msgstr "Drvo vani ({current} od {required})"
+
+#. the title of a project, a few words
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Small Home with a Kitchen"
+msgstr "Mali dom s kuhinjom"
+
+#. the problem of the residents, two short sentences
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+"and a kitchen sink, all in one room."
+msgstr ""
+"Yuki voli gostiti susjede i traži mali dom: krevet, stol sa sjedištem, štednjak i sudoper, sve u "
+"jednoj sobi."
+
+#. what the residents say after moving in, one or two short sentences
+#. Yuki is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Come over tonight: the first dinner from my new kitchen is for all of us!"
+msgstr "Dođi večeras: prva večera iz moje nove kuhinje je za sve nas!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 4 cells wide, with a door ({current} of {required})"
+msgstr "Zatvorena soba, široka najmanje 4 polja, s vratima ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table inside ({current} of {required})"
+msgstr "Stol unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A stove inside ({current} of {required})"
+msgstr "Štednjak unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A kitchen sink inside ({current} of {required})"
+msgstr "Sudoper unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} windows to the room ({current} of {required})"
+msgstr "{required} {required|prozor|prozora|prozora} na sobi ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench and green outside ({current} of {required})"
+msgstr "Klupa i zelenilo vani ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bench outside ({current} of {required})"
+msgstr "Klupa vani ({current} od {required})"
+
+#. the title of a project, a few words
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Bedroom and a Washroom"
+msgstr "Spavaća soba i toalet"
+
+#. the problem of the residents, two short sentences
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
+"a door of its own, a little washroom with a toilet and a washbasin. A wall with a door between "
+"them makes two rooms of one."
+msgstr ""
+"Olga se svako jutro ide umivati preko dvorišta. Voljela bi spavaću sobu s krevetom i, iza posebnih"
+" vrata, mali toalet s WC školjkom i umivaonikom. Zid s vratima između njih od jedne sobe pravi "
+"dvije."
+
+#. what the residents say after moving in, one or two short sentences
+#. Olga is a woman
+#: data/missions.json
+#, fuzzy
+msgid "No more crossing the yard in my slippers. Thank you!"
+msgstr "Nema više prelaženja dvorišta u papučama. Hvala ti!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid ""
+"A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+" a washbasin ({current} of {required})"
+msgstr ""
+"Spavaća soba široka najmanje 3 polja, s krevetom, i toalet širok najmanje 2 polja, s WC školjkom i"
+" umivaonikom ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp in each of the two rooms ({current} of {required})"
+msgstr "Lampa u svakoj sobi ({current} od {required})"
+
+#. the title of a project, a few words
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid "A Lookout for the Birds"
+msgstr "Vidikovac za ptice"
+
+#. the problem of the residents, two short sentences
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Kofi watches the birds over the meadow and would love a lookout one storey up, with seats for two."
+" A floor laid across the tops of two walls makes the platform, and a ladder leads up to it."
+msgstr ""
+"Kofi promatra ptice nad livadom i volio bi vidikovac jednu etažu iznad tla, sa sjedištima za "
+"dvoje. Pod položen preko vrhova dva zida čini platformu, a ljestve vode gore."
+
+#. what the residents say after moving in, one or two short sentences
+#. Kofi is a man
+#: data/missions.json
+#, fuzzy
+msgid "This morning I saw a kingfisher from up here. Come and look!"
+msgstr "Jutros sam odavde vidio vodomara. Dođi i pogledaj!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the lookout"
+msgstr "vidikovac"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} people up on the lookout ({current} of {required})"
+msgstr ""
+"Sjedišta za {required} {required|osobu|osobe|osoba} gore na vidikovcu ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp up on the lookout ({current} of {required})"
+msgstr "Lampa gore na vidikovcu ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree beside the lookout ({current} of {required})"
+msgstr "Drvo pored vidikovca ({current} od {required})"
+
+#. the title of a project, a few words
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Bedroom Upstairs"
+msgstr "Spavaća soba gore"
+
+#. the problem of the residents, two short sentences
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Lucía teaches the cello and would love to sleep above her lessons: a house of two storeys with a "
+"seat downstairs and, on a floor across the walls, a bedroom with a bed. Stairs lead up inside the "
+"house."
+msgstr ""
+"Lucía predaje violončelo i voljela bi spavati iznad mjesta gdje drži nastavu: kuća na dvije etaže,"
+" dolje sjedište, a gore, na podu preko zidova, spavaća soba s krevetom. Stepenice vode gore unutar"
+" kuće."
+
+#. what the residents say after moving in, one or two short sentences
+#. Lucía is a woman
+#: data/missions.json
+#, fuzzy
+msgid "My students play downstairs, and upstairs I sleep like a baby. Thank you!"
+msgstr "Dolje mi učenici sviraju, a gore spavam kao beba. Hvala ti!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "upstairs"
+msgstr "gore"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "downstairs"
+msgstr "dolje"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bedroom at least 3 cells wide ({current} of {required})"
+msgstr "Spavaća soba široka najmanje 3 polja ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A bed upstairs, inside ({current} of {required})"
+msgstr "Krevet gore, unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A seat downstairs, inside ({current} of {required})"
+msgstr "Sjedište dolje, unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A window upstairs ({current} of {required})"
+msgstr "Prozor gore ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp upstairs, inside ({current} of {required})"
+msgstr "Lampa gore, unutra ({current} od {required})"
+
+#. the title of a project, a few words
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid "Two Bedrooms for the Summer"
+msgstr "Dvije spavaće sobe za ljeto"
+
+#. the problem of the residents, two short sentences
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Nikola's grandchildren come for the whole summer. He needs two bedrooms with a bed each, and a "
+"table with seats for three, where everyone eats together. The big plot has room for it: side by "
+"side, or one above the other."
+msgstr ""
+"Nikolini unuci dolaze na cijelo ljeto. Trebaju mu dvije spavaće sobe, svaka s krevetom, i stol sa "
+"sjedištima za troje, gdje svi zajedno jedu. Na velikoj parceli ima mjesta: jedna pored druge ili "
+"jedna iznad druge."
+
+#. what the residents say after moving in, one or two short sentences
+#. Nikola is a man
+#: data/missions.json
+#, fuzzy
+msgid "The children have arrived, and everyone has a bed. What a summer this will be!"
+msgstr "Djeca su stigla i svi imaju krevet. Kakvo nas ljeto čeka!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Two bedrooms at least 3 cells wide, each with a bed ({current} of {required})"
+msgstr "Dvije spavaće sobe, široke najmanje 3 polja, svaka s krevetom ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} inside ({current} of {required})"
+msgstr "Sjedišta za {required} {required|osobu|osobe|osoba} unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A lamp in each bedroom ({current} of {required})"
+msgstr "Lampa u svakoj spavaćoj sobi ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A tree and green outside ({current} of {required})"
+msgstr "Drvo i zelenilo vani ({current} od {required})"
+
+#. the title of a project, a few words
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The First Home"
+msgstr "Prvi dom"
+
+#. the problem of the residents, two short sentences
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Tomás and Amina need a weatherproof home: somewhere to sleep, cook, eat, wash and use the toilet, "
+"all under one roof. One storey or two: it is up to you."
+msgstr ""
+"Tomás i Amina trebaju dom zaštićen od kiše i vjetra: mjesto da spavaju, pripremaju hranu, jedu, "
+"peru se i idu na WC, sve pod jednim krovom. Jedna etaža ili dvije: odluka je tvoja."
+
+#. what the residents say after moving in, one or two short sentences
+#. Tomás is a man, Amina is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A home of our own, and it is dry and warm. Thank you!"
+msgstr "Naš dom, topao i zaštićen od kiše. Hvala ti!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A closed room at least 4 cells wide, with a way in ({current} of {required})"
+msgstr "Zatvorena soba, široka najmanje 4 polja, s ulazom ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Beds for {required} indoors, within reach ({current} of {required})"
+msgstr ""
+"Kreveti za {required} {required|osobu|osobe|osoba} unutra, dostupni ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A table indoors ({current} of {required})"
+msgstr "Stol unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats for {required} indoors ({current} of {required})"
+msgstr "Sjedišta za {required} {required|osobu|osobe|osoba} unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A stove indoors ({current} of {required})"
+msgstr "Štednjak unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A washbasin indoors ({current} of {required})"
+msgstr "Umivaonik unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "A toilet indoors ({current} of {required})"
+msgstr "WC školjka unutra ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Two separate bedrooms ({current} of {required})"
+msgstr "Dvije odvojene spavaće sobe ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} windows to the rooms ({current} of {required})"
+msgstr "{required} {required|prozor|prozora|prozora} na sobama ({current} od {required})"
+
+#. the title of a project, a few words
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid "A Garden for Everyone"
+msgstr "Vrt za sve"
+
+#. the problem of the residents, two short sentences
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Leo and Ida would like a garden for the whole neighbourhood, with seats, trees and plenty of "
+"green, that everyone can walk to."
+msgstr ""
+"Leo i Ida bi voljeli vrt za cijelo susjedstvo, sa sjedištima, drvećem i puno zelenila, do kojeg "
+"svi mogu doći pješice."
+
+#. what the residents say after moving in, one or two short sentences
+#. Leo is a man, Ida is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The neighbours already meet here every evening!"
+msgstr "Susjedi se ovdje već sastaju svake večeri!"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the garden"
+msgstr "vrt"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the west"
+msgstr "zapad"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/missions.json
+#, fuzzy
+msgid "the east"
+msgstr "istok"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "{required} trees ({current} of {required})"
+msgstr "Drveće: {required} ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Everyone can walk into the garden"
+msgstr "Svi mogu ući u vrt"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the west and in the east ({current} of {required})"
+msgstr "Sjedišta na zapadu i na istoku ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the west ({current} of {required})"
+msgstr "Sjedišta na zapadu ({current} od {required})"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid "Seats in the east ({current} of {required})"
+msgstr "Sjedišta na istoku ({current} od {required})"
+
+#. the title of a project, a few words
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid "The Neighbourhood Workshop"
+msgstr "Radionica za susjedstvo"
+
+#. the problem of the residents, two short sentences
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Karim and Noor want a workshop where neighbours repair and make things together: two rooms, each "
+"with a table, a seat and a lamp."
+msgstr ""
+"Karim i Noor žele radionicu u kojoj susjedi zajedno popravljaju i prave stvari: dvije sobe, svaka "
+"sa stolom, sjedištem i lampom."
+
+#. what the residents say after moving in, one or two short sentences
+#. Karim is a man, Noor is a woman
+#: data/missions.json
+#, fuzzy
+msgid "Two rooms full of ideas. We will fix the whole street's bicycles here!"
+msgstr "Dvije sobe pune ideja. Ovdje ćemo popraviti bicikle cijele ulice!"
+
+#. an objective; {current} and {required} are numbers
+#: data/missions.json
+#, fuzzy
+msgid ""
+"Two rooms at least 3 cells wide, each with a table, a seat and a lamp ({current} of {required})"
+msgstr ""
+"Dvije sobe, široke najmanje 3 polja, svaka sa stolom, sjedištem i lampom ({current} od {required})"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Structure"
+msgstr "Konstrukcija"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Access"
+msgstr "Pristup"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Furniture"
+msgstr "Namještaj"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Utilities"
+msgstr "Instalacije"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Nature"
+msgstr "Priroda"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Recreation"
+msgstr "Odmor"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Tools"
+msgstr "Alati"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden floor"
+msgstr "Drveni pod"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A floor of 2 cells; people walk on it. Rests on walls or beams."
+msgstr "Pod od 2 polja; po njemu se hoda. Leži na zidovima ili gredama."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden wall"
+msgstr "Drveni zid"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wall one storey (6 cells) high; keeps the weather out."
+msgstr "Zid visok jednu etažu (6 polja); štiti od kiše i vjetra."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Short wall"
+msgstr "Kratki zid"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wall of 2 cells, e.g., above a door."
+msgstr "Zid od 2 polja, npr. iznad vrata."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Flat roof"
+msgstr "Ravni krov"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A roof of 2 cells; keeps the weather out. Rests on walls or beams."
+msgstr "Krov od 2 polja; štiti od kiše i vjetra. Leži na zidovima ili gredama."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden door"
+msgstr "Drvena vrata"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A door of 4 cells; closed against the weather, open for people."
+msgstr "Vrata od 4 polja; zatvorena za kišu i vjetar, otvorena za ljude."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Back wall"
+msgstr "Zid u pozadini"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "The wall at the back of a room (2 × 6 cells), for the look."
+msgstr "Zid u pozadini sobe (2 × 6 polja), za izgled."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Window"
+msgstr "Prozor"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A window (2 × 2 cells) over the back wall; brings daylight."
+msgstr "Prozor (2 × 2 polja) na zidu u pozadini; unosi dnevno svjetlo."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stairs"
+msgstr "Stepenice"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Stairs up one storey (6 × 6 cells). They need a floor at the top."
+msgstr "Stepenice za jednu etažu (6 × 6 polja). Na vrhu im treba pod."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bed"
+msgstr "Krevet"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bed for one person."
+msgstr "Krevet za jednu osobu."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Table"
+msgstr "Stol"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A table."
+msgstr "Stol."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Chair"
+msgstr "Stolica"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A seat for one."
+msgstr "Sjedište za jednu osobu."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Kitchen sink"
+msgstr "Sudoper"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sink for washing up."
+msgstr "Sudoper za pranje suđa."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Washbasin"
+msgstr "Umivaonik"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A basin for washing hands and face."
+msgstr "Umivaonik za pranje ruku i lica."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Toilet"
+msgstr "WC školjka"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A toilet."
+msgstr "WC školjka."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stove"
+msgstr "Štednjak"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A stove for cooking."
+msgstr "Štednjak za pripremu hrane."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Lamp"
+msgstr "Lampa"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A small lamp, for the floor or a table."
+msgstr "Mala lampa, za pod ili stol."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Street lamp"
+msgstr "Ulična lampa"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A lamp on a tall post, to light a garden or a path outside."
+msgstr "Visoka lampa koja osvjetljava vrt ili stazu vani."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bench"
+msgstr "Klupa"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bench for two."
+msgstr "Klupa za dvoje."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Flower bed"
+msgstr "Cvjetnjak"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Flowers on 2 cells."
+msgstr "Cvijeće na 2 polja."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Small tree"
+msgstr "Malo drvo"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A young tree giving shade."
+msgstr "Mlado drvo koje daje hlad."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Grass"
+msgstr "Trava"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Grass on 2 cells of ground."
+msgstr "Trava na 2 polja tla."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Ladder"
+msgstr "Ljestve"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A ladder up one storey."
+msgstr "Ljestve za jednu etažu."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Wooden beam"
+msgstr "Drvena greda"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A beam of 4 cells; carries floors and roofs, fixed to a wall or on support."
+msgstr "Greda od 4 polja; nosi podove i krovove, pričvršćena na zid ili na osloncu."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Stone wall"
+msgstr "Kameni zid"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sturdy stone wall one storey high."
+msgstr "Čvrst kameni zid visok jednu etažu."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Large window"
+msgstr "Veliki prozor"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A wide window (4 × 2 cells)."
+msgstr "Širok prozor (4 × 2 polja)."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Large tree"
+msgstr "Veliko drvo"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A grown tree with a wide crown."
+msgstr "Odraslo drvo sa širokom krošnjom."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Sofa"
+msgstr "Sofa"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A comfortable seat for three."
+msgstr "Udobno sjedište za troje."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Steel beam"
+msgstr "Čelična greda"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A long beam of 6 cells."
+msgstr "Duga greda od 6 polja."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Workbench"
+msgstr "Radni stol"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A sturdy table for work."
+msgstr "Čvrst stol za rad."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Double bed"
+msgstr "Krevet za dvoje"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bed for two people."
+msgstr "Krevet za dvije osobe."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Little kitchen"
+msgstr "Mala kuhinja"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A stove and a sink in one."
+msgstr "Štednjak i sudoper u jednom."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bathtub"
+msgstr "Kada"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "A bathtub to wash in."
+msgstr "Kada za kupanje."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/parts.json
+#, fuzzy
+msgid "Bunk bed"
+msgstr "Dvoetažni krevet"
+
+#. what a part, an attribute or a perk does, one short sentence
+#: data/parts.json
+#, fuzzy
+msgid "Two beds, one above the other."
+msgstr "Dva kreveta, jedan iznad drugog."
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Vera is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Vera"
+msgstr "Vera"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Tomás is a man
+#: data/residents.json
+#, fuzzy
+msgid "Tomás"
+msgstr "Tomás"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Amina is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Amina"
+msgstr "Amina"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Leo is a man
+#: data/residents.json
+#, fuzzy
+msgid "Leo"
+msgstr "Leo"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Ida is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Ida"
+msgstr "Ida"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Karim is a man
+#: data/residents.json
+#, fuzzy
+msgid "Karim"
+msgstr "Karim"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Noor is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Noor"
+msgstr "Noor"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Priya is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Priya"
+msgstr "Priya"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Mei is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Mei"
+msgstr "Mei"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Yuki is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Yuki"
+msgstr "Yuki"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Sam is a man
+#: data/residents.json
+#, fuzzy
+msgid "Sam"
+msgstr "Sam"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Maya is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Maya"
+msgstr "Maya"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Fatima is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Fatima"
+msgstr "Fatima"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Olga is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Olga"
+msgstr "Olga"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Kofi is a man
+#: data/residents.json
+#, fuzzy
+msgid "Kofi"
+msgstr "Kofi"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Lucía is a woman
+#: data/residents.json
+#, fuzzy
+msgid "Lucía"
+msgstr "Lucía"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#. Nikola is a man
+#: data/residents.json
+#, fuzzy
+msgid "Nikola"
+msgstr "Nikola"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/sites.json
+#, fuzzy
+msgid "The meadow"
+msgstr "Livada"
+
+#. a name (of a part, a category, an attribute, a perk, a site, a resident or a zone)
+#: data/sites.json
+#, fuzzy
+msgid "The flat plot"
+msgstr "Ravna parcela"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden floor"
+msgstr "acc=drveni pod|gen=drvenog poda"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden wall"
+msgstr "acc=drveni zid|gen=drvenog zida"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Short wall"
+msgstr "acc=kratki zid|gen=kratkog zida"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Flat roof"
+msgstr "acc=ravni krov|gen=ravnog krova"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden door"
+msgstr "acc=drvena vrata|gen=drvenih vrata"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Back wall"
+msgstr "acc=zid u pozadini|gen=zida u pozadini"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Window"
+msgstr "acc=prozor|gen=prozora"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stairs"
+msgstr "acc=stepenice|gen=stepenica"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bed"
+msgstr "acc=krevet|gen=kreveta"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Table"
+msgstr "acc=stol|gen=stola"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Chair"
+msgstr "acc=stolicu|gen=stolice"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Kitchen sink"
+msgstr "acc=sudoper|gen=sudopera"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Washbasin"
+msgstr "acc=umivaonik|gen=umivaonika"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Toilet"
+msgstr "acc=WC školjku|gen=WC školjke"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stove"
+msgstr "acc=štednjak|gen=štednjaka"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Lamp"
+msgstr "acc=lampu|gen=lampe"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Street lamp"
+msgstr "acc=uličnu lampu|gen=ulične lampe"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bench"
+msgstr "acc=klupu|gen=klupe"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Flower bed"
+msgstr "acc=cvjetnjak|gen=cvjetnjaka"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Small tree"
+msgstr "acc=malo drvo|gen=malog drveta"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Grass"
+msgstr "acc=travu|gen=trave"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Ladder"
+msgstr "acc=ljestve|gen=ljestava"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Wooden beam"
+msgstr "acc=drvenu gredu|gen=drvene grede"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Stone wall"
+msgstr "acc=kameni zid|gen=kamenog zida"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Large window"
+msgstr "acc=veliki prozor|gen=velikog prozora"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Large tree"
+msgstr "acc=veliko drvo|gen=velikog drveta"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Sofa"
+msgstr "acc=sofu|gen=sofe"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Steel beam"
+msgstr "acc=čeličnu gredu|gen=čelične grede"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Workbench"
+msgstr "acc=radni stol|gen=radnog stola"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Double bed"
+msgstr "acc=krevet za dvoje|gen=kreveta za dvoje"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Little kitchen"
+msgstr "acc=malu kuhinju|gen=male kuhinje"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bathtub"
+msgstr "acc=kadu|gen=kade"
+
+#. the forms of this part's name for the sentences with {part}, as name=form pairs separated by |,
+#. e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a sentence picks a form with
+#. {part@acc}. Name the forms as you like, but give every part the forms your sentences use. If your
+#. language needs no forms, write the name.
+#: data/parts.json
+#, fuzzy
+msgctxt "grammatical forms"
+msgid "Bunk bed"
+msgstr "acc=dvoetažni krevet|gen=dvoetažnog kreveta"
+
+#, fuzzy
+#~ msgid "Fatima gave you a double bed: from now on, it waits in the yard wherever beds are given."
+#~ msgstr "Fatima ti je dala bračni krevet: odsad čeka u skladištu gdje god ima kreveta."
+
+#, fuzzy
+#~ msgid ""
+#~ "Olga gave you the old bathtub from her mother's house: from now on, it waits in the yard wherever "
+#~ "sinks are given."
+#~ msgstr "Olga ti je dala staru kadu iz majčine kuće: odsad čeka u skladištu gdje god ima umivaonika."
+
+#, fuzzy
+#~ msgid "A Room for the Night"
+#~ msgstr "Soba za spavanje"
+
+#, fuzzy
+#~ msgid ""
+#~ "Yuki loves to cook for the neighbours and needs a small home: a bed, a table with a seat, a stove "
+#~ "and a sink, all in one room."
+#~ msgstr ""
+#~ "Yuki voli gostiti susjede i traži mali dom: krevet, stol sa sjedištem, štednjak i umivaonik, sve u"
+#~ " jednoj sobi."
+
+#, fuzzy
+#~ msgid "A sink inside ({current} of {required})"
+#~ msgstr "Umivaonik unutra ({current} od {required})"
+
+#, fuzzy
+#~ msgid ""
+#~ "Olga has to cross the yard every morning to wash. She would love a bedroom with a bed and, behind "
+#~ "a door of its own, a little washroom with a toilet and a sink. A wall with a door between them "
+#~ "makes two rooms of one."
+#~ msgstr ""
+#~ "Olga se svako jutro ide umivati preko dvorišta. Voljela bi spavaću sobu s krevetom i, iza posebnih"
+#~ " vrata, mali toalet s WC školjkom i umivaonikom. Zid s vratima između njih od jedne sobe pravi "
+#~ "dvije."
+
+#, fuzzy
+#~ msgid ""
+#~ "A bedroom at least 3 cells wide with a bed, and a washroom at least 2 cells wide with a toilet and"
+#~ " a sink ({current} of {required})"
+#~ msgstr ""
+#~ "Spavaća soba široka najmanje 3 polja, s krevetom, i toalet širok najmanje 2 polja, s WC školjkom i"
+#~ " umivaonikom ({current} od {required})"
+
+#, fuzzy
+#~ msgid "A sink indoors ({current} of {required})"
+#~ msgstr "Umivaonik unutra ({current} od {required})"
+
+#, fuzzy
+#~ msgid "Sink"
+#~ msgstr "Umivaonik"
+
+#, fuzzy
+#~ msgid "A sink for washing."
+#~ msgstr "Umivaonik za pranje."

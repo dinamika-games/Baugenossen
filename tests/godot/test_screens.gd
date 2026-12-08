@@ -2,7 +2,8 @@ extends "res://tests/godot/godot_test.gd"
 ## Start every screen headless and check that it builds without errors and
 ## fits on one screen of 1280 x 720 (nothing scrolls: no scroll bar, and no
 ## control reaches beyond the screen), with and without a game in progress,
-## in English and in German, also with a long Unicode name (DESIGN.md, 7 and 8),
+## in every language of the game (or only those given with
+## `-- --locales=de,fr`), also with a long Unicode name (DESIGN.md, 7 and 8),
 ## and that every screen keeps the contracts of the screens (see
 ## contracts/contract_book.gd).
 
@@ -13,7 +14,11 @@ var book := ContractBook.new()
 
 
 func _run() -> void:
-    for locale in ["en", "de"]:
+    var locales: Array = root.get_node("Languages").codes()
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--locales="):
+            locales = Array(arg.get_slice("=", 1).split(","))
+    for locale in locales:
         TranslationServer.set_locale(locale)
         await _all_screens()
     TranslationServer.set_locale("en")

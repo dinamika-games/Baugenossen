@@ -184,7 +184,7 @@ The residents write their notes in their own hand (`hand` in `data/residents.jso
 
 ## Translations
 
-The game is written in English and translated with gettext: `translations/<code>.po` for every language of `translations/languages.json` (German so far).
+The game is written in English and translated with gettext: `translations/<code>.po` for every language of `translations/languages.json` (German, French, Italian, Spanish, Bosnian/Croatian/Serbian as one translation in Latin script (`sh`), Albanian, Turkish, Russian, Arabic, Hindi, Chinese, Japanese and Korean).
 
 * **In the code,** every text a player sees goes through `tr("...")` with the whole sentence and named placeholders, filled by `Grammar.format(tr("Lift {part} up again: do a push-up."), {"part": name})`. Never glue a sentence together from pieces, and keep the literal in one piece (the extraction reads it from the code). A comment `# TRANSLATORS: ...` right above the call reaches the translators, e.g., `# TRANSLATORS: a button, at most 20 characters` (the check enforces the limit).
 * **Messages with an ID** (the reasons of the placement, the hints, the messages of the saves, the ranks, the input states) live in `Texts.MESSAGES` (`scenes/languages/texts.gd`) and are shown with `Texts.of(id)`; the long texts live there, too.
@@ -197,8 +197,12 @@ The game is written in English and translated with gettext: `translations/<code>
 
   This updates `translations/messages.pot` and merges it into every `.po` file, keeping the existing translations.
 * **Numbers and gender:** a translation may agree a word with a number, `{count} {count|Sitz|Sitze}` (by the plural rule of the language, see `Grammar.plural_index`), and follow the builder's gender, `{builder|Baumeister|Baumeisterin}` (constructor, constructrice); see `scenes/languages/grammar.gd`.
+* **The forms of a part's name:** where a sentence needs the article or a case of a part's name, write `{part@acc}` and give every part its forms in the entry of its name with the context `grammatical forms`: `nom=die Holzwand|acc=die Holzwand|dat=der Holzwand` (name the forms as you like; `check.py` makes sure every part has every form your sentences use). Pass the English name to `Grammar.format` (`{"part": part.name}`, not `tr(part.name)`), so that its forms can be found.
+* **Lists** are joined by `Texts.of("LIST_SEPARATOR")` (", " in English).
+* **The residents' genders** (`gender` in `data/residents.json`) are written into the comments of their texts by `extract.py`.
 * **Translate** the `.po` files with any PO editor (e.g., Poedit). A new translation stays marked *fuzzy* until a native speaker reviewed it in the game; the game shows it anyway. Review with `$GODOT --path . -- --lang=de`.
 * **Add a language** with one entry in `translations/languages.json` (its code and its name in itself), run `extract.py`, set the `Plural-Forms` header of the new `.po` file, and add its plural rule to `Grammar.plural_index` if it is not "one and other".
+* **Check that the screens fit** in a language (e.g., after translating it): `$GODOT --headless --fixed-fps 60 --path . --script tests/godot/test_screens.gd -- --locales=fr` (without `--locales`, every language).
 * **Check** the placeholders and the coverage (`--verbose` lists the open messages):
 
   ```

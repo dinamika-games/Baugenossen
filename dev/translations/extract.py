@@ -70,6 +70,18 @@ DATA_FIELDS = {
     "given": "what a resident gives the builder as thanks, one or two sentences",
 }
 
+#: The context of the translations which give the forms of a part's name
+#: (see Grammar.FORMS_CONTEXT in scenes/languages/grammar.gd).
+FORMS_CONTEXT = "grammatical forms"
+
+#: What the translators read on the forms of a part's name.
+FORMS_COMMENT = (
+    "the forms of this part's name for the sentences with {part}, as name=form pairs "
+    "separated by |, e.g., nom=die Holzwand|acc=die Holzwand|dat=der Holzwand; a "
+    "sentence picks a form with {part@acc}. Name the forms as you like, but give every "
+    "part the forms your sentences use. If your language needs no forms, write the name."
+)
+
 #: The fields of data/*.json which are not translated even though named so
 #: (the first names of the builders are names).
 SKIPPED_FILES = {"names.json"}
@@ -157,7 +169,47 @@ def collect_messages() -> Dict[Key, polib.POEntry]:
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
         _collect_data_value(entries, data, path.relative_to(REPO_ROOT).as_posix())
+    _collect_forms_and_genders(entries)
     return entries
+
+
+def _collect_forms_and_genders(entries: Dict[Key, polib.POEntry]) -> None:
+    """Add the forms of the part names, and tell who is a woman or a man.
+
+    The translations agree words with the residents' genders (e.g., a past tense
+    in Russian or a verb in Arabic): the texts of a resident (their name, their
+    projects and their gifts) say it in a comment.
+    """
+    data_dir = REPO_ROOT / "data"
+    parts_path = data_dir / "parts.json"
+    relative = parts_path.relative_to(REPO_ROOT).as_posix()
+    for part in json.loads(parts_path.read_text(encoding="utf-8"))["parts"]:
+        _add(entries, part["name"], FORMS_CONTEXT, relative, FORMS_COMMENT)
+
+    residents = json.loads((data_dir / "residents.json").read_text(encoding="utf-8"))
+    genders = {record["id"]: record["gender"] for record in residents["residents"]}
+    names = {record["id"]: record["name"] for record in residents["residents"]}
+
+    def who(ids: List[str]) -> str:
+        return ", ".join(
+            f"{names[i]} is {'a woman' if genders[i] == 'female' else 'a man'}" for i in ids
+        )
+
+    def note(msgid: str, comment: str) -> None:
+        entry = entries.get(("", msgid))
+        if entry is not None and comment not in (entry.comment or ""):
+            entry.comment = (entry.comment + "\n" if entry.comment else "") + comment
+
+    for record in residents["residents"]:
+        note(record["name"], who([record["id"]]))
+    missions = json.loads((data_dir / "missions.json").read_text(encoding="utf-8"))
+    for mission in missions["missions"]:
+        for field in ("title", "brief", "thanks"):
+            note(mission[field], who(mission["requester_ids"]))
+    gifts = json.loads((data_dir / "gifts.json").read_text(encoding="utf-8"))
+    for gift in gifts["gifts"]:
+        for field in ("name", "given"):
+            note(gift[field], who([gift["resident_id"]]))
 
 
 def _key(entry: polib.POEntry) -> Key:

@@ -289,8 +289,29 @@
     },
     {
       "id": "sink_basic",
-      "name": "Sink",
-      "description": "A sink for washing.",
+      "name": "Kitchen sink",
+      "description": "A sink for washing up.",
+      "category_id": "utilities",
+      "layer": "volume",
+      "footprint": [
+        2,
+        2
+      ],
+      "mass": 1,
+      "tags": [
+        "hygiene"
+      ],
+      "support_rule": "base",
+      "material_id": "wood",
+      "visual_id": "sink_basic",
+      "blocked_cells": [],
+      "allowed_transforms": [],
+      "colour_variants": 1
+    },
+    {
+      "id": "washbasin",
+      "name": "Washbasin",
+      "description": "A basin for washing hands and face.",
       "category_id": "utilities",
       "layer": "volume",
       "footprint": [

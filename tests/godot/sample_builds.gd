@@ -69,7 +69,7 @@ func first_home_single(grid: WorldGrid) -> Dictionary:
     place(grid, "chair_basic", 15, 0)
     place(grid, "chair_basic", 16, 0, true)
     place(grid, "stove_basic", 17, 0)
-    place(grid, "sink_basic", 19, 0)
+    place(grid, "washbasin", 19, 0)
     place(grid, "toilet_basic", 21, 0)
     return ids
 
@@ -91,7 +91,7 @@ func first_home_two_storeys(grid: WorldGrid) -> Dictionary:
     ids["bed_1"] = place(grid, "bed_single", 5, 6)
     ids["bed_2"] = place(grid, "bed_single", 8, 6)
     place(grid, "stove_basic", 11, 6)
-    place(grid, "sink_basic", 13, 6)
+    place(grid, "washbasin", 13, 6)
     return ids
 
 

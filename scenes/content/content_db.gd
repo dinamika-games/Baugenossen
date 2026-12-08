@@ -13,6 +13,8 @@ const DATA_DIR := "res://data"
 
 const LAYERS := ["edge_h", "edge_v", "background", "window", "volume", "decor", "surface"]
 const SUPPORT_RULES := ["none", "base", "span", "wall", "beam", "stairs", "ladder"]
+## The genders of the residents (the translations agree the words with them).
+const GENDERS := ["female", "male"]
 
 static var _default: ContentDb = null
 
@@ -184,8 +186,13 @@ func _load_sites(data: Dictionary) -> void:
 
 func _load_residents(data: Dictionary) -> void:
     for record in data.get("residents", []):
-        if _require(record, ["id", "name", "hand"], "resident"):
+        if _require(record, ["id", "name", "gender", "hand"], "resident"):
             residents[str(record["id"])] = record
+            # NOTE (mristin):
+            # The translations agree the words with it (e.g., a past tense in
+            # Russian or a verb in Arabic); extract.py tells the translators.
+            if str(record["gender"]) not in GENDERS:
+                _error("resident %s has the unknown gender %s" % [record["id"], record["gender"]])
             # Their thank-you notes are written in their hand (see Handwriting).
             if str(record["hand"]) not in Handwriting.HANDS:
                 _error("resident %s writes in the unknown hand %s" % [record["id"], record["hand"]])

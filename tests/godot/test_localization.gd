@@ -11,7 +11,12 @@ extends "res://tests/godot/godot_test.gd"
 
 func _run() -> void:
     var languages: Node = root.get_node("Languages")
-    check_equal(languages.codes(), ["en", "de"] as Array[String], "English and German")
+    check_equal(languages.codes().slice(0, 2), ["en", "de"] as Array[String], "English first")
+    for code in languages.codes():
+        check(
+            code == "en" or FileAccess.file_exists("res://translations/%s.po" % code),
+            "%s has its translation" % code
+        )
     var content := ContentDb.get_default()
     var before := content.mission_order.duplicate()
 
