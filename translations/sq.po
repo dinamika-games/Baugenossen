@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "Libreza jote e zanatit"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "Kthehu"
@@ -354,6 +355,11 @@ msgstr "Kapërce"
 msgid "Credits"
 msgstr "Krijuesit"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "Zgjidh gjuhën tënde"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -373,6 +379,11 @@ msgstr "Lojë e re"
 #, fuzzy
 msgid "How to play"
 msgstr "Si luhet"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "Gjuha"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy

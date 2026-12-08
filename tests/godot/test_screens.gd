@@ -30,7 +30,7 @@ func _run() -> void:
 func _all_screens() -> void:
     var fixture := GameFixture.new(self, "screens")
     var game: Node = root.get_node("Game")
-    for screen in ["main_menu", "credits"]:
+    for screen in ["main_menu", "credits", "language_choice"]:
         await _show(game, screen)
     game.session.new_game()
     check(game.session.save(), "the game is saved into the fixture")

@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "तुम्हारी कारीगरी की किताब"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "वापस"
@@ -354,6 +355,11 @@ msgstr "छोड़ो"
 msgid "Credits"
 msgstr "बनाने वाले"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "अपनी भाषा चुनो"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -373,6 +379,11 @@ msgstr "नया खेल"
 #, fuzzy
 msgid "How to play"
 msgstr "खेलने का तरीक़ा"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "भाषा"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy

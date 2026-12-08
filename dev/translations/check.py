@@ -14,7 +14,10 @@ Fail on errors which would break the game:
 * a choice for the builder's gender (``{builder|Baumeister|Baumeisterin}``,
   see scenes/languages/grammar.gd) without exactly two forms,
 * a translation which is longer than the limit in its translator comment
-  ("at most N characters").
+  ("at most N characters"),
+* a Chinese, Japanese or Korean character which the font of its language
+  lacks (the fonts are cut down to the characters of the translations; run
+  dev/fonts/fetch_fonts.py).
 """
 
 import argparse
@@ -30,6 +33,10 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import extract  # noqa: E402  # pylint: disable=wrong-import-position
+
+sys.path.insert(0, str(REPO_ROOT / "dev" / "fonts"))
+
+import fetch_fonts  # noqa: E402  # pylint: disable=wrong-import-position
 
 PLACEHOLDER_RE = re.compile(r"\{([a-z_]+)(?:@[a-z_]+)?\}")
 FORM_RE = re.compile(r"\{([a-z_]+)@([a-z_]+)\}")
@@ -148,6 +155,7 @@ def main() -> int:
     errors: List[str] = []
     for language in extract.LANGUAGES:
         errors.extend(check(language, args.verbose))
+    errors.extend(fetch_fonts.check_characters())
 
     for error in errors:
         print(error, file=sys.stderr)

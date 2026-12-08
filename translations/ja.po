@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "あなたの修業手帳"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "もどる"
@@ -354,6 +355,11 @@ msgstr "スキップ"
 msgid "Credits"
 msgstr "クレジット"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "言語をえらんでください"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -373,6 +379,11 @@ msgstr "はじめから"
 #, fuzzy
 msgid "How to play"
 msgstr "あそびかた"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "言語"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy

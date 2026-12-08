@@ -8,8 +8,9 @@ extends Node
 ## from it here, the main menu offers it, and the tools in dev/translations/
 ## create and check the .po files from it.
 ##
-## The chosen language is saved in `user://language.cfg` and used from then on.
-## Start the game with `-- --lang=<code>` to override it.
+## The chosen language is saved in `user://language.cfg` and used from then on;
+## until the player has chosen one, the game starts with the choice (see
+## Game). Start the game with `-- --lang=<code>` to override it.
 ##
 ## The game always shows the whole translation of the chosen language. The
 ## fuzzy mark of a message in the .po files only tells the translators that a
@@ -28,6 +29,9 @@ var languages: Array[Dictionary] = []
 
 ## Where the chosen language is kept for the next start.
 var settings_path := "user://language.cfg"
+
+## Whether the language is given by `--lang=` (no need to ask for it).
+var _given := false
 
 ## The translations which we registered, to remove them again at the exit.
 var _registered: Array[Translation] = []
@@ -61,9 +65,23 @@ func _ready() -> void:
             var code := arg.get_slice("=", 1)
             if code in codes():
                 chosen = code
+                _given = true
             else:
                 push_warning("Unknown language %s; we know %s." % [code, codes()])
     TranslationServer.set_locale(chosen)
+    _install_fonts()
+
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_TRANSLATION_CHANGED:
+        _install_fonts()
+
+
+## Let the default font and the hands fall back on the font of the script of
+## the language (see [ScriptFonts]).
+func _install_fonts() -> void:
+    var fonts: Array[Font] = [ThemeDB.fallback_font, Handwriting.font(Handwriting.FALLBACK)]
+    ScriptFonts.install(TranslationServer.get_locale(), fonts)
 
 
 # NOTE (mristin):
@@ -99,6 +117,16 @@ func current() -> String:
         if locale == code or locale.begins_with(code + "_"):
             return code
     return SOURCE_LANGUAGE
+
+
+## Whether the player has chosen a language (or it is given by `--lang=`).
+func has_choice() -> bool:
+    if _given:
+        return true
+    var settings := ConfigFile.new()
+    if settings.load(settings_path) != OK:
+        return false
+    return str(settings.get_value("general", "language", "")) in codes()
 
 
 ## Switch to the language and remember it for the next start.

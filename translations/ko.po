@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "내 수련 수첩"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "뒤로"
@@ -354,6 +355,11 @@ msgstr "건너뛰기"
 msgid "Credits"
 msgstr "만든 사람들"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "언어를 고르세요"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -373,6 +379,11 @@ msgstr "새 게임"
 #, fuzzy
 msgid "How to play"
 msgstr "게임 방법"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "언어"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy

@@ -36,7 +36,7 @@ $GODOT --path .
 
 ## Running
 
-`$GODOT --path .` starts at the main menu. The options after `--`:
+`$GODOT --path .` starts at the main menu (at the very first start, with the choice of the language first; delete `language.cfg` in the user data folder to see it again). The options after `--`:
 
 * `--no-camera`: forbid the camera (then the hook can not move),
 * `--synthetic-pose`: a made-up body in the push-up position, holding still, instead of the camera, to try the plumbing,
@@ -181,6 +181,12 @@ venv/bin/python -I dev/sprites/cut_ground.py [<folder of the paintings>] [--shee
 ## Handwriting
 
 The residents write their notes in their own hand (`hand` in `data/residents.json`; the hands are `Handwriting.HANDS` in `scenes/ui/handwriting.gd`, the fonts are in `assets/fonts/` with their licenses in `licenses/fonts/`). Show a handwritten text with `HandwrittenLabel.make(text, hand, size)`: it is a `Label`, so its text, its size and its wrapping work as usual, but it writes every letter with a little wobble. A new hand must write every letter of Latin with its accents and of Russian and Serbian Cyrillic (`tests/godot/test_handwriting.gd` checks it); set `"serbian": true` only if the font has the Serbian `locl` forms (check with fontTools: the `cyrl:SRB` language system in its GSUB). List a new font in THIRD_PARTY_NOTICES.md and the credits.
+
+Arabic, Hindi, Chinese, Japanese and Korean are written in Noto fonts (`assets/fonts/Noto*.ttf`), which the default font and the hands fall back on in that language only (`scenes/ui/script_fonts.gd`: a font of every script at once would make every line taller). Without them Godot would search the system fonts for every text, which is slow, and show nothing where there is none. The Chinese, Japanese and Korean fonts are cut down to the characters of their translations; `dev/translations/check.py` fails when a translation uses a character which its font lacks. Then fetch the fonts again (fontTools from `dev/requirements.txt`; the downloads are kept in `.cache/fonts/`):
+
+```
+venv/bin/python dev/fonts/fetch_fonts.py
+```
 
 ## Translations
 

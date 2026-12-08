@@ -17,6 +17,7 @@ const SCREENS := {
     "city_map": "res://scenes/city_map/city_map.tscn",
     "build_site": "res://scenes/build_site/build_site.tscn",
     "credits": "res://scenes/main_menu/credits.tscn",
+    "language_choice": "res://scenes/main_menu/language_choice.tscn",
     "book": "res://scenes/book/book.tscn",
     "office": "res://scenes/office/office.tscn",
     "instruction": "res://scenes/instruction/instruction.tscn",
@@ -47,6 +48,18 @@ func _ready() -> void:
         pose_provider = VisionPoseProvider.new(get_node_or_null("/root/Vision"))
     ensure_pose.call_deferred()
     _build_quit_dialog()
+    _ask_language.call_deferred()
+
+
+## At the very first start, the game begins with the choice of the language.
+## Only when the game starts with the main menu: the tests start no scene.
+func _ask_language() -> void:
+    var scene := get_tree().current_scene
+    if scene == null or scene.scene_file_path != SCREENS["main_menu"]:
+        return
+    var languages := get_node_or_null("/root/Languages")
+    if languages != null and not languages.has_choice():
+        go("language_choice")
 
 
 ## The dialogue of the first Esc: the screen dims, and a board in the middle

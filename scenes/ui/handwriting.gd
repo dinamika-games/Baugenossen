@@ -82,6 +82,10 @@ static func font(hand: String) -> Font:
     for tag in spec["axes"]:
         axes[TextServerManager.get_primary_interface().name_to_tag(tag)] = spec["axes"][tag]
     variation.variation_opentype = axes
+    # NOTE (mristin):
+    # The hands write neither Arabic, Devanagari, Chinese, Japanese nor
+    # Korean: the fallback hand falls back on the font of the script of the
+    # language (see ScriptFonts; Languages installs it).
     if hand != FALLBACK:
         variation.fallbacks = [font(FALLBACK)]
     _fonts[hand] = variation

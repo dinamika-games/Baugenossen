@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "Твоя книга странствий"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "Назад"
@@ -356,6 +357,11 @@ msgstr "Пропустить"
 msgid "Credits"
 msgstr "Авторы"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "Выбери свой язык"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -375,6 +381,11 @@ msgstr "Новая игра"
 #, fuzzy
 msgid "How to play"
 msgstr "Как играть"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "Язык"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy

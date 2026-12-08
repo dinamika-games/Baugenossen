@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "Il tuo libretto di viaggio"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "Indietro"
@@ -356,6 +357,11 @@ msgstr "Salta"
 msgid "Credits"
 msgstr "Riconoscimenti"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "Scegli la tua lingua"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -375,6 +381,11 @@ msgstr "Nuova partita"
 #, fuzzy
 msgid "How to play"
 msgstr "Come si gioca"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "Lingua"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy

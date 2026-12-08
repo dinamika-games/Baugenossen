@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "Kalfalık defterin"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "Geri"
@@ -354,6 +355,11 @@ msgstr "Geç"
 msgid "Credits"
 msgstr "Emeği geçenler"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "Dilini seç"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -373,6 +379,11 @@ msgstr "Yeni oyun"
 #, fuzzy
 msgid "How to play"
 msgstr "Nasıl oynanır"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "Dil"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy

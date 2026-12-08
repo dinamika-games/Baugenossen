@@ -79,6 +79,14 @@ The residents' thank-you notes are written in these fonts, in `assets/fonts/`, u
 * **Shantell Sans**: Copyright 2022 The Shantell Sans Project Authors (https://github.com/arrowtype/shantell-sans). License: [licenses/fonts/shantellsans-OFL.txt](licenses/fonts/shantellsans-OFL.txt)
 * **Pangolin**: Copyright 2016 The Pangolin Project Authors (https://github.com/googlefonts/pangolin). License: [licenses/fonts/pangolin-OFL.txt](licenses/fonts/pangolin-OFL.txt)
 
+### The fonts of the other scripts
+
+The texts in Arabic, Hindi (Devanagari), Chinese, Japanese and Korean are written in these fonts, in `assets/fonts/`, taken from the Google Fonts repository (https://github.com/google/fonts), each licensed under the SIL Open Font License 1.1. They are modified by `dev/fonts/fetch_fonts.py`: pinned to one weight, and the Chinese, Japanese and Korean fonts cut down to the characters of the game's texts; their names are unchanged.
+
+* **Noto Naskh Arabic**: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic). License: [licenses/fonts/notonaskharabic-OFL.txt](licenses/fonts/notonaskharabic-OFL.txt)
+* **Noto Sans Devanagari**: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari). License: [licenses/fonts/notosansdevanagari-OFL.txt](licenses/fonts/notosansdevanagari-OFL.txt)
+* **Noto Sans SC, Noto Sans JP, Noto Sans KR**: Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. License: [licenses/fonts/notosanssc-OFL.txt](licenses/fonts/notosanssc-OFL.txt), [licenses/fonts/notosansjp-OFL.txt](licenses/fonts/notosansjp-OFL.txt), [licenses/fonts/notosanskr-OFL.txt](licenses/fonts/notosanskr-OFL.txt)
+
 ### The sound effects
 
 * Files: `assets/sounds/*.ogg`, cut by `dev/sounds/cut_sounds.py` from the recordings listed in `dev/sounds/sources.json`.

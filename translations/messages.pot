@@ -10,7 +10,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr ""
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 msgid "Back"
 msgstr ""
 
@@ -283,6 +284,10 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
+#: scenes/main_menu/language_choice.gd
+msgid "Choose your language"
+msgstr ""
+
 #: scenes/main_menu/main_menu.gd
 msgid "A City Built Together"
 msgstr ""
@@ -297,6 +302,10 @@ msgstr ""
 
 #: scenes/main_menu/main_menu.gd
 msgid "How to play"
+msgstr ""
+
+#: scenes/main_menu/main_menu.gd
+msgid "Language"
 msgstr ""
 
 #: scenes/main_menu/main_menu.gd

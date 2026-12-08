@@ -1,6 +1,6 @@
 extends Control
-## Show the main menu: the title, continue, new game, credits and quit, and
-## the language.
+## Show the main menu: the title, continue, new game, how to play, credits,
+## the language and quit.
 
 var _message: Label
 @onready var _game: Node = get_node("/root/Game")
@@ -37,15 +37,20 @@ func _ready() -> void:
     row.add_child(BoardButton.create(tr("How to play"), _game.show_instruction.bind("main_menu")))
     row.add_child(BoardButton.create(tr("Credits"), _on_credits))
     column.add_child(row)
-    column.add_child(BoardButton.create(tr("Quit"), _on_quit))
+    # NOTE (mristin):
+    # The language and quit share a row, too. In another language, the
+    # language board also says "Language" in English, so that a player who
+    # chose a language they can not read still finds the way back.
+    var last_row := Ui.hbox(Ui.BUTTON_GAP)
+    last_row.alignment = BoxContainer.ALIGNMENT_CENTER
     var languages := get_node_or_null("/root/Languages")
     if languages != null and languages.codes().size() > 1:
-        var chooser := Chooser.create(
-            languages.names(), languages.codes().find(languages.current()), 300
-        )
-        chooser.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-        chooser.changed.connect(_on_language)
-        column.add_child(chooser)
+        var label := tr("Language")
+        if languages.current() != languages.SOURCE_LANGUAGE:
+            label += " · Language"
+        last_row.add_child(BoardButton.create(label, _on_language))
+    last_row.add_child(BoardButton.create(tr("Quit"), _on_quit))
+    column.add_child(last_row)
     (continue_button if has_save else new_game).grab_focus.call_deferred()
 
 
@@ -71,11 +76,8 @@ func _show_message(text: String) -> void:
     _message.visible = text != ""
 
 
-## Switch the language and show the menu again in it.
-func _on_language(index: int) -> void:
-    var languages: Node = get_node("/root/Languages")
-    languages.choose(languages.codes()[index])
-    _game.go("main_menu")
+func _on_language() -> void:
+    _game.go("language_choice")
 
 
 func _on_credits() -> void:

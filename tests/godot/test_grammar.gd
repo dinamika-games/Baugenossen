@@ -342,6 +342,7 @@ func _test_languages() -> void:
         "named in themselves"
     )
     check_equal(languages.names()[languages.codes().find("zh")], "中文", "also in their script")
+    check(not languages.has_choice(), "at the first start, the player has not chosen yet")
     TranslationServer.set_locale("de_CH")
     check_equal(languages.current(), "de", "a region of a language is that language")
     TranslationServer.set_locale("nl")
@@ -350,6 +351,7 @@ func _test_languages() -> void:
     check_equal(TranslationServer.get_locale(), "de", "choosing switches the language")
     var saved := ConfigFile.new()
     check_equal(saved.load(languages.settings_path), OK, "and remembers it")
+    check(languages.has_choice(), "the player has chosen, and is not asked again")
     check_equal(saved.get_value("general", "language", ""), "de", "as German")
     languages.choose("xx")
     check_equal(languages.current(), "de", "an unknown code changes nothing")

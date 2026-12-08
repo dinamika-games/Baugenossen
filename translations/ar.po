@@ -13,7 +13,8 @@ msgstr ""
 msgid "Your journeyman's book"
 msgstr "دفتر رحلتك"
 
-#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/office/office.gd
+#: scenes/book/book.gd scenes/main_menu/credits.gd scenes/main_menu/language_choice.gd
+#: scenes/office/office.gd
 #, fuzzy
 msgid "Back"
 msgstr "رجوع"
@@ -364,6 +365,11 @@ msgstr "تخطٍّ"
 msgid "Credits"
 msgstr "شكر وتقدير"
 
+#: scenes/main_menu/language_choice.gd
+#, fuzzy
+msgid "Choose your language"
+msgstr "اختر لغتك"
+
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
 msgid "A City Built Together"
@@ -383,6 +389,11 @@ msgstr "لعبة جديدة"
 #, fuzzy
 msgid "How to play"
 msgstr "طريقة اللعب"
+
+#: scenes/main_menu/main_menu.gd
+#, fuzzy
+msgid "Language"
+msgstr "اللغة"
 
 #: scenes/main_menu/main_menu.gd
 #, fuzzy
