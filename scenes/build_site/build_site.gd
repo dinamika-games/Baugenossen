@@ -850,23 +850,27 @@ func _submit() -> void:
     view.highlighted = []
     _walk = ResidentWalk.start(grid, report.analysis, mission, content)
     _sound("cheer")
-    var names := MissionText.requesters(mission, content)
+    # NOTE (mristin):
+    # The residents hand over their thank-you note and every gift they give
+    # now, each on its own card, so that the player sees what they earned.
+    var keepsakes := Keepsakes.new(content, bool(_settings.get_value("high_contrast")))
+    var gifts: Array[Control] = []
+    for gift in summary["gifts"]:
+        gifts.append(keepsakes.gift_card(gift))
     overlays.show_completion(
-        Grammar.format(
-            tr("{names}: “{thanks}”"), {"names": names, "thanks": tr(mission["thanks"])}
-        ),
-        _recognition_lines(summary)
+        keepsakes.note(mission, 260.0),
+        gifts,
+        _recognition_lines(summary),
+        bool(_settings.get_value("reduced_motion"))
     )
     view.looks = Recognition.looks(_game.session.progress, content)
     if not summary["gifts"].is_empty() or not summary["title"].is_empty():
         _sound("reward")
 
 
-## What the residents gave and what the book says now, a sentence each.
+## What the book says now, in a sentence (the gifts come on their cards).
 func _recognition_lines(summary: Dictionary) -> Array[String]:
     var lines: Array[String] = []
-    for gift in summary["gifts"]:
-        lines.append(tr(gift["given"]))
     if not summary["title"].is_empty():
         lines.append(
             Grammar.format(

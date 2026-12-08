@@ -79,8 +79,9 @@ func _shoot_moving_in(game: Node, output: String) -> void:
     for i in range(5):
         await process_frame
     scene._submit()
-    for i in range(3):
-        await process_frame
+    # NOTE (mristin):
+    # The note and the gifts are handed over one after the other.
+    await create_timer(3.0).timeout
     await _save(output.path_join("06_solved_with_gifts.png"))
     scene.overlays.hide_all()
     scene._delta = 1.0

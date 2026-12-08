@@ -36,6 +36,7 @@ func _all_screens() -> void:
     for id in game.content.mission_order:
         game.mission_id = id
         await _show(game, "build_site")
+    await _completion(game)
     # NOTE (mristin):
     # The fullest book and map: every project solved with every wish, every
     # gift given and the highest title (the gifted parts in the yards, too).
@@ -84,6 +85,50 @@ func _office_pages(game: Node) -> void:
     check_equal(scene._shelf_page, shelf_pages - 1, "a button turns to the next gifts")
     check_equal(on_shelf.call(), gifts - 8 * (shelf_pages - 1), "the last gifts")
     check(scene._next_gifts.disabled, "none after them")
+    scene.queue_free()
+    await process_frame
+
+
+## The solved level hands over its thank-you note and the gifts given with it,
+## each on a card: the busiest handover (the most gifts at once, and a new
+## title) still fits on one screen.
+func _completion(game: Node) -> void:
+    var content: ContentDb = game.content
+    var progress := Progress.new()
+    var busiest := {"mission_id": "", "gifts": []}
+    for id in content.mission_order:
+        var before := progress.copy()
+        progress.completed_missions.append(id)
+        for objective in content.mission(id)["optional_objectives"]:
+            progress.fulfilled_wishes["%s:%s" % [id, objective["id"]]] = true
+        var given: Array = Recognition.changes(before, progress, content)["gifts"]
+        if given.size() > busiest["gifts"].size():
+            busiest = {"mission_id": id, "gifts": given}
+    check(busiest["gifts"].size() > 1, "a level gives more than one gift at once")
+    game.mission_id = busiest["mission_id"]
+    var scene: Node = load(game.SCREENS["build_site"]).instantiate()
+    root.add_child(scene)
+    await process_frame
+    var keepsakes := Keepsakes.new(content)
+    var cards: Array[Control] = []
+    for gift in busiest["gifts"]:
+        cards.append(keepsakes.gift_card(gift))
+    var lines: Array[String] = [
+        Grammar.format(
+            TranslationServer.translate("The cooperative calls you {title} now."),
+            {"title": TranslationServer.translate("Master builder")}
+        )
+    ]
+    scene.overlays.show_completion(
+        keepsakes.note(content.mission(game.mission_id), 260.0), cards, lines
+    )
+    for i in range(3):
+        await process_frame
+    check(
+        not scene.overlays.find_children("*", "HandwrittenLabel", true, false).is_empty(),
+        "the thank-you note is written by hand"
+    )
+    book.check_screen(scene.overlays, "the completion of %s" % game.mission_id)
     scene.queue_free()
     await process_frame
 

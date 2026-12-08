@@ -157,11 +157,6 @@ msgstr "Keine Kamera"
 
 #: scenes/build_site/build_site.gd
 #, fuzzy
-msgid "{names}: “{thanks}”"
-msgstr "{names}: „{thanks}“"
-
-#: scenes/build_site/build_site.gd
-#, fuzzy
 msgid "The cooperative calls you {title} now."
 msgstr "Die Genossenschaft nennt dich jetzt {title}."
 
@@ -416,12 +411,6 @@ msgstr "Neuere Karten"
 msgid "Page {page} of {pages}"
 msgstr "Seite {page} von {pages}"
 
-#. the signature of a resident under their thank-you note or on their gift
-#: scenes/office/office.gd
-#, fuzzy
-msgid "— {name}"
-msgstr "— {name}"
-
 #: scenes/office/office.gd
 #, fuzzy
 msgid "The gifts on your shelf"
@@ -451,6 +440,12 @@ msgstr "Spiel beenden?"
 #, fuzzy
 msgid "Press Esc again to quit."
 msgstr "Drück noch einmal Esc, um zu beenden."
+
+#. the signature of a resident under their thank-you note or on their gift
+#: scenes/ui/keepsakes.gd
+#, fuzzy
+msgid "— {name}"
+msgstr "— {name}"
 
 #. message ERROR_NO_LANDING
 #: scenes/languages/texts.gd
@@ -2466,3 +2461,7 @@ msgstr "Die Wiese"
 #, fuzzy
 msgid "The flat plot"
 msgstr "Das flache Grundstück"
+
+#, fuzzy
+#~ msgid "{names}: “{thanks}”"
+#~ msgstr "{names}: „{thanks}“"

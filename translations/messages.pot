@@ -123,10 +123,6 @@ msgid "No camera"
 msgstr ""
 
 #: scenes/build_site/build_site.gd
-msgid "{names}: “{thanks}”"
-msgstr ""
-
-#: scenes/build_site/build_site.gd
 msgid "The cooperative calls you {title} now."
 msgstr ""
 
@@ -331,11 +327,6 @@ msgstr ""
 msgid "Page {page} of {pages}"
 msgstr ""
 
-#. the signature of a resident under their thank-you note or on their gift
-#: scenes/office/office.gd
-msgid "— {name}"
-msgstr ""
-
 #: scenes/office/office.gd
 msgid "The gifts on your shelf"
 msgstr ""
@@ -358,6 +349,11 @@ msgstr ""
 
 #: scenes/session/game.gd
 msgid "Press Esc again to quit."
+msgstr ""
+
+#. the signature of a resident under their thank-you note or on their gift
+#: scenes/ui/keepsakes.gd
+msgid "— {name}"
 msgstr ""
 
 #. message ERROR_NO_LANDING
