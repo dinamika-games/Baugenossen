@@ -51,6 +51,41 @@ static func create(label: String, action: Callable, is_primary := false) -> Boar
     return button
 
 
+## Show the [param texture] (drawn in white) just before the label, in the
+## ink of the label, e.g. the globe of the language. The icon and the label
+## stand together in the middle of the board (the icon of a button would sit
+## on its frame).
+func with_icon(texture: Texture2D, width := 36) -> BoardButton:
+    var ink := Color.WHITE if primary else Ui.INK
+    var row := HBoxContainer.new()
+    row.alignment = BoxContainer.ALIGNMENT_CENTER
+    row.add_theme_constant_override("separation", 12)
+    row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    var picture := TextureRect.new()
+    picture.texture = texture
+    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    picture.custom_minimum_size = Vector2(width, width)
+    picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    picture.modulate = ink
+    picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(picture)
+    var label := Label.new()
+    label.text = text
+    label.add_theme_font_size_override("font_size", get_theme_font_size("font_size"))
+    label.add_theme_color_override("font_color", ink)
+    label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(label)
+    add_child(row)
+    # NOTE (mristin):
+    # The label draws the text; the button keeps it for the screen readers
+    # and the tests, but does not draw it again.
+    for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+        add_theme_color_override(state, Color.TRANSPARENT)
+    return self
+
+
 static func _board(face: Color) -> StyleBoxFlat:
     var box := StyleBoxFlat.new()
     box.bg_color = face

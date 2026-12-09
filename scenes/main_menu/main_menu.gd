@@ -38,17 +38,15 @@ func _ready() -> void:
     row.add_child(BoardButton.create(tr("Credits"), _on_credits))
     column.add_child(row)
     # NOTE (mristin):
-    # The language and quit share a row, too. In another language, the
-    # language board also says "Language" in English, so that a player who
-    # chose a language they can not read still finds the way back.
+    # The language and quit share a row, too. The language board shows the
+    # globe, as on a television, so that a player who chose a language they
+    # can not read still finds the way back.
     var last_row := Ui.hbox(Ui.BUTTON_GAP)
     last_row.alignment = BoxContainer.ALIGNMENT_CENTER
     var languages := get_node_or_null("/root/Languages")
     if languages != null and languages.codes().size() > 1:
-        var label := tr("Language")
-        if languages.current() != languages.SOURCE_LANGUAGE:
-            label += " · Language"
-        last_row.add_child(BoardButton.create(label, _on_language))
+        var board := BoardButton.create(tr("Language"), _on_language)
+        last_row.add_child(board.with_icon(LanguageChoice.GLOBE))
     last_row.add_child(BoardButton.create(tr("Quit"), _on_quit))
     column.add_child(last_row)
     (continue_button if has_save else new_game).grab_focus.call_deferred()

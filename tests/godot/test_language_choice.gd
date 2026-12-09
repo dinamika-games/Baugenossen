@@ -37,9 +37,11 @@ func _run() -> void:
     var menu: Node = load(game.SCREENS["main_menu"]).instantiate()
     root.add_child(menu)
     await process_frame
+    var language_board: Button = _buttons(menu)[_texts(_buttons(menu)).find("Sprache")]
+    var globes := language_board.find_children("*", "TextureRect", true, false)
     check(
-        _texts(_buttons(menu)).has("Sprache · Language"),
-        "the main menu has a language board, also in English"
+        globes.size() == 1 and globes[0].texture == LanguageChoice.GLOBE,
+        "the main menu has a language board, with the globe"
     )
     menu.queue_free()
     await process_frame
