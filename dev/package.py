@@ -68,8 +68,12 @@ ONNX_RUNTIME = {
 }
 
 # NOTE (mristin):
-# The errors in Godot's output which do not break an export.
-HARMLESS_ERRORS = re.compile(r"leaked|still in use|Pages in use|Unreferenced static")
+# The errors in Godot's output which do not break an export. In a headless
+# export, the Android export plugin asks for its SDK path before the editor
+# settings exist, and Godot reports it, though we do not export to Android.
+HARMLESS_ERRORS = re.compile(
+    r"leaked|still in use|Pages in use|Unreferenced static" r"|EditorSettings not instantiated yet"
+)
 
 
 def find_godot(explicit: Optional[str]) -> Optional[str]:
