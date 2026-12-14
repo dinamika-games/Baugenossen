@@ -23,3 +23,24 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+/android/
+
+# .NET build outputs
+bin/
+obj/
+
+# The Python virtual environment of the development tools
+/venv/
+
+# Python bytecode
+__pycache__/
+
+# The downloads of dev/maps/
+/.cache/
+
+# The exports (see export_presets.cfg)
+/build/
+
+# The zips of the packages (see dev/package.py)
+/dist/

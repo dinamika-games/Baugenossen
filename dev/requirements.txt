@@ -1,0 +1,8 @@
+# The development tools; see CONTRIBUTING.md for how to install them.
+black==24.10.0
+fonttools==4.65.0
+gdtoolkit==4.5.0
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
+pillow==11.0.0
+polib==1.2.0
