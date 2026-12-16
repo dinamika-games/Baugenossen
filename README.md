@@ -2,6 +2,8 @@
 
 **Baugenossen is a nonviolent construction puzzle game played with push-ups: you work for a housing cooperative, and every level is a puzzle. The level gives you the parts and a few conditions which must hold; you take the parts with a crane you steer with your body, seen from the side, put them wherever you want, and lift them again to put them elsewhere.**
 
+![Building "A Place to Sit": the crane, steered by the body, lifts a tree, grass and a bench from the yard and puts them down until the level is solved (three times faster than played)](docs/baugenossen.gif)
+
 Every level is a problem, not a blueprint: a bench under a tree, a first home, a garden, a workshop.
 The conditions are relations (e.g., two beds in a closed room which one can reach), so every level has many solutions, and any design that fulfils them counts.
 

@@ -105,6 +105,22 @@ xvfb-run -a $GODOT --path . --audio-driver Dummy --resolution 1280x720 \
     --script dev/screenshots/take_screenshots.gd -- /tmp/shots
 ```
 
+## Recording
+
+To record yourself playing, e.g., for the GIF of the README, on GNOME (Wayland). GNOME's recording gets no frames of a game in exclusive full screen (`window/size/mode=3`), and Godot ignores `--windowed` then. So copy `dev/recording/override.cfg` next to the Godot executable (Godot reads it for every project, so delete it again if you don't want this elsewhere): it keeps the game out of exclusive full screen and on top of the other windows. Then start the game through XWayland, where "on top" works:
+
+```
+cp dev/recording/override.cfg "$(dirname "$GODOT")/"
+$GODOT --display-driver x11 --path .
+python3 dev/recording/record_screen.py ~/Videos/baugenossen.mkv 120
+```
+
+`record_screen.py` records the screen through Mutter's ScreenCast API with GStreamer (`apt install python3-gi gstreamer1.0-pipewire gstreamer1.0-plugins-ugly`) at 640 x 360 and 15 frames a second, for the given seconds or until Ctrl+C. The GIF of the README, `docs/baugenossen.gif` (`docs/` has a `.gdignore`), is the part from the 23rd to the 94th second, three times faster, at 8 frames a second and without dithering (about 6.5 MB; the camera picture in the corner changes in every frame and costs the most):
+
+```
+ffmpeg -ss 23 -to 94 -i ~/Videos/baugenossen.mkv -vf "setpts=PTS/3,fps=8,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" docs/baugenossen.gif
+```
+
 ## Sounds and music
 
 The effects are cut from CC0 recordings on Freesound, listed in `dev/sounds/sources.json` (the recording, its author, and the cut in seconds); a loop is cross-faded at its seam. The music is listed in `dev/music/sources.json`: CC0 and public-domain MIDI files from Wikimedia Commons, rendered with our own synthesized instruments (no sound font). The `.ogg` files (and the `.mid` files) are in the repository; you need this only to change them (sox with Vorbis, e.g., `apt install sox libsox-fmt-all`, and NumPy from `dev/requirements.txt`):
