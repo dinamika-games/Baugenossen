@@ -1,6 +1,6 @@
 # Baugenossen — A City Built Together
 
-**Baugenossen is a nonviolent construction puzzle game played with push-ups: you work for a housing cooperative, and every level is a puzzle. The level gives you the parts and a few conditions which must hold; you take the parts with a crane you steer with your body, seen from the side, put them wherever you want, and lift them again to put them elsewhere.**
+**Baugenossen is a construction puzzle game played with push-ups: steer a crane with your body and build what the residents of a housing cooperative need.**
 
 ![Building "A Place to Sit": the crane, steered by the body, lifts a tree, grass and a bench from the yard and puts them down until the level is solved (three times faster than played)](docs/baugenossen.gif)
 
